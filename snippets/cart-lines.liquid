@@ -1,0 +1,115 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  The invoice table, shared by the cart page and the cart drawer: Work, Edition, Size and frame, Qty, Price.
+  A real table with column headers; on phones each row becomes a stacked entry (the labels come from data-label).
+  Params: section_id
+{%- endcomment -%}
+<table class="aw-inv__table">
+  <caption class="gs-visually-hidden">{{ 'layout.invoice.caption' | t }}</caption>
+  <thead>
+    <tr>
+      <th scope="col" class="aw-inv__col-work">{{ 'layout.invoice.work' | t }}</th>
+      <th scope="col">{{ 'layout.invoice.edition' | t }}</th>
+      <th scope="col">{{ 'layout.invoice.size_frame' | t }}</th>
+      <th scope="col">{{ 'layout.invoice.qty' | t }}</th>
+      <th scope="col" class="aw-inv__num">{{ 'layout.invoice.price' | t }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {%- for item in cart.items -%}
+      {%- liquid
+        assign edition_size = item.product.metafields.alwasiti.edition_size.value | default: 0 | plus: 0
+        capture edition
+          if item.product.gift_card?
+            echo '·'
+          elsif edition_size > 0
+            echo 'products.art.edition_of' | t: size: edition_size
+          elsif item.product.metafields.alwasiti.unique.value
+            echo 'products.art.unique' | t
+          else
+            echo 'layout.invoice.open_edition' | t
+          endif
+        endcapture
+        capture choices
+          unless item.product.has_only_default_variant
+            for option in item.options_with_values
+              unless forloop.first
+                echo ' · '
+              endunless
+              echo option.value | escape
+            endfor
+          endunless
+        endcapture
+        if choices == blank
+          capture choices
+            render 'artwork-dimensions', product: item.product, variant: item.variant
+          endcapture
+        endif
+      -%}
+      <tr class="gs-line aw-inv__row" data-line="{{ forloop.index }}">
+        <td class="aw-inv__work" data-label="{{ 'layout.invoice.work' | t }}">
+          <a href="{{ item.url }}" class="aw-inv__plate" tabindex="-1" aria-hidden="true">
+            {%- if item.image -%}
+              {% render 'image', image: item.image, sizes: '120px', max: 360, alt: '' %}
+            {%- endif -%}
+          </a>
+          <span class="aw-inv__name">
+            <span class="aw-inv__no" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            <a class="aw-inv__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+            {%- if item.vendor != blank -%}<span class="aw-inv__artist">{{ item.vendor | escape }}</span>{%- endif -%}
+            {%- for property in item.properties -%}
+              {%- assign first_char = property.first | slice: 0 -%}
+              {%- if property.last != blank and first_char != '_' -%}
+                <span class="aw-inv__prop">{{ property.first | escape }}:
+                  {%- if property.last contains '/uploads/' -%}
+                    <a href="{{ property.last }}" target="_blank" rel="noopener">{{ property.last | split: '/' | last }}</a>
+                  {%- else -%}
+                    {{ property.last | escape }}
+                  {%- endif -%}
+                </span>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if item.selling_plan_allocation -%}
+              <span class="aw-inv__prop">{{ item.selling_plan_allocation.selling_plan.name | escape }}</span>
+            {%- endif -%}
+          </span>
+        </td>
+        <td data-label="{{ 'layout.invoice.edition' | t }}">{{ edition | strip }}</td>
+        <td data-label="{{ 'layout.invoice.size_frame' | t }}">{{ choices | strip | default: '·' }}</td>
+        <td class="aw-inv__qty" data-label="{{ 'layout.invoice.qty' | t }}">
+          {%- liquid
+            assign qty_label = 'cart.quantity_for' | t: title: item.product.title
+            assign qty_id = 'Quantity-' | append: section_id | append: '-' | append: forloop.index
+          -%}
+          {% render 'quantity', id: qty_id, name: 'updates[]', value: item.quantity, min: 0, line: forloop.index, label: qty_label %}
+          <button type="button" class="aw-inv__remove" data-gs-remove="{{ forloop.index }}">
+            {{ 'cart.remove' | t }}<span class="gs-visually-hidden"> {{ item.product.title | escape }}</span>
+          </button>
+          <p class="gs-line__error gs-small" role="alert" hidden data-gs-line-error></p>
+        </td>
+        <td class="aw-inv__num" data-label="{{ 'layout.invoice.price' | t }}">
+          {%- if item.original_line_price != item.final_line_price -%}
+            <span class="gs-visually-hidden">{{ 'products.price.regular' | t }}</span>
+            <s class="gs-muted gs-small">{{ item.original_line_price | money }}</s>
+            <span class="gs-visually-hidden">{{ 'products.price.sale' | t }}</span>
+          {%- endif -%}
+          <span class="aw-inv__amount">{{ item.final_line_price | money }}</span>
+          {%- if item.quantity > 1 -%}
+            {%- assign each_price = item.final_price | money -%}
+            <span class="aw-inv__each">{{ 'cart.each' | t: price: each_price }}</span>
+          {%- endif -%}
+          {%- if item.unit_price_measurement -%}
+            <span class="aw-inv__each">
+              {{ item.unit_price | money }}/
+              {%- if item.unit_price_measurement.reference_value != 1 -%}{{ item.unit_price_measurement.reference_value }}{%- endif -%}
+              {{ item.unit_price_measurement.reference_unit }}
+            </span>
+          {%- endif -%}
+          {%- for discount in item.line_level_discount_allocations -%}
+            <span class="gs-discount aw-inv__each">{{ discount.discount_application.title | escape }} (-{{ discount.amount | money }})</span>
+          {%- endfor -%}
+        </td>
+      </tr>
+    {%- endfor -%}
+  </tbody>
+</table>

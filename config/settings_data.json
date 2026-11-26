@@ -1,0 +1,349 @@
+{
+  "current": "Folio",
+  "presets": {
+    "Folio": {
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "type_heading_font": "alegreya_n4",
+      "type_body_font": "alegreya_sans_n4",
+      "heading_scale": 105,
+      "body_scale": 100,
+      "page_width": 1400,
+      "corner_radius": 0,
+      "button_style": "solid",
+      "card_ratio": "0.8",
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": true,
+      "new_badge_days": 30,
+      "cart_type": "drawer",
+      "cart_note": false,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "animations": "subtle",
+      "corner_style": "sharp",
+      "card_style": "miniature",
+      "spacing": "airy",
+      "type_scale": "balanced",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#F4ECDC",
+            "text": "#241C14",
+            "accent": "#A3321C",
+            "button": "#1F3A6B",
+            "button_label": "#F7F1E4"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#182A4C",
+            "text": "#F3EADA",
+            "accent": "#E7C27A",
+            "button": "#F3EADA",
+            "button_label": "#182A4C"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#EBE0C9",
+            "text": "#241C14",
+            "accent": "#9C2F19",
+            "button": "#1F3A6B",
+            "button_label": "#F7F1E4"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#241C14",
+            "text": "#F3EADA",
+            "accent": "#E7C27A",
+            "button": "#F3EADA",
+            "button_label": "#241C14"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#E9D7A6",
+            "text": "#241C14",
+            "accent": "#8E2A15",
+            "button": "#241C14",
+            "button_label": "#F3EADA"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FBF7EE",
+            "text": "#241C14",
+            "accent": "#A3321C",
+            "button": "#1F3A6B",
+            "button_label": "#FBF7EE"
+          }
+        }
+      }
+    },
+    "Lapis Night": {
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "type_heading_font": "alegreya_n4",
+      "type_body_font": "alegreya_sans_n4",
+      "heading_scale": 105,
+      "body_scale": 100,
+      "page_width": 1400,
+      "corner_radius": 0,
+      "button_style": "solid",
+      "card_ratio": "0.8",
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": true,
+      "new_badge_days": 30,
+      "cart_type": "drawer",
+      "cart_note": false,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "animations": "subtle",
+      "corner_style": "sharp",
+      "card_style": "miniature",
+      "spacing": "airy",
+      "type_scale": "balanced",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#16243F",
+            "text": "#F1E8D6",
+            "accent": "#E7C27A",
+            "button": "#F1E8D6",
+            "button_label": "#16243F"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#F4ECDC",
+            "text": "#241C14",
+            "accent": "#A3321C",
+            "button": "#1F3A6B",
+            "button_label": "#F7F1E4"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#1D2E4E",
+            "text": "#F1E8D6",
+            "accent": "#E7C27A",
+            "button": "#F1E8D6",
+            "button_label": "#16243F"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#241C14",
+            "text": "#F3EADA",
+            "accent": "#E7C27A",
+            "button": "#F3EADA",
+            "button_label": "#241C14"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#E9D7A6",
+            "text": "#241C14",
+            "accent": "#8E2A15",
+            "button": "#241C14",
+            "button_label": "#F3EADA"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FBF7EE",
+            "text": "#241C14",
+            "accent": "#A3321C",
+            "button": "#1F3A6B",
+            "button_label": "#FBF7EE"
+          }
+        }
+      }
+    },
+    "Saffron Page": {
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "type_heading_font": "alegreya_n4",
+      "type_body_font": "alegreya_sans_n4",
+      "heading_scale": 105,
+      "body_scale": 100,
+      "page_width": 1400,
+      "corner_radius": 0,
+      "button_style": "solid",
+      "card_ratio": "0.8",
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": true,
+      "new_badge_days": 30,
+      "cart_type": "drawer",
+      "cart_note": false,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "animations": "subtle",
+      "corner_style": "sharp",
+      "card_style": "miniature",
+      "spacing": "airy",
+      "type_scale": "balanced",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#F3E4BC",
+            "text": "#2A1E12",
+            "accent": "#8E2A15",
+            "button": "#2A1E12",
+            "button_label": "#F3E4BC"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#3A2414",
+            "text": "#F3E4BC",
+            "accent": "#E7C27A",
+            "button": "#F3E4BC",
+            "button_label": "#3A2414"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#EBD7A4",
+            "text": "#2A1E12",
+            "accent": "#8E2A15",
+            "button": "#2A1E12",
+            "button_label": "#F3E4BC"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#2A1E12",
+            "text": "#F3E4BC",
+            "accent": "#E7C27A",
+            "button": "#F3E4BC",
+            "button_label": "#2A1E12"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#F4ECDC",
+            "text": "#241C14",
+            "accent": "#A3321C",
+            "button": "#1F3A6B",
+            "button_label": "#F7F1E4"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FBF6E6",
+            "text": "#2A1E12",
+            "accent": "#8E2A15",
+            "button": "#2A1E12",
+            "button_label": "#FBF6E6"
+          }
+        }
+      }
+    },
+    "Rubric": {
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "type_heading_font": "alegreya_n4",
+      "type_body_font": "alegreya_sans_n4",
+      "heading_scale": 105,
+      "body_scale": 100,
+      "page_width": 1400,
+      "corner_radius": 0,
+      "button_style": "solid",
+      "card_ratio": "0.8",
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": true,
+      "new_badge_days": 30,
+      "cart_type": "drawer",
+      "cart_note": false,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "animations": "subtle",
+      "corner_style": "sharp",
+      "card_style": "miniature",
+      "spacing": "regular",
+      "type_scale": "balanced",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FBF7EE",
+            "text": "#1E1A16",
+            "accent": "#9E2A16",
+            "button": "#9E2A16",
+            "button_label": "#FBF7EE"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#5E1A10",
+            "text": "#FBF0E2",
+            "accent": "#F0C987",
+            "button": "#FBF0E2",
+            "button_label": "#5E1A10"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#F2EADB",
+            "text": "#1E1A16",
+            "accent": "#9E2A16",
+            "button": "#9E2A16",
+            "button_label": "#FBF7EE"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#1E1A16",
+            "text": "#FBF0E2",
+            "accent": "#F0C987",
+            "button": "#FBF0E2",
+            "button_label": "#1E1A16"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#E9D7A6",
+            "text": "#241C14",
+            "accent": "#8E2A15",
+            "button": "#241C14",
+            "button_label": "#F3EADA"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#1E1A16",
+            "accent": "#9E2A16",
+            "button": "#9E2A16",
+            "button_label": "#FFFFFF"
+          }
+        }
+      }
+    }
+  }
+}

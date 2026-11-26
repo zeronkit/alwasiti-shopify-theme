@@ -1,0 +1,106 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Artist card (inside the product details) or artist band (own section).
+  Artist data, first match wins:
+    1. product metafield alwasiti.artist as a metaobject reference with fields name, bio, portrait, link
+    2. product metafields alwasiti.artist (text), alwasiti.artist_bio, alwasiti.artist_portrait, alwasiti.artist_url
+    3. the product vendor, plus the fallback bio and portrait from the block or section
+  Params: product, layout ('card' | 'band'), heading, show_portrait, bio_words (0 = full bio),
+          fallback_bio, fallback_image, show_link, works_collection, works_limit, section_id
+{%- endcomment -%}
+{%- liquid
+  assign ref = product.metafields.alwasiti.artist.value
+  assign artist_name = ref.name.value
+  if artist_name != blank
+    assign bio_field = ref.bio
+    assign portrait = ref.portrait.value
+    assign artist_url = ref.link.value | default: ref.system.url
+  else
+    assign artist_name = product.metafields.alwasiti.artist.value | default: product.vendor
+    assign bio_field = product.metafields.alwasiti.artist_bio
+    assign portrait = product.metafields.alwasiti.artist_portrait.value
+    assign artist_url = product.metafields.alwasiti.artist_url.value
+  endif
+  assign portrait = portrait.preview_image | default: portrait | default: fallback_image
+  if artist_url == blank
+    if artist_name == product.vendor
+      assign artist_url = product.vendor | url_for_vendor
+    else
+      assign encoded_name = artist_name | url_encode
+      assign artist_url = routes.search_url | append: '?type=product&q=' | append: encoded_name
+    endif
+  endif
+  capture bio
+    if bio_field != blank
+      echo bio_field | metafield_tag
+    else
+      echo fallback_bio
+    endif
+  endcapture
+  assign bio_words = bio_words | default: 0
+  assign works_limit = works_limit | default: 0
+  assign heading_id = 'ArtistHeading-' | append: section_id
+-%}
+{%- if artist_name != blank -%}
+  <div class="gs-artist gs-artist--{{ layout }}">
+    {%- if show_portrait and portrait != blank -%}
+      <div class="gs-artist__portrait">
+        {%- if layout == 'band' -%}
+          {% render 'image', image: portrait, sizes: '(min-width: 990px) 30vw, 60vw', max: 1200, alt: artist_name %}
+        {%- else -%}
+          {% render 'image', image: portrait, sizes: '96px', max: 240, alt: artist_name %}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="gs-artist__body">
+      {%- if heading != blank -%}<p class="gs-eyebrow">{{ heading | escape }}</p>{%- endif -%}
+      {%- if layout == 'band' -%}
+        <h2 class="gs-h2 gs-artist__name" id="{{ heading_id }}">{{ artist_name | escape }}</h2>
+      {%- else -%}
+        <h2 class="gs-h4 gs-artist__name" id="{{ heading_id }}">{{ artist_name | escape }}</h2>
+      {%- endif -%}
+      {%- if bio != blank -%}
+        <div class="gs-rte gs-artist__bio">
+          {%- if bio_words > 0 -%}
+            <p>{{ bio | strip_html | truncatewords: bio_words }}</p>
+          {%- else -%}
+            {{ bio }}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if show_link -%}
+        <a class="gs-button gs-button--text gs-artist__link" href="{{ artist_url }}">
+          {{- 'products.art.more_by' | t: artist: artist_name -}} {% render 'icon', name: 'arrow' %}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if layout == 'band' and works_limit > 0 -%}
+      {%- liquid
+        assign artist_handle = artist_name | handleize
+        assign works = collections[artist_handle].products
+        if works == blank or works.size == 0
+          assign works = works_collection.products
+        endif
+      -%}
+      {%- if works.size > 1 -%}
+        <ul class="gs-artist__works" role="list" aria-labelledby="{{ heading_id }}">
+          {%- assign shown = 0 -%}
+          {%- for work in works -%}
+            {%- if work.id == product.id -%}{%- continue -%}{%- endif -%}
+            {%- if shown >= works_limit -%}{%- break -%}{%- endif -%}
+            {%- assign shown = shown | plus: 1 -%}
+            <li>
+              <a class="gs-artist__work" href="{{ work.url }}">
+                {%- if work.featured_media -%}
+                  {% render 'image', image: work.featured_media.preview_image, sizes: '(min-width: 990px) 12vw, 30vw', max: 600, alt: '' %}
+                {%- endif -%}
+                <span class="gs-artist__work-title">{{ work.title | escape }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+{%- endif -%}

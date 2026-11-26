@@ -1,0 +1,77 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Free delivery, one source for every place that talks about it.
+  The amount comes from the theme setting "Free delivery from", which should match the free rate in
+  Settings > Shipping and delivery. Nothing is promised when the setting is empty, or when the cart is in
+  another currency than the store (the amount would not be exact).
+  Params: mode ('note' = one line for the product stock box, 'meter' = the cart progress rule), url (note only)
+{%- endcomment -%}
+{%- liquid
+  assign aw_fd_ok = false
+  if settings.free_delivery_threshold > 0 and cart.currency.iso_code == shop.currency
+    assign aw_fd_ok = true
+  endif
+  assign aw_fd_cents = settings.free_delivery_threshold | times: 100
+  assign aw_fd_amount = aw_fd_cents | money_without_trailing_zeros
+  assign aw_fd_country = ''
+  if settings.free_delivery_scope == 'home'
+    for c in localization.available_countries
+      if c.iso_code == shop.address.country_code
+        assign aw_fd_country = c.name
+        break
+      endif
+    endfor
+    if aw_fd_country == blank
+      assign aw_fd_country = shop.address.country
+    endif
+  endif
+-%}
+{%- if mode == 'note' -%}
+  <p class="aw-stock__note">
+    {%- if aw_fd_ok -%}
+      {%- if aw_fd_country != blank -%}
+        {{ 'aw_ui.free_note_home_html' | t: amount: aw_fd_amount, country: aw_fd_country, url: url }}
+      {%- else -%}
+        {{ 'aw_ui.free_note_all_html' | t: amount: aw_fd_amount, url: url }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'aw_ui.delivery_note_plain_html' | t: url: url }}
+    {%- endif -%}
+  </p>
+{%- elsif mode == 'meter' and aw_fd_ok and cart.item_count > 0 -%}
+  {%- liquid
+    assign aw_fd_has_physical = false
+    for item in cart.items
+      if item.requires_shipping
+        assign aw_fd_has_physical = true
+        break
+      endif
+    endfor
+    assign aw_fd_left = aw_fd_cents | minus: cart.total_price
+    assign aw_fd_pct = cart.total_price | times: 100 | divided_by: aw_fd_cents | at_most: 100 | at_least: 0
+  -%}
+  {%- if aw_fd_has_physical -%}
+    <div class="aw-freeline{% if aw_fd_left <= 0 %} aw-freeline--done{% endif %}">
+      <p class="aw-freeline__text" id="AwFree-{{ section_id }}">
+        {%- if aw_fd_left > 0 -%}
+          {%- assign aw_fd_left_money = aw_fd_left | money_without_trailing_zeros -%}
+          {%- if aw_fd_country != blank -%}
+            {{ 'aw_ui.free_left_home_html' | t: amount: aw_fd_left_money, country: aw_fd_country }}
+          {%- else -%}
+            {{ 'aw_ui.free_left_all_html' | t: amount: aw_fd_left_money }}
+          {%- endif -%}
+        {%- else -%}
+          {%- if aw_fd_country != blank -%}
+            {{ 'aw_ui.free_done_home' | t: country: aw_fd_country }}
+          {%- else -%}
+            {{ 'aw_ui.free_done_all' | t }}
+          {%- endif -%}
+        {%- endif -%}
+      </p>
+      <div class="aw-freeline__rule" role="progressbar" aria-labelledby="AwFree-{{ section_id }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ aw_fd_pct }}" style="--aw-fill: {{ aw_fd_pct }}%;">
+        <span class="aw-freeline__ink"></span>
+        <span class="aw-freeline__mark" aria-hidden="true"></span>
+      </div>
+    </div>
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,131 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "show_artist": true,
+            "show_year": true,
+            "show_medium": true
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "picker": {
+          "type": "variant_picker",
+          "settings": {
+            "style": "chips"
+          }
+        },
+        "frames": {
+          "type": "frame_options",
+          "settings": {
+            "show_preview": true,
+            "show_price_difference": true,
+            "frames_list": "Black, White, Natural oak, Unframed"
+          }
+        },
+        "wall": {
+          "type": "view_on_wall",
+          "settings": {
+            "wall_tone": "white",
+            "show_tones": true,
+            "wall_width_cm": 300,
+            "hang_height": 40,
+            "default_width_cm": 50,
+            "color_scheme": "scheme-1"
+          }
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": false,
+            "show_dynamic_checkout": true,
+            "show_pickup": true
+          }
+        },
+        "details": {
+          "type": "artwork_details",
+          "settings": {
+            "show_medium": true,
+            "show_support": true,
+            "show_size": true,
+            "show_year": true,
+            "show_edition": true,
+            "show_remaining": true,
+            "show_signed": true,
+            "show_framing": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "notes": {
+          "type": "collector_notes",
+          "settings": {
+            "certificate_default": true
+          }
+        },
+        "care": {
+          "type": "collapsible",
+          "settings": {
+            "source": "materials"
+          }
+        },
+        "complementary": {
+          "type": "complementary",
+          "settings": {
+            "limit": 3
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "picker",
+        "frames",
+        "wall",
+        "buy",
+        "details",
+        "description",
+        "notes",
+        "care",
+        "complementary"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "presentation": "mat",
+        "colour_gallery": true
+      }
+    },
+    "artist": {
+      "type": "artist-bio",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "show_portrait": true,
+        "show_link": true,
+        "works_limit": 4
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "limit": 4,
+        "columns": 4,
+        "layout": "spread",
+        "show_artist_link": false,
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "artist",
+    "related"
+  ]
+}

@@ -1,0 +1,131 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign aw_blog = blogs.journal
+  if aw_blog.articles_count == 0 or aw_blog == blank
+    assign aw_blog = blogs.news
+  endif
+-%}
+{%- comment -%}
+  The menu as a contents spread: an open book across the screen. The start page is the table of contents
+  (chapters with roman numerals, their collections as indented lines with a leader and the number of works,
+  language and currency at the foot like a printer's line). The end page shows the plate of the line in focus.
+  Phones show the contents page only.
+  Params: menu, use_auto, auto_handles, key_pages, section_id, nav_label, scheme
+{%- endcomment -%}
+{%- liquid
+  assign plates = ''
+  assign plate_count = 0
+-%}
+<dialog class="aw-toc color-{{ scheme }}" id="Navigator" aria-labelledby="NavigatorTitle">
+  <aw-contents class="aw-book aw-toc__book">
+    <div class="aw-book__page aw-book__page--start aw-toc__page">
+      <div class="aw-toc__head">
+        <p class="aw-toc__title" id="NavigatorTitle">{{ nav_label | escape }}</p>
+        <button type="button" class="aw-toc__close" data-gs-close>{{ 'general.close' | t }}</button>
+      </div>
+      <nav class="aw-toc__nav" aria-labelledby="NavigatorTitle">
+        <ol class="aw-toc__list" role="list">
+          {%- if use_auto -%}
+            {%- if auto_handles.size > 0 -%}
+              <li class="aw-toc__chapter" id="Nav-{{ section_id }}-auto">
+                {%- assign auto_title = 'header.collections' | t -%}
+                {% render 'aw-contents-line', url: routes.collections_url, title: auto_title, number: 1, level: 1 %}
+                <ol class="aw-toc__sub" role="list">
+                  {%- for handle in auto_handles -%}
+                    {%- liquid
+                      assign c = collections[handle]
+                      assign plate_count = plate_count | plus: 1
+                      assign plate_id = 'Plate-' | append: section_id | append: '-' | append: plate_count
+                      assign plate_image = c.featured_image | default: c.products.first.featured_media.preview_image
+                      assign plate_text = c.description | strip_html | truncatewords: 22
+                      capture plate
+                        render 'aw-contents-plate', plate_id: plate_id, image: plate_image, number: forloop.index, title: c.title, text: plate_text, first: forloop.first
+                      endcapture
+                      assign plates = plates | append: plate
+                    -%}
+                    <li>{% render 'aw-contents-line', url: c.url, title: c.title, number: forloop.index, level: 2, count: c.products_count, plate_id: plate_id %}</li>
+                  {%- endfor -%}
+                </ol>
+              </li>
+            {%- endif -%}
+            {%- if aw_blog.articles_count > 0 -%}
+              <li class="aw-toc__chapter">{% render 'aw-contents-line', url: aw_blog.url, title: aw_blog.title, number: 2, level: 1 %}</li>
+            {%- endif -%}
+            {%- for handle in key_pages -%}
+              {%- if pages[handle].title != blank -%}
+                {%- assign page_number = forloop.index | plus: 2 -%}
+                <li class="aw-toc__chapter">{% render 'aw-contents-line', url: pages[handle].url, title: pages[handle].title, number: page_number, level: 1 %}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for link in menu.links -%}
+              {%- liquid
+                assign chapter_plate = ''
+                assign chapter_count = ''
+                if link.type == 'collection_link' and link.object.products_count > 0
+                  assign c = link.object
+                  assign chapter_count = c.products_count
+                  assign plate_count = plate_count | plus: 1
+                  assign chapter_plate = 'Plate-' | append: section_id | append: '-' | append: plate_count
+                  assign plate_image = c.featured_image | default: c.products.first.featured_media.preview_image
+                  assign plate_first = false
+                  if plate_count == 1
+                    assign plate_first = true
+                  endif
+                  assign plate_text = c.description | strip_html | truncatewords: 22
+                  capture plate
+                    render 'aw-contents-plate', plate_id: chapter_plate, image: plate_image, number: forloop.index, title: link.title, text: plate_text, first: plate_first
+                  endcapture
+                  assign plates = plates | append: plate
+                endif
+                assign chapter_number = forloop.index
+              -%}
+              <li class="aw-toc__chapter" id="Nav-{{ section_id }}-{{ forloop.index }}">
+                {% render 'aw-contents-line', url: link.url, title: link.title, number: chapter_number, level: 1, count: chapter_count, plate_id: chapter_plate, current: link.current %}
+                {%- if link.links.size > 0 -%}
+                  <ol class="aw-toc__sub" role="list">
+                    {%- for child in link.links -%}
+                      {%- liquid
+                        assign child_plate = ''
+                        assign child_count = ''
+                        assign c = nil
+                        if child.type == 'collection_link'
+                          assign c = child.object
+                        elsif child.url contains '/collections/'
+                          assign child_handle = child.url | split: '/collections/' | last | split: '?' | first | split: '/' | first
+                          assign c = collections[child_handle]
+                        endif
+                        if c and c.products_count > 0
+                          assign child_count = c.products_count
+                          assign plate_count = plate_count | plus: 1
+                          assign child_plate = 'Plate-' | append: section_id | append: '-' | append: plate_count
+                          assign plate_image = c.featured_image | default: c.products.first.featured_media.preview_image
+                          assign plate_first = false
+                          if plate_count == 1
+                            assign plate_first = true
+                          endif
+                          assign plate_text = c.description | strip_html | truncatewords: 22
+                      capture plate
+                            render 'aw-contents-plate', plate_id: child_plate, image: plate_image, number: forloop.index, title: child.title, text: plate_text, first: plate_first
+                          endcapture
+                          assign plates = plates | append: plate
+                        endif
+                      -%}
+                      <li>{% render 'aw-contents-line', url: child.url, title: child.title, number: forloop.index, level: 2, count: child_count, plate_id: child_plate, current: child.current %}</li>
+                    {%- endfor -%}
+                  </ol>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ol>
+      </nav>
+      <div class="aw-toc__foot">
+        {% render 'localization', id: 'NavLocalization', show_country: true, show_language: true %}
+      </div>
+    </div>
+    <div class="aw-book__page aw-book__page--end aw-toc__plates">
+      {{ plates }}
+    </div>
+  </aw-contents>
+</dialog>

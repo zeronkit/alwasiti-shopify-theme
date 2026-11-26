@@ -1,0 +1,104 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign aw_k = section.id | split: '__' | last | replace: '-', '_'
+  assign aw_p = 'aw.main_list_collections.' | append: aw_k | append: '.'
+  assign aw_d = 'aw.main_list_collections.default.'
+  assign t_eyebrow = section.settings.eyebrow
+  if t_eyebrow == blank
+    assign t_eyebrow = aw_p | append: "eyebrow" | t
+    if t_eyebrow contains 'anslation missing'
+      assign t_eyebrow = aw_d | append: "eyebrow" | t
+      if t_eyebrow contains 'anslation missing'
+        assign t_eyebrow = ''
+      endif
+    endif
+  endif
+  assign t_heading = section.settings.heading
+  if t_heading == blank
+    assign t_heading = aw_p | append: "heading" | t
+    if t_heading contains 'anslation missing'
+      assign t_heading = aw_d | append: "heading" | t
+      if t_heading contains 'anslation missing'
+        assign t_heading = ''
+      endif
+    endif
+  endif
+-%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign heading = t_heading
+  if heading == blank
+    assign heading = 'collections.all_title' | t
+  endif
+-%}
+{%- comment -%}
+  The contents spread: an open book. The start page lists the collections as contents lines (numeral, title,
+  one line of description, a leader and the number of works). The end page shows the plate of the line in focus,
+  large, with "Open the chapter"; it stays in place while the contents scroll. Phones show the contents page,
+  with a small plate under each title.
+{%- endcomment -%}
+<section class="gs-section aw-chapters color-{{ section.settings.color_scheme }}">
+  <div class="gs-wrap">
+    <header class="aw-chapters__head">
+      {%- if t_eyebrow != blank -%}<p class="aw-walltext__eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="gs-display">{{ heading | escape }}</h1>
+    </header>
+    {%- paginate collections by 24 -%}
+      {%- assign plates = '' -%}
+      {%- assign open_label = 'layout.contents.open_chapter' | t -%}
+      <aw-contents class="aw-book aw-chapters__book">
+        <div class="aw-book__page aw-book__page--start">
+          <ol class="aw-chapters__list" role="list">
+            {%- for collection in collections -%}
+              {%- liquid
+                assign number = paginate.current_offset | plus: forloop.index
+                assign plate_id = 'Chapter-' | append: section.id | append: '-' | append: number
+                assign plate_image = collection.featured_image | default: collection.products.first.featured_media.preview_image
+                assign note = collection.description | strip_html | truncatewords: 18
+                capture plate
+                  render 'aw-contents-plate', plate_id: plate_id, image: plate_image, number: number, title: collection.title, text: note, url: collection.url, link_label: open_label, first: forloop.first
+                endcapture
+                assign plates = plates | append: plate
+              -%}
+              <li>{% render 'aw-contents-line', url: collection.url, title: collection.title, number: number, level: 1, count: collection.products_count, note: note, plate_id: plate_id, small_image: plate_image %}</li>
+            {%- endfor -%}
+          </ol>
+          {% render 'pagination', paginate: paginate %}
+        </div>
+        <div class="aw-book__page aw-book__page--end">
+          <div class="aw-chapters__sticky">{{ plates }}</div>
+        </div>
+      </aw-contents>
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.collections_list",
+  "class": "gs-shopify-section",
+  "enabled_on": {
+    "templates": [
+      "list-collections"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

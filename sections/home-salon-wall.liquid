@@ -1,0 +1,214 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign aw_k = section.id | split: '__' | last | replace: '-', '_'
+  assign aw_p = 'aw.home_salon_wall.' | append: aw_k | append: '.'
+  assign aw_d = 'aw.home_salon_wall.default.'
+  assign t_eyebrow = section.settings.eyebrow
+  if t_eyebrow == blank
+    assign t_eyebrow = aw_p | append: "eyebrow" | t
+    if t_eyebrow contains 'anslation missing'
+      assign t_eyebrow = aw_d | append: "eyebrow" | t
+      if t_eyebrow contains 'anslation missing'
+        assign t_eyebrow = ''
+      endif
+    endif
+  endif
+  assign t_heading = section.settings.heading
+  if t_heading == blank
+    assign t_heading = aw_p | append: "heading" | t
+    if t_heading contains 'anslation missing'
+      assign t_heading = aw_d | append: "heading" | t
+      if t_heading contains 'anslation missing'
+        assign t_heading = ''
+      endif
+    endif
+  endif
+  assign t_text = section.settings.text
+  if t_text == blank
+    assign t_text = aw_p | append: "text_html" | t
+    if t_text contains 'anslation missing'
+      assign t_text = aw_d | append: "text_html" | t
+      if t_text contains 'anslation missing'
+        assign t_text = ''
+      endif
+    endif
+  endif
+-%}
+{%- comment -%}
+  Salon wall: works hung close together in mixed sizes, each with a plate number,
+  and a numbered key beside the wall like a gallery floor sheet.
+  The wall is decorative for assistive tech; the key is the accessible list of links.
+  Hovering a key line highlights its work (CSS :has, up to 12 works).
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign collection = section.settings.collection
+  if collection != blank
+    assign products = collection.products
+    assign view_url = collection.url
+  else
+    assign products = collections.all.products | sort: 'published_at' | reverse
+    assign view_url = routes.all_products_collection_url
+  endif
+-%}
+<section class="gs-section gs-salon gs-salon--key-{{ section.settings.key_position }} color-{{ section.settings.color_scheme }}" aria-labelledby="SalonTitle-{{ section.id }}">
+  <div class="gs-wrap">
+    <div class="gs-section__head">
+      <div>
+        {%- if t_eyebrow != blank -%}<p class="gs-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="gs-h2" id="SalonTitle-{{ section.id }}">{{ t_heading | escape }}</h2>
+        {%- if t_text != blank -%}<div class="gs-rte gs-muted">{{ t_text }}</div>{%- endif -%}
+      </div>
+    </div>
+
+    <div class="gs-salon__layout">
+      <div class="gs-salon__wall" aria-hidden="true">
+        {%- if products.size > 0 -%}
+          {%- for product in products limit: section.settings.limit -%}
+            <a class="gs-salon__piece" href="{{ product.url }}" tabindex="-1" data-n="{{ forloop.index }}">
+              <span class="gs-salon__mat">
+                {%- if product.featured_media -%}
+                  {% render 'image', image: product.featured_media.preview_image, alt: '', sizes: '(min-width: 990px) 25vw, 50vw', class: 'gs-salon__img', max: 1200 %}
+                {%- else -%}
+                  {%- assign p = forloop.index | modulo: 6 | plus: 1 -%}
+                  {{ 'product-' | append: p | placeholder_svg_tag: 'gs-placeholder gs-salon__img' }}
+                {%- endif -%}
+              </span>
+              <span class="gs-salon__plate">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            </a>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..6) -%}
+            <span class="gs-salon__piece" data-n="{{ i }}">
+              <span class="gs-salon__mat">{{ 'product-' | append: i | placeholder_svg_tag: 'gs-placeholder gs-salon__img' }}</span>
+              <span class="gs-salon__plate">0{{ i }}</span>
+            </span>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_key -%}
+        <div class="gs-salon__key">
+          <p class="gs-salon__key-title">{{ 'sections.home.key' | t }}</p>
+          <ol class="gs-salon__list" role="list">
+            {%- if products.size > 0 -%}
+              {%- for product in products limit: section.settings.limit -%}
+                <li data-n="{{ forloop.index }}">
+                  <a class="gs-salon__entry" href="{{ product.url }}">
+                    <span class="gs-salon__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                    <span class="gs-salon__what">
+                      <span class="gs-salon__name">{{ product.title | escape }}</span>
+                      {%- if section.settings.show_vendor and product.vendor != blank -%}<span class="gs-salon__by">{{ product.vendor | escape }}</span>{%- endif -%}
+                    </span>
+                    {%- if section.settings.show_price -%}<span class="gs-salon__price">{% render 'price', product: product %}</span>{%- endif -%}
+                  </a>
+                </li>
+              {%- endfor -%}
+            {%- else -%}
+              {%- for i in (1..6) -%}
+                <li data-n="{{ i }}"><span class="gs-salon__entry"><span class="gs-salon__num" aria-hidden="true">0{{ i }}</span><span class="gs-salon__name">{{ 'products.placeholder_title' | t }}</span></span></li>
+              {%- endfor -%}
+            {%- endif -%}
+          </ol>
+          {%- if section.settings.show_view_all -%}
+            <a class="gs-button gs-button--ghost gs-salon__all" href="{{ view_url }}">{{ 'sections.home.view_all_works' | t }} {% render 'icon', name: 'arrow' %}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.salon_wall",
+  "class": "gs-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:labels.collection",
+      "info": "t:info.works_collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "t:labels.products_to_show",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 7
+    },
+    {
+      "type": "checkbox",
+      "id": "show_key",
+      "label": "t:labels.show_key",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "key_position",
+      "label": "t:labels.key_position",
+      "options": [
+        {
+          "value": "end",
+          "label": "t:options.position_end"
+        },
+        {
+          "value": "start",
+          "label": "t:options.position_start"
+        },
+        {
+          "value": "below",
+          "label": "t:options.bottom"
+        }
+      ],
+      "default": "end"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:labels.show_vendor",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "t:labels.show_price",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "t:labels.show_view_all",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.salon_wall"
+    }
+  ]
+}
+{% endschema %}

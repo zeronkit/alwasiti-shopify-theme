@@ -1,0 +1,120 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign aw_k = section.id | split: '__' | last | replace: '-', '_'
+  assign aw_p = 'aw.main_404.' | append: aw_k | append: '.'
+  assign aw_d = 'aw.main_404.default.'
+  assign t_heading = section.settings.heading
+  if t_heading == blank
+    assign t_heading = aw_p | append: "heading" | t
+    if t_heading contains 'anslation missing'
+      assign t_heading = aw_d | append: "heading" | t
+      if t_heading contains 'anslation missing'
+        assign t_heading = ''
+      endif
+    endif
+  endif
+-%}
+{%- comment -%}
+  404: an empty frame hanging on the wall with its museum label, a search field, the store's
+  busiest collections and a row of new works. The frame only sways when motion is allowed.
+{%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign auto_list = ''
+  assign auto_count = 0
+  for c in collections limit: 30
+    if c.products_count > 0 and c.handle != 'all' and c.handle != 'frontpage' and auto_count < 6
+      assign auto_list = auto_list | append: c.handle | append: ','
+      assign auto_count = auto_count | plus: 1
+    endif
+  endfor
+  assign auto_handles = auto_list | split: ','
+  assign picks = collections.all.products | sort: 'published_at' | reverse
+  assign heading = t_heading
+  if heading == blank
+    assign heading = 'not_found.title' | t
+  endif
+-%}
+{%- comment -%}
+  The empty place on the wall: a few small works hang in a row at one eye line, and in the middle of the row
+  there is a gap, a dashed outline with its hanging pin. The label under the gap carries the message, the search
+  field and the way back to the collection. Under the wall, the collections as a short contents list.
+  Phones: two works above, then the gap and its label at full width.
+{%- endcomment -%}
+<section class="aw-gap color-{{ section.settings.color_scheme }}">
+  <div class="aw-gap__wall">
+    <div class="gs-wrap aw-gap__row">
+      {%- if section.settings.show_products -%}
+        {%- for product in picks limit: 2 -%}
+          {%- render 'aw-gap-work', product: product, index: forloop.index -%}
+        {%- endfor -%}
+      {%- endif -%}
+      <div class="aw-gap__space">
+        <span class="aw-gap__pin" aria-hidden="true"></span>
+        <span class="aw-gap__outline" aria-hidden="true"></span>
+        <div class="aw-gap__label">
+          <p class="aw-gap__code">{{ 'not_found.work_title' | t }}</p>
+          <h1 class="aw-gap__title">{{ heading | escape }}</h1>
+          <p class="aw-gap__text">{{ 'not_found.text' | t }}</p>
+          {% render 'search-form', id: 'NotFoundSearch', predictive: false %}
+          <a class="gs-button gs-button--primary" href="{{ routes.all_products_collection_url }}">{{ 'layout.missing.continue' | t }} {% render 'icon', name: 'arrow' %}</a>
+        </div>
+      </div>
+      {%- if section.settings.show_products -%}
+        {%- for product in picks offset: 2 limit: 2 -%}
+          {%- assign gap_index = forloop.index | plus: 2 -%}
+          {%- render 'aw-gap-work', product: product, index: gap_index -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+  {%- if section.settings.show_collections and auto_handles.size > 0 -%}
+    <nav class="gs-wrap aw-gap__contents" aria-labelledby="NotFoundCollections-{{ section.id }}">
+      <h2 class="aw-idx__heading" id="NotFoundCollections-{{ section.id }}">{{ 'not_found.collections' | t }}</h2>
+      <ol class="aw-gap__list" role="list">
+        {%- for handle in auto_handles -%}
+          {%- assign c = collections[handle] -%}
+          <li>{% render 'aw-contents-line', url: c.url, title: c.title, number: forloop.index, level: 2, count: c.products_count %}</li>
+        {%- endfor -%}
+      </ol>
+    </nav>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:names.not_found",
+  "class": "gs-shopify-section",
+  "enabled_on": {
+    "templates": [
+      "404"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "info": "t:info.heading_fallback"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collections",
+      "label": "t:labels.show_collections",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_products",
+      "label": "t:labels.show_new_works",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

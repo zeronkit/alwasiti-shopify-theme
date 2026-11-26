@@ -1,0 +1,383 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign aw_k = section.id | split: '__' | last | replace: '-', '_'
+  assign aw_p = 'aw.home_exhibition.' | append: aw_k | append: '.'
+  assign aw_d = 'aw.home_exhibition.default.'
+  assign t_eyebrow = section.settings.eyebrow
+  if t_eyebrow == blank
+    assign t_eyebrow = aw_p | append: "eyebrow" | t
+    if t_eyebrow contains 'anslation missing'
+      assign t_eyebrow = aw_d | append: "eyebrow" | t
+      if t_eyebrow contains 'anslation missing'
+        assign t_eyebrow = ''
+      endif
+    endif
+  endif
+  assign t_heading = section.settings.heading
+  if t_heading == blank
+    assign t_heading = aw_p | append: "heading" | t
+    if t_heading contains 'anslation missing'
+      assign t_heading = aw_d | append: "heading" | t
+      if t_heading contains 'anslation missing'
+        assign t_heading = ''
+      endif
+    endif
+  endif
+  assign t_dates = section.settings.dates
+  if t_dates == blank
+    assign t_dates = aw_p | append: "dates" | t
+    if t_dates contains 'anslation missing'
+      assign t_dates = aw_d | append: "dates" | t
+      if t_dates contains 'anslation missing'
+        assign t_dates = ''
+      endif
+    endif
+  endif
+  assign t_text = section.settings.text
+  if t_text == blank
+    assign t_text = aw_p | append: "text_html" | t
+    if t_text contains 'anslation missing'
+      assign t_text = aw_d | append: "text_html" | t
+      if t_text contains 'anslation missing'
+        assign t_text = ''
+      endif
+    endif
+  endif
+  assign t_button_label = section.settings.button_label
+  if t_button_label == blank
+    assign t_button_label = aw_p | append: "button_label" | t
+    if t_button_label contains 'anslation missing'
+      assign t_button_label = aw_d | append: "button_label" | t
+      if t_button_label contains 'anslation missing'
+        assign t_button_label = ''
+      endif
+    endif
+  endif
+  assign t_second_button_label = section.settings.second_button_label
+  if t_second_button_label == blank
+    assign t_second_button_label = aw_p | append: "second_button_label" | t
+    if t_second_button_label contains 'anslation missing'
+      assign t_second_button_label = aw_d | append: "second_button_label" | t
+      if t_second_button_label contains 'anslation missing'
+        assign t_second_button_label = ''
+      endif
+    endif
+  endif
+  assign t_plate = section.settings.plate
+  if t_plate == blank
+    assign t_plate = aw_p | append: "plate" | t
+    if t_plate contains 'anslation missing'
+      assign t_plate = aw_d | append: "plate" | t
+      if t_plate contains 'anslation missing'
+        assign t_plate = ''
+      endif
+    endif
+  endif
+  assign t_artist = section.settings.artist
+  if t_artist == blank
+    assign t_artist = aw_p | append: "artist" | t
+    if t_artist contains 'anslation missing'
+      assign t_artist = aw_d | append: "artist" | t
+      if t_artist contains 'anslation missing'
+        assign t_artist = ''
+      endif
+    endif
+  endif
+  assign t_art_title = section.settings.art_title
+  if t_art_title == blank
+    assign t_art_title = aw_p | append: "art_title" | t
+    if t_art_title contains 'anslation missing'
+      assign t_art_title = aw_d | append: "art_title" | t
+      if t_art_title contains 'anslation missing'
+        assign t_art_title = ''
+      endif
+    endif
+  endif
+  assign t_year = section.settings.year
+  if t_year == blank
+    assign t_year = aw_p | append: "year" | t
+    if t_year contains 'anslation missing'
+      assign t_year = aw_d | append: "year" | t
+      if t_year contains 'anslation missing'
+        assign t_year = ''
+      endif
+    endif
+  endif
+  assign t_medium = section.settings.medium
+  if t_medium == blank
+    assign t_medium = aw_p | append: "medium" | t
+    if t_medium contains 'anslation missing'
+      assign t_medium = aw_d | append: "medium" | t
+      if t_medium contains 'anslation missing'
+        assign t_medium = ''
+      endif
+    endif
+  endif
+  assign t_dimensions = section.settings.dimensions
+  if t_dimensions == blank
+    assign t_dimensions = aw_p | append: "dimensions" | t
+    if t_dimensions contains 'anslation missing'
+      assign t_dimensions = aw_d | append: "dimensions" | t
+      if t_dimensions contains 'anslation missing'
+        assign t_dimensions = ''
+      endif
+    endif
+  endif
+-%}
+{%- comment -%}
+  Exhibition opening, "the wall": one tall plain wall. The show title and dates are wall text at the top start,
+  with the button under them. One work hangs centred with a wide mat and empty wall around it; its museum label
+  is a small card at the lower end side of the work, level with its bottom edge. Phones: wall text, work, label.
+  Falls back to the chosen product, then the first store product with an image. The work is never cropped.
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign art = section.settings.product
+  assign image = section.settings.image
+  if image == blank and art == blank
+    for candidate in collections.all.products limit: 12
+      if candidate.featured_media
+        assign art = candidate
+        break
+      endif
+    endfor
+  endif
+  if image == blank and art != blank
+    assign image = art.featured_media.preview_image
+  endif
+  assign art_title = t_art_title | default: art.title
+  assign artist = t_artist | default: art.vendor
+-%}
+<section class="aw-hangwall color-{{ section.settings.color_scheme }}" aria-labelledby="ExhibitTitle-{{ section.id }}">
+  <div class="gs-wrap aw-hangwall__wall">
+    <header class="aw-hangwall__text">
+      {%- if t_eyebrow != blank -%}<p class="aw-walltext__eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="aw-hangwall__title" id="ExhibitTitle-{{ section.id }}">{{ t_heading | escape }}</h2>
+      {%- if t_dates != blank -%}<p class="aw-hangwall__dates">{{ t_dates | escape }}</p>{%- endif -%}
+      {%- if t_text != blank -%}<div class="gs-rte aw-hangwall__intro">{{ t_text }}</div>{%- endif -%}
+      <div class="aw-hangwall__actions">
+        {%- if t_button_label != blank -%}
+          <a class="gs-button gs-button--primary" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ t_button_label | escape }} {% render 'icon', name: 'arrow' %}</a>
+        {%- endif -%}
+        {%- if t_second_button_label != blank -%}
+          <a class="gs-button gs-button--text" href="{{ section.settings.second_link | default: routes.collections_url }}">{{ t_second_button_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    </header>
+    <figure class="aw-hangwall__work">
+      <div class="aw-hangwall__piece aw-hangwall__piece--{{ section.settings.frame_style }}">
+        {%- if image != blank -%}
+          {% render 'image', image: image, alt: art_title, sizes: '(min-width: 990px) 40vw, 90vw', eager: section.settings.eager, class: 'aw-hangwall__img' %}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'gs-placeholder aw-hangwall__img' }}
+        {%- endif -%}
+      </div>
+      {%- if section.settings.show_label -%}
+        <figcaption class="aw-hangwall__label">
+          {%- if t_plate != blank -%}<span class="aw-hangwall__plate">{{ t_plate | escape }}</span>{%- endif -%}
+          {%- if artist != blank -%}<span class="aw-hangwall__artist">{{ artist | escape }}</span>{%- endif -%}
+          {%- if art_title != blank -%}
+            <span class="aw-hangwall__name">{{ art_title | escape }}{% if t_year != blank %}<span class="aw-hangwall__year">, {{ t_year | escape }}</span>{% endif %}</span>
+          {%- endif -%}
+          {%- if t_medium != blank -%}<span class="aw-hangwall__meta">{{ t_medium | escape }}</span>{%- endif -%}
+          {%- if t_dimensions != blank -%}<span class="aw-hangwall__meta">{{ t_dimensions | escape }}</span>{%- endif -%}
+          {%- if art != blank -%}
+            {%- if section.settings.show_price -%}<span class="aw-hangwall__price">{% render 'price', product: art %}</span>{%- endif -%}
+            <a class="aw-hangwall__link" href="{{ art.url }}">{{ 'sections.home.view_work' | t }}<span class="gs-visually-hidden">: {{ art.title | escape }}</span> {% render 'icon', name: 'arrow' %}</a>
+          {%- endif -%}
+        </figcaption>
+      {%- endif -%}
+    </figure>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.exhibition",
+  "class": "gs-shopify-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "text",
+      "id": "dates",
+      "label": "t:labels.dates"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:labels.link"
+    },
+    {
+      "type": "text",
+      "id": "second_button_label",
+      "label": "t:labels.second_button_label"
+    },
+    {
+      "type": "url",
+      "id": "second_link",
+      "label": "t:labels.second_link"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.artwork"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:labels.product",
+      "info": "t:info.exhibition_product"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image",
+      "info": "t:info.exhibition_image"
+    },
+    {
+      "type": "checkbox",
+      "id": "eager",
+      "label": "t:labels.load_first",
+      "default": true,
+      "info": "t:info.load_first"
+    },
+    {
+      "type": "select",
+      "id": "frame_style",
+      "label": "t:labels.frame_style",
+      "options": [
+        {
+          "value": "frame",
+          "label": "t:options.card_frame"
+        },
+        {
+          "value": "mat",
+          "label": "t:options.card_mat"
+        },
+        {
+          "value": "bare",
+          "label": "t:options.card_bare"
+        }
+      ],
+      "default": "frame"
+    },
+    {
+      "type": "select",
+      "id": "art_position",
+      "label": "t:labels.art_position",
+      "options": [
+        {
+          "value": "end",
+          "label": "t:options.position_end"
+        },
+        {
+          "value": "start",
+          "label": "t:options.position_start"
+        }
+      ],
+      "default": "end"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.wall_label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_label",
+      "label": "t:labels.show_wall_label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "label_position",
+      "label": "t:labels.label_position",
+      "options": [
+        {
+          "value": "beside",
+          "label": "t:options.beside"
+        },
+        {
+          "value": "below",
+          "label": "t:options.bottom"
+        }
+      ],
+      "default": "beside"
+    },
+    {
+      "type": "text",
+      "id": "plate",
+      "label": "t:labels.plate_number"
+    },
+    {
+      "type": "text",
+      "id": "artist",
+      "label": "t:labels.artist_name",
+      "info": "t:info.artist_fallback"
+    },
+    {
+      "type": "text",
+      "id": "art_title",
+      "label": "t:labels.art_title",
+      "info": "t:info.title_fallback"
+    },
+    {
+      "type": "text",
+      "id": "year",
+      "label": "t:labels.year"
+    },
+    {
+      "type": "text",
+      "id": "medium",
+      "label": "t:labels.medium"
+    },
+    {
+      "type": "text",
+      "id": "dimensions",
+      "label": "t:labels.dimensions"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "t:labels.show_price",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.exhibition"
+    }
+  ]
+}
+{% endschema %}

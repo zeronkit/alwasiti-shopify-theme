@@ -1,0 +1,13 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  A small work hanging beside the gap on the 404 wall. Params: product, index (1 to 4; 3 and 4 hide on phones)
+{%- endcomment -%}
+{%- assign image = product.featured_media.preview_image -%}
+<a class="aw-gap__work aw-gap__work--{{ index }}" href="{{ product.url }}">
+  <span class="aw-gap__frame">
+    {%- if image -%}
+      {% render 'image', image: image, sizes: '(min-width: 750px) 160px, 30vw', max: 480, alt: '' %}
+    {%- endif -%}
+  </span>
+  <span class="gs-visually-hidden">{{ product.title | escape }}</span>
+</a>

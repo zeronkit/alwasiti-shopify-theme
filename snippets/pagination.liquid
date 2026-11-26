@@ -1,0 +1,62 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Params: paginate, style ('numbered' | 'load_more' | 'infinite'), shown (items shown up to this page),
+          wall (true: "Previous wall / Next wall" with the page numbers as roman numerals, for the gallery wall)
+  Load more and infinite scroll are enhancements: without JavaScript the button is a link to the next page.
+{%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  {%- if style == 'load_more' or style == 'infinite' -%}
+    {%- liquid
+      assign shown = shown | default: paginate.current_offset | plus: 0
+      assign percent = shown | times: 100 | divided_by: paginate.items
+    -%}
+    <div class="gs-load-more" data-gs-load-more data-mode="{{ style }}">
+      <p class="gs-small gs-muted" role="status">{{ 'collections.showing' | t: shown: shown, total: paginate.items }}</p>
+      <span class="gs-load-more__bar" aria-hidden="true"><span style="inline-size: {{ percent }}%;"></span></span>
+      {%- if paginate.next -%}
+        <a class="gs-button gs-button--ghost" href="{{ paginate.next.url }}" data-gs-more>{{ 'collections.load_more' | t }}</a>
+      {%- endif -%}
+    </div>
+  {%- elsif wall -%}
+    <nav class="aw-walls" aria-label="{{ 'general.pagination.label' | t }}">
+      <p class="aw-walls__step aw-walls__step--prev">
+        {%- if paginate.previous -%}
+          <a href="{{ paginate.previous.url }}" rel="prev" data-gs-facet-link>{% render 'icon', name: 'back' %}<span>{{ 'layout.wall.previous_wall' | t }}</span></a>
+        {%- endif -%}
+      </p>
+      <p class="aw-walls__where">
+        <span class="aw-walls__roman" aria-hidden="true"><span class="aw-roman" style="--n: {{ paginate.current_page }};"></span> / <span class="aw-roman" style="--n: {{ paginate.pages }};"></span></span>
+        <span class="gs-visually-hidden">{{ 'layout.wall.wall_of' | t: number: paginate.current_page, total: paginate.pages }}</span>
+      </p>
+      <p class="aw-walls__step aw-walls__step--next">
+        {%- if paginate.next -%}
+          <a href="{{ paginate.next.url }}" rel="next" data-gs-facet-link><span>{{ 'layout.wall.next_wall' | t }}</span>{% render 'icon', name: 'chevron' %}</a>
+        {%- endif -%}
+      </p>
+    </nav>
+  {%- else -%}
+    <nav class="gs-pagination" aria-label="{{ 'general.pagination.label' | t }}">
+      <ul role="list">
+        {%- if paginate.previous -%}
+          <li><a href="{{ paginate.previous.url }}" class="gs-pagination__step" data-gs-facet-link>{% render 'icon', name: 'back' %}<span class="gs-visually-hidden">{{ 'general.pagination.previous' | t }}</span></a></li>
+        {%- endif -%}
+        {%- for part in paginate.parts -%}
+          <li>
+            {%- if part.is_link -%}
+              <a href="{{ part.url }}" data-gs-facet-link>
+                <span class="gs-visually-hidden">{{ 'general.pagination.page' | t: number: part.title }}</span><span aria-hidden="true">{{ part.title }}</span>
+              </a>
+            {%- elsif part.title == paginate.current_page -%}
+              <span aria-current="page"><span class="gs-visually-hidden">{{ 'general.pagination.page' | t: number: part.title }}</span><span aria-hidden="true">{{ part.title }}</span></span>
+            {%- else -%}
+              <span>{{ part.title }}</span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+        {%- if paginate.next -%}
+          <li><a href="{{ paginate.next.url }}" class="gs-pagination__step" data-gs-facet-link>{% render 'icon', name: 'chevron' %}<span class="gs-visually-hidden">{{ 'general.pagination.next' | t }}</span></a></li>
+        {%- endif -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+{%- endif -%}

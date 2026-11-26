@@ -1,0 +1,793 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "general": {
+    "announcements": "Announcements",
+    "back": "Back",
+    "close": "Close",
+    "error": "Something went wrong. Please try again.",
+    "new_window": "opens in a new window",
+    "pause_video": "Pause background video",
+    "per": "per",
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{ number }}"
+    },
+    "pause_announcements": "Pause announcements",
+    "close_announcements": "Close announcements",
+    "slider": {
+      "previous": "Scroll back: {{ label }}",
+      "next": "Scroll forward: {{ label }}"
+    },
+    "home": "Home"
+  },
+  "header": {
+    "shop": "Shop",
+    "primary_nav": "Primary",
+    "quick_nav": "Quick links",
+    "search": "Search",
+    "collections": "Collections",
+    "view_all_plain": "View all",
+    "secondary_nav": "More links"
+  },
+  "localization": {
+    "country_label": "Country/region",
+    "language_label": "Language"
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search the store",
+    "placeholder": "Search for a piece, colour or style",
+    "submit": "Search",
+    "suggestions": "Search suggestions",
+    "results_for": "Results for \"{{ terms }}\"",
+    "view_all": "See all results for \"{{ terms }}\"",
+    "page": "Page",
+    "results_count": {
+      "one": "{{ count }} suggestion",
+      "other": "{{ count }} suggestions"
+    },
+    "page_heading": "What are you looking for?",
+    "tabs_label": "Result types",
+    "tab_all": "All",
+    "tab_products": "Products",
+    "tab_articles": "Articles",
+    "tab_pages": "Pages",
+    "matching_collections": "Matching collections",
+    "no_results_title": "Nothing found for \"{{ terms }}\"",
+    "no_results_hint": "Check the spelling, try a shorter or more general word, or pick one of the searches below.",
+    "you_may_like": "You may like",
+    "popular": "Popular searches",
+    "recent": "Recent searches",
+    "recent_clear": "Clear",
+    "new_in": "New in",
+    "archive": "Archive"
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "unavailable_short": "out of stock",
+    "new": "New",
+    "view_details": "View full details",
+    "placeholder_title": "Your product",
+    "placeholder_help": "Choose a product in the theme editor to show it here.",
+    "sizes_label": "Sizes in stock:",
+    "colours_count": {
+      "one": "{{ count }} colour",
+      "other": "{{ count }} colours"
+    },
+    "tax_included": "Tax included.",
+    "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+    "purchase_options": "Purchase options",
+    "one_time": "One-time purchase",
+    "quantity": "Quantity",
+    "quantity_down": "Decrease quantity",
+    "quantity_up": "Increase quantity",
+    "price": {
+      "regular": "Regular price",
+      "sale": "Sale price",
+      "unit": "Unit price",
+      "from": "From {{ price }}"
+    },
+    "media": {
+      "gallery": "Product images",
+      "play_video": "Play video",
+      "load_model": "Load 3D model",
+      "view_in_space": "View in your space",
+      "zoom": "Open larger image",
+      "previous": "Previous image",
+      "next": "Next image"
+    },
+    "pickup": {
+      "available_at_html": "Pickup available at <strong>{{ location }}</strong>",
+      "unavailable_at_html": "Pickup currently unavailable at <strong>{{ location }}</strong>",
+      "view_stores": "Check other stores",
+      "ready": "Ready for pickup:",
+      "not_ready": "Not available for pickup right now"
+    },
+    "tabs": {
+      "materials": "Materials",
+      "care": "Care",
+      "shipping_policy": "Shipping policy",
+      "refund_policy": "Returns and refunds policy"
+    },
+    "show_colour": "Show {{ colour }}",
+    "colour_map": "noir:black,blanc:white,gris:grey,vert:green,rouge:red,bleu:blue,marine:navy,rose:pink,jaune:yellow,beige:beige,marron:brown,violet:purple,doré:gold,argenté:silver,crème:cream,negro:black,blanco:white,gris:grey,verde:green,rojo:red,azul:blue,marino:navy,rosa:pink,amarillo:yellow,marrón:brown,morado:purple,dorado:gold,plateado:silver,crema:cream,schwarz:black,weiß:white,weiss:white,grau:grey,grün:green,rot:red,blau:blue,marineblau:navy,gelb:yellow,braun:brown,lila:purple,golden:gold,silbern:silver",
+    "option_names": {
+      "colour": "Color,Colour,Couleur,Farbe,Colore,Kleur,Kolor,Renk,Cor",
+      "size": "Size,Taille,Größe,Talla,Taglia,Maat,Rozmiar,Beden,Tamanho",
+      "frame": "Frame,Framing,Frame colour,Frame color,Frame style"
+    },
+    "art": {
+      "more_by": "More by {{ artist }}",
+      "medium": "Medium",
+      "support": "Support",
+      "size": "Size",
+      "year": "Year",
+      "edition": "Edition",
+      "edition_number": "No. {{ number }} of {{ size }}",
+      "edition_of": "Limited edition of {{ size }}",
+      "unique": "Unique work",
+      "signature": "Signature",
+      "signed": "Hand signed by the artist",
+      "unsigned": "Unsigned",
+      "framing": "Framing",
+      "remaining": {
+        "one": "{{ count }} of {{ size }} still available",
+        "other": "{{ count }} of {{ size }} still available"
+      },
+      "view_on_wall": "View on a wall",
+      "wall_colour": "Wall colour",
+      "wall_white": "White",
+      "wall_stone": "Stone",
+      "wall_green": "Green",
+      "wall_charcoal": "Charcoal",
+      "wall_caption": "Shown to scale on a wall {{ wall }} m wide. Artwork: {{ size }}.",
+      "wall_caption_approx": "Shown on a wall {{ wall }} m wide. The artwork size is approximate.",
+      "collector_notes": "Collector notes",
+      "certificate": "Certificate of authenticity included",
+      "materials_default_html": "<p>Made with archival materials chosen to last for generations. Paper, inks and pigments are listed in the details above.</p><h4>Care</h4><p>Hang away from direct sunlight and damp walls. Handle the work by its edges with clean, dry hands, and dust the frame with a soft dry cloth.</p>",
+      "shipping_default_html": "<p>Each work is packed by hand, flat in a rigid box or rolled in a strong tube, and insured in transit. Delivery times and costs for your address are shown at checkout.</p><p>If a work arrives damaged, tell us within 7 days and we will replace or refund it.</p>",
+      "frames_list_default": "Black, White, Natural oak, Unframed"
+    },
+    "badge_sale": "Sale"
+  },
+  "collections": {
+    "eyebrow": "Collection",
+    "all_title": "Collections",
+    "filter": "Filter",
+    "sort_by": "Sort by",
+    "from": "From",
+    "to": "To",
+    "clear_all": "Clear all",
+    "remove_filter": "Remove filter",
+    "show_results": "Show results",
+    "shop_by_colour": "Shop by colour",
+    "colours_in": "Colours in {{ collection }}",
+    "empty": "No products match these filters.",
+    "view_all": "View all",
+    "placeholder_title": "Your collection",
+    "product_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "showing": "Showing {{ shown }} of {{ total }}",
+    "load_more": "Load more",
+    "show": "Show",
+    "per_page": "{{ number }} per page",
+    "works_on_view": {
+      "one": "{{ count }} work on view",
+      "other": "{{ count }} works on view"
+    }
+  },
+  "cart": {
+    "title": "Cart",
+    "title_with_count": {
+      "one": "Cart, {{ count }} item",
+      "other": "Cart, {{ count }} items"
+    },
+    "added": "Added to your cart",
+    "empty": "Your cart is empty",
+    "continue": "Continue shopping",
+    "remove": "Remove",
+    "quantity_for": "Quantity for {{ title }}",
+    "note": "Order note",
+    "subtotal": "Subtotal",
+    "duties_taxes_included": "Duties and taxes included. Shipping calculated at checkout.",
+    "taxes_included": "Taxes included. Shipping calculated at checkout.",
+    "taxes_at_checkout": "Taxes and shipping calculated at checkout.",
+    "checkout": "Check out",
+    "update": "Update cart",
+    "view": "View cart",
+    "selection": "Your selection",
+    "works_count": {
+      "one": "{{ count }} work",
+      "other": "{{ count }} works"
+    },
+    "care_label": "Packing and care",
+    "empty_hint": "Nothing on the wall yet. Browse the works and add the ones you love.",
+    "start_collection": "Start a collection",
+    "new_on_the_wall": "New on the wall",
+    "each": "{{ price }} each",
+    "note_hint": "A dedication, a gift message or framing wishes"
+  },
+  "sections": {
+    "drop": {
+      "live": "Out now",
+      "upcoming": "Coming soon",
+      "notify": "Sign up and we will email you when this drop is live.",
+      "piece": "Piece",
+      "see_all": "See the full drop"
+    },
+    "home": {
+      "view_work": "View the work",
+      "works_by": "Works by {{ name }}",
+      "view_all_works": "View all works",
+      "key": "Key to the wall",
+      "preview_size": "Preview a print size",
+      "sizes_empty": "Add print sizes to this section in the theme editor.",
+      "show_current": "Now showing",
+      "show_upcoming": "Upcoming",
+      "show_past": "Past",
+      "shows_empty": "Add shows to this section in the theme editor.",
+      "collection_placeholder": "Your collection",
+      "works_count": {
+        "one": "1 work",
+        "other": "{{ count }} works"
+      }
+    }
+  },
+  "newsletter": {
+    "label": "Email address",
+    "button": "Sign up",
+    "success": "Thanks for signing up."
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone number",
+    "message": "Message",
+    "send": "Send",
+    "success": "Thanks for writing to us. We will get back to you as soon as we can.",
+    "title": "Contact form",
+    "order": "Order number",
+    "topic": "Topic",
+    "consent": "Consent",
+    "consent_yes": "Yes",
+    "consent_default": "I agree that my details are used to answer this message.",
+    "error_heading": "Please check the form:",
+    "required_note": "Fields marked * are required.",
+    "info_label": "Other ways to reach us",
+    "hours": "Opening hours",
+    "address": "Address",
+    "commissions": "Commissions",
+    "more_pages": "Help and information"
+  },
+  "blogs": {
+    "all": "All",
+    "tags": "Topics",
+    "empty": "No posts yet.",
+    "comments": {
+      "title": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      },
+      "leave": "Leave a comment",
+      "name": "Name",
+      "email": "Email",
+      "message": "Comment",
+      "post": "Post comment",
+      "posted": "Your comment was posted.",
+      "moderated": "Thanks. Your comment will appear once it is approved.",
+      "moderation_note": "Comments are checked before they are published."
+    },
+    "published": "Published",
+    "author": "Written by"
+  },
+  "footer": {
+    "credit": "Theme by ZeronKit",
+    "payment_methods": "Payment methods",
+    "policies": "Policies"
+  },
+  "social": {
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "facebook": "Facebook",
+    "pinterest": "Pinterest",
+    "youtube": "YouTube",
+    "snapchat": "Snapchat",
+    "twitter": "X"
+  },
+  "not_found": {
+    "title": "This folio is missing from the book",
+    "text": "The link may be old or the page may have moved. Try a search instead.",
+    "collections": "Popular collections",
+    "work_title": "Folio 404, missing",
+    "work_medium": "A page that was never bound",
+    "work_size": "Ruled margins, no picture",
+    "new_works": "New works"
+  },
+  "password": {
+    "opening_soon": "Opening soon",
+    "newsletter": "Leave your email to hear when we open.",
+    "enter": "Enter with password",
+    "label": "Password",
+    "submit": "Enter",
+    "owner_html": "Are you the store owner? <a href=\"{{ link }}\">Log in here</a>",
+    "powered_by_html": "This shop will be powered by {{ shopify }}"
+  },
+  "gift_card": {
+    "title": "Your {{ value }} gift card for {{ shop }}",
+    "heading": "Your gift card",
+    "initial_value": "Original value {{ value }}",
+    "expired": "Expired or disabled",
+    "expires_on": "Expires on {{ date }}",
+    "code_label": "Gift card code",
+    "copy": "Copy code",
+    "copied": "Code copied",
+    "qr_label": "QR code for this gift card",
+    "apple_wallet": "Add to Apple Wallet",
+    "shop": "Start shopping",
+    "print": "Print"
+  },
+  "aw": {
+    "product_recommendations": {
+      "default": {
+        "eyebrow": "Turn the page",
+        "heading": "More works to discover"
+      },
+      "related": {
+        "eyebrow": "Turn the page",
+        "heading": "More works to discover"
+      }
+    },
+    "newsletter": {
+      "default": {
+        "heading": "Add your name to the register",
+        "text_html": "<p>Hear about new works and print releases. No spam, unsubscribe any time.</p>"
+      },
+      "newsletter": {
+        "eyebrow": "The register",
+        "heading": "Add your name to the register",
+        "text_html": "<p>One short letter when a new series or edition is released. No spam, unsubscribe any time.</p>"
+      }
+    },
+    "footer": {
+      "default": {
+        "brand_text_html": "<p>Original works, signed editions and archival prints, made and framed by hand.</p>",
+        "menu_heading": "Help",
+        "text_heading": "About the studio",
+        "text_text_html": "<p>Tell visitors who makes the work and how each piece is made.</p>",
+        "newsletter_heading": "Studio letters",
+        "newsletter_text_html": "<p>New editions and open studio dates, a few times a year.</p>"
+      },
+      "footer": {
+        "brand_text_html": "<p>Original works, signed editions and archival prints, made and framed by hand in Baghdad.</p>",
+        "menu_1_heading": "The collection",
+        "menu_2_heading": "The studio",
+        "newsletter_1_heading": "Studio letters",
+        "newsletter_1_text_html": "<p>New editions and open studio dates, a few times a year.</p>"
+      }
+    },
+    "home_shows": {
+      "default": {
+        "eyebrow": "Where the work has been",
+        "heading": "Exhibitions and fairs",
+        "text_html": "<p>See the work in person. Originals travel to each show and can be reserved in advance.</p>",
+        "show_date_text": "Every first Saturday",
+        "show_title": "Open studio",
+        "show_venue": "The studio, by appointment",
+        "show_city": "Baghdad"
+      },
+      "shows": {
+        "eyebrow": "Where the work has been",
+        "heading": "Exhibitions and fairs",
+        "text_html": "<p>See the work in person. Originals travel to each show and can be reserved in advance.</p>",
+        "show_1_date_text": "4 Dec 2026 to 31 Jan 2027",
+        "show_1_title": "Pictures with a margin",
+        "show_1_venue": "Studio gallery, ground floor",
+        "show_1_city": "Baghdad",
+        "show_2_date_text": "12 to 15 Mar 2027",
+        "show_2_title": "Works on paper fair",
+        "show_2_venue": "Hall B, stand 14",
+        "show_2_city": "Dubai",
+        "show_3_date_text": "Every first Saturday",
+        "show_3_title": "Open studio",
+        "show_3_venue": "The studio, by appointment",
+        "show_3_city": "Baghdad",
+        "show_4_date_text": "Sep to Oct 2026",
+        "show_4_title": "The painted page",
+        "show_4_venue": "Group show",
+        "show_4_city": "Amman"
+      }
+    },
+    "home_artist": {
+      "default": {
+        "eyebrow": "The painters",
+        "role": "Painter and printmaker",
+        "bio_html": "<p>Tell visitors who makes the work, where the studio is and how each piece is made.</p>",
+        "quote": "A picture needs a margin, a caption and a good frame.",
+        "caption": "In the studio",
+        "fact_label": "Medium",
+        "fact_value": "Oil, gouache and ink"
+      },
+      "artist": {
+        "eyebrow": "The painters",
+        "role": "A studio collective in Baghdad",
+        "bio_html": "<p>We are a small group of painters and printmakers sharing one workshop in Baghdad. We paint originals, print every edition ourselves on cotton rag paper and have each frame made by hand two streets away.</p>",
+        "quote": "A picture needs a margin, a caption and a good frame. Then it can live on a wall for a lifetime.",
+        "caption": "In the studio",
+        "fact_1_label": "Medium",
+        "fact_1_value": "Oil, gouache and ink",
+        "fact_2_label": "Studio",
+        "fact_2_value": "Baghdad, since 2014",
+        "fact_3_label": "Editions",
+        "fact_3_value": "Signed and numbered by hand"
+      }
+    },
+    "colour_story": {
+      "default": {
+        "eyebrow": "By colour",
+        "heading": "Find a work for your room",
+        "palette_name": "Earth pigments",
+        "palette_note": "Ochre, sienna and clay"
+      },
+      "palettes": {
+        "eyebrow": "By colour",
+        "heading": "Find a work for your room",
+        "palette_1_name": "Lapis and indigo",
+        "palette_1_note": "Prussian blues, indigo and paper white",
+        "palette_2_name": "Earth pigments",
+        "palette_2_note": "Ochre, sienna and clay",
+        "palette_3_name": "Ink and graphite",
+        "palette_3_note": "Black, greys and bare paper"
+      }
+    },
+    "contact_form": {
+      "default": {
+        "eyebrow": "Correspondence",
+        "heading": "Write to the studio",
+        "intro_html": "<p>Questions about an order, a print size, framing or a commission? Send us a note and we will reply by email.</p>",
+        "button_label": "Send the letter",
+        "success_message": "Thank you for your letter. We will reply within one working day.",
+        "info_commissions_html": "<p>Open for commissions. Tell us the size, the medium and when you need it, and we will reply with a quote.</p>",
+        "info_hours_html": "<p>Saturday to Thursday, 10:00 to 18:00</p>",
+        "name_label": "Name",
+        "email_label": "Email",
+        "phone_label": "Phone number",
+        "order_label": "Order number",
+        "order_placeholder": "#1001",
+        "topic_label": "Topic",
+        "topic_options": "Order, Print size, Framing, Commission, Other",
+        "topic_placeholder": "Choose a topic",
+        "message_label": "Message",
+        "consent_text_html": "I agree that my details are used to answer this message."
+      },
+      "form": {
+        "eyebrow": "Correspondence",
+        "heading": "Write to the studio",
+        "button_label": "Send the letter",
+        "info_hours_html": "<p>Saturday to Thursday, 10:00 to 18:00, Baghdad time</p>",
+        "name_label": "Name",
+        "email_label": "Email",
+        "topic_label": "Topic",
+        "topic_placeholder": "Choose a topic",
+        "topic_options": "Order, Print size, Framing, Commission, Other",
+        "order_label": "Order number",
+        "order_placeholder": "#1001",
+        "message_label": "Message"
+      }
+    },
+    "main_product": {
+      "default": {
+        "text_text_html": "Questions about a work? Write to us before you order.",
+        "frame_options_heading": "Frame",
+        "frame_options_note": "Frames are made by hand to order, with a white mat and acrylic glazing.",
+        "artwork_details_heading": "About the work",
+        "artist_heading": "The artist",
+        "collector_notes_heading": "Collector notes",
+        "collector_notes_content_html": "<p>Printed on archival cotton paper with pigment inks. Keep out of direct sunlight.</p>",
+        "collector_notes_shipping_format": "Ships flat in a rigid archival box",
+        "collapsible_heading": "Paper, inks and care",
+        "complementary_heading": "Pairs well with"
+      },
+      "main": {
+        "frames_heading": "Frame",
+        "frames_note": "Frames are made by hand to order, with a white mat and acrylic glazing.",
+        "details_heading": "About the work",
+        "notes_heading": "Collector notes",
+        "notes_shipping_format": "Ships flat in a rigid board envelope",
+        "care_heading": "Paper, inks and care",
+        "shipping_heading": "Shipping and returns",
+        "complementary_heading": "Pairs well with"
+      }
+    },
+    "collection_list": {
+      "default": {
+        "heading": "The chapters of the collection"
+      },
+      "mediums": {
+        "eyebrow": "Contents",
+        "heading": "The chapters of the collection"
+      }
+    },
+    "home_salon_wall": {
+      "default": {
+        "eyebrow": "The gallery wall",
+        "heading": "Every work on one wall",
+        "text_html": "<p>Each work carries a folio number. Find it in the key for its title and price.</p>"
+      },
+      "salon": {
+        "eyebrow": "The gallery wall",
+        "heading": "Every work on one wall",
+        "text_html": "<p>Each work carries a folio number. Find it in the key for its title and price.</p>"
+      }
+    },
+    "featured_product": {
+      "default": {
+        "eyebrow": "Work of the week"
+      },
+      "spotlight": {
+        "eyebrow": "Work of the week"
+      }
+    },
+    "main_cart": {
+      "default": {
+        "heading": "The works you have chosen",
+        "care_heading": "Packing and care",
+        "care_note_html": "<p>Unframed prints travel flat between acid-free tissue. Framed works travel in a padded box with corner guards. Every parcel is tracked and insured.</p>",
+        "suggest_heading": "Begin a collection"
+      }
+    },
+    "hero": {
+      "default": {
+        "frame_label": "Fol. 1"
+      }
+    },
+    "artist_bio": {
+      "default": {
+        "heading": "About the artist",
+        "bio_html": "<p>Every work in the shop is made in small numbers and signed by hand.</p>"
+      },
+      "artist": {
+        "heading": "About the artist"
+      }
+    },
+    "main_list_collections": {
+      "default": {
+        "eyebrow": "Contents",
+        "heading": "The collections"
+      }
+    },
+    "home_exhibition": {
+      "default": {
+        "eyebrow": "Folio one",
+        "heading": "Pictures with a margin",
+        "dates": "New originals and editions, winter 2026",
+        "text_html": "<p>Original paintings, signed editions and archival prints, each one framed like a page of a manuscript.</p>",
+        "button_label": "Open the collection",
+        "second_button_label": "Read the contents",
+        "plate": "Fol. 1",
+        "year": "2026",
+        "medium": "Oil on canvas",
+        "dimensions": "90 x 120 cm"
+      },
+      "exhibition": {
+        "eyebrow": "Folio one",
+        "heading": "Pictures with a margin",
+        "dates": "New originals and editions, winter 2026",
+        "text_html": "<p>Original paintings, signed editions and archival prints from a small studio in Baghdad, each one framed like a page of the Maqamat.</p>",
+        "button_label": "Open the collection",
+        "second_button_label": "Read the contents",
+        "plate": "Fol. 1",
+        "year": "2025",
+        "medium": "Oil on canvas",
+        "dimensions": "90 x 120 cm"
+      }
+    },
+    "main_collection": {
+      "default": {
+        "eyebrow": "Chapter"
+      }
+    },
+    "header": {
+      "default": {
+        "navigator_label": "Contents"
+      },
+      "header": {
+        "navigator_label": "Contents"
+      }
+    },
+    "main_blog": {
+      "default": {
+        "eyebrow": "Notes from the studio"
+      }
+    },
+    "featured_collection": {
+      "default": {
+        "heading": "New works"
+      },
+      "new_works": {
+        "eyebrow": "Newly bound",
+        "heading": "New works"
+      }
+    },
+    "home_print_sizes": {
+      "default": {
+        "eyebrow": "The print studio",
+        "heading": "Every size, drawn to scale",
+        "text_html": "<p>Every print is made on 310 gsm cotton rag with a white border for framing. Choose a size to see it against the others.</p>",
+        "scale_note": "Outlines are drawn to scale against the largest size.",
+        "button_label": "Shop all prints",
+        "size_name": "A3",
+        "size_price_text": "From $70"
+      },
+      "sizes": {
+        "eyebrow": "The print studio",
+        "heading": "Every size, drawn to scale",
+        "text_html": "<p>Every print is made to order on 310 gsm cotton rag paper with a white border for framing. Choose a size to see it against the others.</p>",
+        "scale_note": "Outlines are drawn to scale against the largest size.",
+        "button_label": "Shop all prints",
+        "s1_name": "A4",
+        "s1_price_text": "From $45",
+        "s1_note": "A desk, a shelf or a narrow wall",
+        "s2_name": "A3",
+        "s2_price_text": "From $70",
+        "s2_note": "Our most chosen size",
+        "s3_name": "A2",
+        "s3_price_text": "From $110",
+        "s3_note": "Above a sofa or a bed",
+        "s4_name": "50 x 70",
+        "s4_price_text": "From $290",
+        "s4_note": "Limited edition, signed and numbered"
+      }
+    },
+    "drop": {
+      "default": {
+        "heading": "Newly bound",
+        "text_html": "<p>The latest works, listed in the order they left the studio.</p>"
+      }
+    },
+    "announcement": {
+      "default": {
+        "message_text_html": "Free 30 day returns on unframed works"
+      },
+      "announcement": {
+        "message_1_text_html": "Archival prints, made to order in our Baghdad studio",
+        "message_2_text_html": "{{ country }}: free delivery on orders of {{ amount }} or more",
+        "message_3_text_html": "New: five limited editions, signed by hand"
+      }
+    },
+    "main_search": {
+      "default": {
+        "heading": "Search the index",
+        "intro": "Look up a title, a colour, a medium or a size."
+      }
+    }
+  },
+  "aw_ui": {
+    "running_head": "Original works, signed editions and archival prints",
+    "colophon_place": "Painted, printed and framed in Baghdad, {{ year }}",
+    "search_popular": "Lapis, Ochre, Ink, Framed prints, Limited editions",
+    "stock_title": "Stock and delivery",
+    "stock_in": "In stock, ready to leave the studio",
+    "stock_low": "Only {{ count }} left in stock",
+    "stock_out": "Sold out",
+    "ship_original": "Ships within 3 working days, fully insured",
+    "ship_framed": "Framed by hand, leaves the studio in about 5 working days",
+    "ship_print": "Printed to order, leaves the studio in 2 to 4 working days",
+    "letter_salute": "To the studio in Baghdad,",
+    "tags": {
+      "guides": "Guides",
+      "sizing": "Sizing",
+      "framing": "Framing",
+      "gallery_wall": "Gallery wall",
+      "care": "Care",
+      "works_on_paper": "Works on paper",
+      "studio": "Studio",
+      "history": "History"
+    },
+    "meta": {
+      "shop": "{{ shop }}: original paintings, signed limited editions and archival prints, made, framed and shipped from our studio.",
+      "collections": "Browse every collection at {{ shop }}: originals, limited editions, archival prints and works grouped by colour.",
+      "blog": "{{ blog }} from {{ shop }}: notes from the studio on print sizes, framing, hanging and caring for art.",
+      "search": "Search the works, collections and journal of {{ shop }}.",
+      "search_results": "Works and articles at {{ shop }} that match {{ terms }}.",
+      "cart": "Your selection at {{ shop }}. Review the works in your cart and go to checkout.",
+      "not_found": "This page could not be found at {{ shop }}. Search the works or go back to the start.",
+      "policy": "{{ title }} for orders placed with {{ shop }}."
+    },
+    "free_note_home_html": "{{ country }}: free delivery on orders of {{ amount }} or more, tracked and insured. <a href=\"{{ url }}\">Shipping and returns</a>",
+    "free_note_all_html": "Free delivery on orders of {{ amount }} or more, tracked and insured. <a href=\"{{ url }}\">Shipping and returns</a>",
+    "delivery_note_plain_html": "Tracked and insured. The delivery cost for your address is shown at checkout. <a href=\"{{ url }}\">Shipping and returns</a>",
+    "free_left_home_html": "Add <strong>{{ amount }}</strong> more for free delivery ({{ country }})",
+    "free_left_all_html": "Add <strong>{{ amount }}</strong> more for free delivery",
+    "free_done_home": "Your order has free delivery ({{ country }})",
+    "free_done_all": "Your order has free delivery"
+  },
+  "layout": {
+    "wall": {
+      "plate": "Plate {{ number }}",
+      "acquire": "Acquire",
+      "choose_size": "Choose a size",
+      "choose_amount": "Choose an amount",
+      "index_of_works": "Index of works",
+      "previous_wall": "Previous wall",
+      "next_wall": "Next wall",
+      "wall_of": "Wall {{ number }} of {{ total }}"
+    },
+    "room": {
+      "read_more": "More about the work",
+      "about_work": "About the work"
+    },
+    "contents": {
+      "plate": "Plate",
+      "open_chapter": "Open the chapter"
+    },
+    "spread": {
+      "all": "All {{ collection }}"
+    },
+    "invoice": {
+      "caption": "Works on this invoice",
+      "work": "Work",
+      "edition": "Edition",
+      "size_frame": "Size and frame",
+      "qty": "Qty",
+      "price": "Price",
+      "open_edition": "Open edition",
+      "draft": "Invoice (draft)",
+      "view_full": "View the full invoice",
+      "empty": "Nothing on the invoice yet"
+    },
+    "register": {
+      "before": "Add your name to the register",
+      "after": "and receive new editions.",
+      "placeholder": "your email address",
+      "sign": "Sign"
+    },
+    "index": {
+      "title": "Index",
+      "placeholder": "Look up a work, artist or colour",
+      "frequent": "Frequent entries",
+      "look_up": "look up",
+      "see_also": "See also",
+      "works": "Works",
+      "collections": "Collections",
+      "journal": "Journal",
+      "pages": "Pages",
+      "collection": "collection",
+      "page": "page",
+      "heading": "Index: “{{ terms }}”",
+      "entries": {
+        "one": "{{ count }} entry in the index",
+        "other": "{{ count }} entries in the index"
+      },
+      "no_entry": "No entry for “{{ terms }}”"
+    },
+    "letter": {
+      "closing": "With thanks,"
+    },
+    "folio": {
+      "folio": "Folio",
+      "read": "Read"
+    },
+    "ms": {
+      "back": "Back to {{ blog }}"
+    },
+    "missing": {
+      "continue": "Continue to the collection"
+    },
+    "colophon": {
+      "nav": "Pages of the studio",
+      "join": "Join the register"
+    }
+  }
+}

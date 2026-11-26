@@ -1,0 +1,296 @@
+/* Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. */
+/*
+  Product page: the artwork hangs on a wall panel, the details read like a museum wall label.
+  Layouts: plinth (work + small views, label beside), wall (full width wall, label below), salon (salon hang).
+*/
+
+/* ---------- Wall panel and the hung work ---------- */
+.gs-pdp .gs-gallery {
+  background: var(--gs-wall);
+  margin-inline: calc(var(--gs-gutter) * -1);
+  padding: clamp(1.75rem, 6vw, 4.5rem) var(--gs-gutter);
+  border-block: var(--gs-rule-width) solid var(--gs-line);
+}
+.gs-pdp .gs-gallery__frame { display: grid; align-content: center; }
+.gs-pdp .gs-gallery__figure { justify-items: center; gap: 0.85rem; }
+.gs-pdp .gs-gallery__media { aspect-ratio: auto; overflow: visible; background: none; border-radius: 0; display: grid; place-items: center; inline-size: 100%; }
+.gs-pdp .gs-gallery__media--video, .gs-pdp .gs-gallery__media--external_video, .gs-pdp .gs-gallery__media--model { background: var(--gs-tint); }
+.gs-pdp .gs-gallery__zoom { display: grid; place-items: center; inline-size: 100%; cursor: zoom-in; }
+.gs-pdp .gs-gallery__media--image img {
+  box-sizing: border-box;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: min(68vh, 44rem);
+  object-fit: contain;
+}
+/* Presentation: a mat board, a mat inside a moulding, or the bare work. */
+.gs-pdp--mat .gs-gallery__media--image img,
+.gs-pdp--frame .gs-gallery__media--image img {
+  padding: var(--gs-mat);
+  background: var(--gs-mat-color);
+  box-shadow: inset 0 0 0 1px var(--gs-line), var(--gs-shadow-wall);
+}
+.gs-pdp--frame .gs-gallery__media--image img { border: var(--gs-frame-width) solid var(--gs-frame-color); }
+.gs-pdp--bare .gs-gallery__media--image img { box-shadow: var(--gs-shadow-wall); }
+
+/* Plate caption under the work: "01 / 04" in small tabular numbers. */
+.gs-pdp .gs-gallery__caption { justify-content: center; font-size: var(--gs-label-size); letter-spacing: var(--gs-label-tracking); }
+.gs-pdp .gs-gallery__count { border: 0; padding: 0; }
+.gs-pdp .gs-gallery__count::before { content: ""; display: inline-block; inline-size: var(--gs-marker); block-size: var(--gs-marker); background: var(--gs-accent); margin-inline-end: 0.5rem; vertical-align: 0.05em; }
+
+
+/* ---------- Wall label (product details) ---------- */
+.gs-pdp .gs-product__info { gap: 1.35rem; padding-block-start: 1.25rem; border-block-start: 2px solid var(--gs-text); }
+.gs-product__label { display: grid; gap: 0.4rem; }
+.gs-product__artist { font-size: var(--gs-label-size); letter-spacing: var(--gs-label-tracking); text-transform: uppercase; font-weight: var(--gs-font-body-weight-bold); }
+.gs-product__name { font-style: italic; }
+.gs-product__year { font-style: normal; color: var(--gs-muted); }
+.gs-product__medium { font-size: var(--gs-caption-size); color: var(--gs-muted); }
+.gs-pdp .gs-product__price { padding-block: 0.9rem; border-block: var(--gs-rule-width) solid var(--gs-line); font-variant-numeric: tabular-nums; }
+.gs-pdp .gs-buy__add { min-block-size: 3.25rem; }
+
+/* ---------- Frame choice ---------- */
+.gs-frames { display: grid; gap: 0.6rem; }
+.gs-frames__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 0.5rem; list-style: none; padding: 0; margin: 0; }
+.gs-frametile {
+  display: grid; gap: 0.35rem; justify-items: center; align-content: start; text-align: center;
+  padding: 0.65rem 0.4rem 0.55rem; border: 1px solid var(--gs-line); border-radius: var(--gs-radius);
+  font-size: var(--gs-caption-size); cursor: pointer;
+  transition: border-color var(--gs-fast) var(--gs-ease), box-shadow var(--gs-fast) var(--gs-ease);
+}
+.gs-frametile--static { cursor: default; }
+label.gs-frametile:hover { border-color: var(--gs-text); }
+.gs-options__input:checked + .gs-frametile { border-color: var(--gs-text); box-shadow: inset 0 0 0 1px var(--gs-text); }
+.gs-options__input:focus-visible + .gs-frametile { outline: 2px solid var(--gs-text); outline-offset: 2px; }
+.gs-frametile--out { color: var(--gs-muted); }
+.gs-frametile__art {
+  display: grid; place-items: center; inline-size: 3.5rem; block-size: 4.25rem;
+  padding: 0.35rem; background: var(--gs-mat-color);
+  border: 4px solid var(--gs-tone, var(--gs-frame-color));
+  box-shadow: 0 6px 10px -8px rgba(0, 0, 0, 0.6);
+}
+.gs-frametile__art--none { border: 1px solid var(--gs-line); padding: 0; background: var(--gs-tint); }
+.gs-frametile__art img { inline-size: 100%; block-size: 100%; object-fit: contain; }
+.gs-frametile__name { line-height: 1.25; }
+.gs-frametile__delta { color: var(--gs-muted); font-variant-numeric: tabular-nums; font-size: 0.75rem; }
+
+/* ---------- Catalogue details ---------- */
+.gs-details { display: grid; gap: 0.6rem; }
+.gs-details__list { margin: 0; border-block-start: var(--gs-rule-width) solid var(--gs-text); }
+.gs-details__row { display: grid; grid-template-columns: minmax(6.5rem, 34%) 1fr; gap: 1rem; padding-block: 0.6rem; border-block-end: var(--gs-rule-width) solid var(--gs-line); font-size: var(--gs-caption-size); }
+.gs-details__row dt { font-size: var(--gs-label-size); letter-spacing: var(--gs-label-tracking); text-transform: uppercase; color: var(--gs-muted); padding-block-start: 0.15em; }
+.gs-details__row dd { margin: 0; font-variant-numeric: tabular-nums; }
+.gs-edition { display: grid; gap: 0.4rem; }
+.gs-edition__bar { display: block; block-size: 3px; background: var(--gs-line); }
+.gs-edition__bar > span { display: block; block-size: 100%; background: var(--gs-accent); }
+
+/* ---------- View on a wall ---------- */
+.gs-wallview__open { gap: 0.6rem; }
+.gs-wallview__glyph { inline-size: 0.9rem; block-size: 0.7rem; border: 2px solid currentColor; box-shadow: 0 0 0 2px var(--gs-bg), 0 0 0 3px currentColor; }
+.gs-wallview__dialog {
+  inline-size: min(100% - 1.5rem, 72rem); max-block-size: calc(100% - 1.5rem); margin: auto; padding: 0;
+  border: 0; background: var(--gs-bg); color: var(--gs-text); overflow: auto;
+}
+.gs-wallview__dialog[open] { display: grid; }
+.gs-wallview__dialog::backdrop { background: rgba(10, 10, 10, 0.6); }
+.gs-wallview__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1rem 0.75rem 1.25rem; border-block-end: var(--gs-rule-width) solid var(--gs-line); }
+.gs-wallview__foot { display: grid; gap: 1rem; padding: 1rem 1.25rem 1.25rem; }
+@media (min-width: 750px) { .gs-wallview__foot { grid-template-columns: auto 1fr; align-items: center; } .gs-wallview__caption { text-align: end; } }
+
+.gs-room {
+  --gs-room-wall: #f3f1ec; --gs-room-floor: #cfc6b8; --gs-room-ink: #2a2723;
+  position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--gs-room-wall); color: var(--gs-room-ink);
+  transition: background var(--gs-slow) var(--gs-ease);
+}
+@media (min-width: 750px) { .gs-room { aspect-ratio: 16 / 9; } }
+.gs-room--stone, .gs-wallview__dialog:has(input[value="stone"]:checked) .gs-room { --gs-room-wall: #d9d3c7; --gs-room-floor: #a99d8a; }
+.gs-room--green, .gs-wallview__dialog:has(input[value="green"]:checked) .gs-room { --gs-room-wall: #3d4a3f; --gs-room-floor: #2a2520; --gs-room-ink: #15120f; }
+.gs-room--charcoal, .gs-wallview__dialog:has(input[value="charcoal"]:checked) .gs-room { --gs-room-wall: #2f2f30; --gs-room-floor: #1c1b1a; --gs-room-ink: #0b0b0b; }
+.gs-wallview__dialog:has(input[value="white"]:checked) .gs-room { --gs-room-wall: #f3f1ec; --gs-room-floor: #cfc6b8; --gs-room-ink: #2a2723; }
+.gs-room__floor { position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 16%; background: var(--gs-room-floor); border-block-start: 3px solid rgba(255, 255, 255, 0.35); }
+.gs-room__bench { position: absolute; inset-block-end: 13%; inset-inline: 0; margin-inline: auto; inline-size: var(--gs-bench-w); block-size: auto; }
+.gs-room__photo { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+/* The work is centred with logical insets, so it needs no direction-aware transform. */
+.gs-room__art {
+  position: absolute; inset-inline: 0; margin-inline: auto; inset-block-start: var(--gs-hang); translate: 0 -50%;
+  inline-size: var(--gs-art-w);
+  border: clamp(3px, 0.5vw, 6px) solid var(--gs-tone, var(--gs-frame-color));
+  background: var(--gs-mat-color); padding: 6%;
+  box-shadow: 0 18px 28px -18px rgba(0, 0, 0, 0.65), 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.gs-room__art--unframed { border: 0; padding: 0; background: none; }
+.gs-room__art img { display: block; inline-size: 100%; block-size: auto; }
+
+.gs-wallview__tones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; border: 0; padding: 0; margin: 0; }
+.gs-wallview__tones legend { float: inline-start; margin-inline-end: 0.5rem; }
+.gs-wallview__tone { display: inline-flex; align-items: center; gap: 0.4rem; min-block-size: 2.75rem; font-size: var(--gs-caption-size); cursor: pointer; }
+.gs-wallview__tone input { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; }
+.gs-wallview__chip { inline-size: 1.4rem; block-size: 1.4rem; border: 1px solid var(--gs-line); }
+.gs-wallview__chip--white { background: #f3f1ec; }
+.gs-wallview__chip--stone { background: #d9d3c7; }
+.gs-wallview__chip--green { background: #3d4a3f; }
+.gs-wallview__chip--charcoal { background: #2f2f30; }
+.gs-wallview__tone input:checked + .gs-wallview__chip { box-shadow: 0 0 0 2px var(--gs-bg), 0 0 0 3px var(--gs-text); }
+.gs-wallview__tone input:focus-visible + .gs-wallview__chip { outline: 2px solid var(--gs-text); outline-offset: 4px; }
+
+/* ---------- Artist ---------- */
+.gs-artist { display: grid; gap: 1rem; }
+.gs-artist--card { grid-template-columns: auto 1fr; align-items: start; padding: 1.1rem; background: var(--gs-soft); }
+.gs-artist--card:not(:has(.gs-artist__portrait)) { grid-template-columns: 1fr; }
+.gs-artist--card .gs-artist__portrait { inline-size: 4.5rem; aspect-ratio: 1; overflow: hidden; }
+.gs-artist__portrait img { inline-size: 100%; block-size: 100%; object-fit: cover; filter: grayscale(0.15); }
+.gs-artist__body { display: grid; gap: 0.5rem; align-content: start; }
+.gs-artist__bio { font-size: 0.9375rem; }
+.gs-artist__link { justify-self: start; }
+
+.gs-artist--band { gap: clamp(1.75rem, 4vw, 3.5rem); }
+.gs-artist--band .gs-artist__portrait { inline-size: min(100%, 22rem); aspect-ratio: 4 / 5; padding: var(--gs-mat); background: var(--gs-mat-color); box-shadow: inset 0 0 0 1px var(--gs-line); }
+.gs-artist--band .gs-artist__bio { font-size: 1.0625rem; max-inline-size: 38rem; }
+.gs-artist__works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.gs-artist__work { display: grid; gap: 0.45rem; font-size: var(--gs-caption-size); }
+.gs-artist__work img { aspect-ratio: var(--gs-card-ratio); inline-size: 100%; block-size: auto; object-fit: contain; padding: 0.5rem; background: var(--gs-mat-color); box-shadow: inset 0 0 0 1px var(--gs-line); }
+.gs-artist__work-title { font-style: italic; font-family: var(--gs-font-heading); }
+@media (min-width: 750px) { .gs-artist__works { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 990px) {
+  .gs-artist--band { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; }
+  .gs-artist--band:not(:has(.gs-artist__portrait)) { grid-template-columns: 1fr; }
+  .gs-artist--band .gs-artist__works { grid-column: 1 / -1; padding-block-start: 2rem; border-block-start: var(--gs-rule-width) solid var(--gs-line); }
+}
+
+/* ---------- Collector notes ---------- */
+.gs-notes { display: grid; gap: 0.6rem; padding: 1.1rem 1.2rem; border: var(--gs-rule-width) solid var(--gs-line); border-inline-start: 3px solid var(--gs-accent); }
+.gs-notes__heading { font-family: var(--gs-font-heading); font-style: italic; font-weight: var(--gs-font-heading-weight); font-size: 1.2rem; }
+.gs-notes__body { font-size: 0.9375rem; }
+.gs-notes__list { display: grid; gap: 0.35rem; list-style: none; padding: 0; margin: 0; font-size: var(--gs-caption-size); }
+.gs-notes__list:empty { display: none; }
+.gs-notes__list li { display: flex; gap: 0.6rem; align-items: baseline; }
+.gs-notes__list li::before { content: ""; flex: none; inline-size: var(--gs-marker); block-size: var(--gs-marker); border: 1px solid var(--gs-accent); }
+
+/* ---------- More works: numbered like exhibition plates ---------- */
+.gs-more__list { counter-reset: gs-plate; }
+.gs-more__item { counter-increment: gs-plate; display: grid; gap: 0.5rem; }
+.gs-more__item::before { content: counter(gs-plate, decimal-leading-zero); font-size: var(--gs-label-size); letter-spacing: var(--gs-label-tracking); font-variant-numeric: tabular-nums; color: var(--gs-muted); padding-block-end: 0.4rem; border-block-end: var(--gs-rule-width) solid var(--gs-line); }
+:lang(ar) .gs-product__artist, :lang(ar) .gs-details__row dt, :lang(ar) .gs-more__item::before { letter-spacing: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-room, .gs-frametile { transition: none; }
+}
+
+/* ==========================================================================
+   Alwasiti "Folio" product page: an open book spread. The miniature on the
+   facing page, the text page beside it, a gold gutter between them.
+   ========================================================================== */
+.gs-pdp.gs-section { padding-block: clamp(1.5rem, 4vw, 3rem) var(--gs-space-section); }
+.gs-pdp .gs-product__grid { gap: 0; }
+.gs-pdp .gs-gallery { background: transparent; border: 0; }
+.gs-pdp--mat .gs-gallery__media--image img, .gs-pdp--frame .gs-gallery__media--image img {
+  padding: clamp(0.6rem, 1.4vw, 1rem); background: var(--aw-page); border: 1px solid var(--gs-text);
+  outline: 1px solid var(--aw-gold); outline-offset: calc(-1 * clamp(0.6rem, 1.4vw, 1rem) + 3px);
+  box-shadow: none;
+}
+.gs-pdp .gs-gallery__caption { font-family: var(--gs-font-heading); font-style: italic; font-size: 0.9375rem; letter-spacing: 0; color: var(--gs-muted); }
+.gs-pdp .gs-gallery__count::before { background: var(--aw-gold); transform: rotate(45deg); }
+/* The caption block: artist in rubric capitals, the title in italics, then the medium */
+.gs-product__label { gap: 0.35rem; padding-block-end: 1.1rem; border-block-end: var(--aw-rule) solid var(--gs-line); }
+.gs-product__artist { color: var(--aw-rubric); font-size: 0.75rem; letter-spacing: 0.14em; }
+.gs-product__label .gs-h1, .gs-product__label h1 { font-size: calc(clamp(2rem, 3.6vw, 3rem) * var(--gs-heading-scale)); line-height: 1.08; }
+.gs-product__medium { font-family: var(--gs-font-heading); font-style: italic; font-size: 1rem; }
+
+/* Price set in a small cartouche */
+.gs-pdp .gs-product__price { justify-self: start; border: 1px solid var(--gs-text); padding: 0.6rem 1rem; box-shadow: inset 0 0 0 3px var(--gs-bg), inset 0 0 0 4px var(--aw-gold); background: var(--gs-bg); }
+.gs-pdp .gs-product__price .gs-price { font-size: 1.25rem; }
+
+/* Option chips and frame tiles: square, ink when chosen */
+.gs-pdp .gs-chip { border-radius: 0; }
+.gs-frametile { border-radius: 0; background: var(--gs-bg); }
+.gs-options__input:checked + .gs-frametile { border-color: var(--gs-text); box-shadow: inset 0 0 0 1px var(--gs-text), inset 0 0 0 4px var(--gs-bg), inset 0 0 0 5px var(--aw-gold); }
+.gs-frametile__delta { color: var(--gs-muted); }
+
+/* Buttons: Add to cart is solid lapis, Buy it now is an open ink outline with a vermilion rule */
+.gs-pdp .gs-buy__add { min-block-size: 3.4rem; font-size: 0.875rem; }
+/* Stock and delivery: a ruled box with diamond marks */
+.aw-stock { display: grid; gap: 0.55rem; margin-block-start: 1rem; padding: 1rem 1.15rem 1.1rem; border: 1px solid var(--gs-text); background: var(--gs-bg); }
+.aw-stock__title { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: var(--gs-font-body-weight-bold); color: var(--aw-rubric); padding-block-end: 0.5rem; border-block-end: 1px dotted color-mix(in srgb, var(--gs-text) 40%, transparent); }
+.aw-stock__line { display: flex; align-items: baseline; gap: 0.65rem; font-size: 0.9375rem; line-height: 1.45; }
+.aw-stock__line--in { font-weight: var(--gs-font-body-weight-bold); }
+.aw-stock__mark { flex: none; inline-size: 0.5rem; block-size: 0.5rem; transform: translateY(-0.1rem) rotate(45deg); background: var(--gs-button); }
+.aw-stock__line--out .aw-stock__mark { background: var(--aw-rubric); }
+.aw-stock__mark--ship { background: transparent; border: 1px solid var(--gs-text); }
+.aw-stock__note { font-size: 0.875rem; color: var(--gs-muted); padding-inline-start: 1.15rem; }
+.aw-stock__note a { color: var(--gs-text); text-decoration-color: var(--aw-rubric); }
+
+/* Details, notes and folds as glosses */
+.gs-details__list { border-block-start: var(--aw-rule) solid var(--gs-text); }
+.gs-details__row { border-block-end: 1px dotted color-mix(in srgb, var(--gs-text) 40%, transparent); }
+.gs-details__row dt { color: var(--aw-rubric); }
+.gs-edition__bar > span { background: var(--aw-rubric); }
+.gs-notes { border: 0; border-block: var(--aw-double) double var(--aw-gold); padding: 1rem 0.25rem; }
+.gs-notes__list li::before { transform: rotate(45deg); border-color: var(--aw-rubric); }
+.gs-artist--card { background: transparent; border: 1px solid var(--gs-line); padding: 1rem 1.15rem; }
+.gs-artist--card .gs-artist__portrait { border: 1px solid var(--gs-text); padding: 3px; background: var(--aw-page); }
+.gs-artist--band .gs-artist__portrait { background: var(--aw-page); border: 1px solid var(--gs-text); box-shadow: inset 0 0 0 5px var(--aw-page), inset 0 0 0 6px var(--aw-gold); }
+.gs-artist__work img { background: var(--aw-page); border: 1px solid var(--gs-text); box-shadow: none; }
+.gs-more__item::before { font-family: var(--gs-font-heading); font-style: italic; font-size: 0.9375rem; letter-spacing: 0; color: var(--aw-rubric); }
+.gs-wallview__dialog { border-radius: 0; }
+.gs-pdp .gs-product__price { padding: 0.85rem 1.1rem; }
+.gs-details__row { padding-block: 0.8rem; }
+.aw-stock__title { padding-block-end: 0.8rem; }
+
+/* Sale mark on the product page: the same rubric badge as on the cards, set on the cartouche edge */
+.gs-pdp .gs-product__price { position: relative; }
+.gs-pdp .aw-price-badge { justify-self: start; }
+.gs-pdp .gs-price--sale .gs-price__was { margin-inline-start: 0.5rem; }
+.aw-stock__pack { font-style: italic; font-family: var(--gs-font-heading); }
+
+/* ==========================================================================
+   The exhibition room: the work alone on the wall, its other views as small plates
+   under it, a three-part wall label across the page, then one reading column.
+   ========================================================================== */
+.aw-room__grid { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); }
+.aw-room__wall { margin-inline: calc(var(--gs-gutter) * -1); padding: clamp(2rem, 6vw, 5.5rem) var(--gs-gutter) clamp(1.5rem, 3vw, 2.5rem); background: var(--gs-wall); border-block-end: 1px solid var(--gs-line); }
+.aw-room .gs-gallery { padding: 0; margin: 0; }
+.aw-room .gs-gallery__sheet { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem; margin: 0; padding: 0; overflow: visible; }
+.aw-room .gs-gallery__frame { flex: none; }
+.aw-room .gs-gallery__frame:nth-child(1 of :not([hidden], .aw-room__tool)) { flex-basis: 100%; margin-block-end: clamp(1.25rem, 3vw, 2.5rem); }
+.aw-room .gs-gallery__frame:nth-child(1 of :not([hidden], .aw-room__tool)) .gs-gallery__media--image img { max-block-size: min(72vh, 48rem); }
+.aw-room .gs-gallery__frame:not(:nth-child(1 of :not([hidden], .aw-room__tool))) .gs-gallery__media--image img { max-block-size: 5.75rem; padding: 0.35rem; outline: 0; }
+.aw-room .gs-gallery__frame:not(:nth-child(1 of :not([hidden], .aw-room__tool))) .gs-gallery__caption { display: none; }
+.aw-room .gs-gallery__frame:not(:nth-child(1 of :not([hidden], .aw-room__tool))) .gs-gallery__zoom { min-block-size: 2.75rem; min-inline-size: 2.75rem; }
+.aw-room .gs-gallery__media--video, .aw-room .gs-gallery__media--external_video, .aw-room .gs-gallery__media--model { inline-size: min(100%, 56rem); margin-inline: auto; }
+.aw-room__tool { display: flex; align-items: center; padding-inline-start: 0.75rem; margin-inline-start: 0.25rem; border-inline-start: 1px solid var(--aw-gold); }
+.aw-room__tool .gs-wallview { margin: 0; }
+/* The wall label: three parts divided by thin rules. */
+.aw-room__label-row { display: grid; gap: 2rem; border-block-start: 2px solid var(--gs-text); padding-block-start: clamp(1.25rem, 2.5vw, 2rem); }
+.aw-room__part { display: grid; gap: 1.25rem; align-content: start; min-inline-size: 0; }
+.aw-room__short { font-size: 0.9375rem; line-height: 1.6; color: var(--gs-muted); }
+.aw-room__short a { color: var(--gs-text); text-decoration-color: var(--aw-gold); white-space: nowrap; }
+.aw-room .gs-product__label { border-block-end: 0; padding-block-end: 0; }
+.aw-room .gs-product__label .gs-h1, .aw-room .gs-product__label h1 { font-size: calc(clamp(2rem, 3.2vw, 2.75rem) * var(--gs-heading-scale)); }
+.aw-room__part--buy .aw-stock { margin-block-start: 0.5rem; }
+@media (min-width: 990px) {
+  .aw-room__label-row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
+  .aw-room__part { padding-inline: clamp(1.25rem, 2.5vw, 2.25rem); border-inline-start: 1px solid var(--gs-line); }
+  .aw-room__part:first-child { padding-inline-start: 0; border-inline-start: 0; }
+  .aw-room__part:last-child { padding-inline-end: 0; }
+}
+@media (min-width: 750px) and (max-width: 989px) {
+  .aw-room__label-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2rem; }
+  .aw-room__part--label { grid-column: 1 / -1; }
+}
+/* About the work: one centred reading column. */
+.aw-room__reading { display: grid; gap: 1.5rem; inline-size: min(100%, 40rem); margin-inline: auto; }
+.aw-room__reading:focus { outline: none; }
+.aw-room__reading-title { font-family: var(--gs-font-heading); font-weight: var(--gs-font-heading-weight); font-style: italic; font-size: calc(clamp(1.6rem, 2.6vw, 2.2rem) * var(--gs-heading-scale)); text-align: center; }
+:lang(ar) .aw-room__reading-title { font-style: normal; }
+.aw-room__reading-title::after { content: ""; display: block; inline-size: 0.5rem; block-size: 0.5rem; margin: 0.75rem auto 0; background: var(--aw-gold); rotate: 45deg; }
+.aw-room__reading .gs-product__description { font-size: 1.0625rem; line-height: 1.75; }
+/* Phone: a slim bar with Add to cart once the purchase part has scrolled away. */
+.aw-room__bar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 30; padding: 0.6rem var(--gs-gutter) calc(0.6rem + env(safe-area-inset-bottom)); background: var(--gs-bg); border-block-start: 2px solid var(--gs-text); box-shadow: 0 -10px 24px -18px rgba(0, 0, 0, 0.5); }
+.aw-room__bar-inner { display: flex; align-items: center; gap: 0.75rem; }
+.aw-room__bar-title { flex: 1; min-inline-size: 0; font-family: var(--gs-font-heading); font-style: italic; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:lang(ar) .aw-room__bar-title { font-style: normal; }
+.aw-room__bar-add { flex: none; min-block-size: 2.9rem; padding-inline: 1.1rem; white-space: nowrap; }
+@media (min-width: 750px) { .aw-room__bar { display: none !important; } }
+/* Inside the wall label the details list needs no heading of its own ("About the work" is the reading column's title). */
+.aw-room__part--label .gs-details__heading { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

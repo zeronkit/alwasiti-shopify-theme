@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "pagination_style": "numbered"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

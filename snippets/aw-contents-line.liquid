@@ -1,0 +1,26 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  One line of a contents page: roman numeral, italic title, a dotted leader and the number of works.
+  The numeral is decoration; the line's text says everything. Hover or focus shows the line's plate.
+  Params: url, title, number, level (1 chapter, 2 indented line), count (works, optional), note (one line, optional),
+          plate_id (optional), current (boolean), small_image (optional, shown under the title on phones)
+{%- endcomment -%}
+<a
+  class="aw-line aw-line--{{ level | default: 1 }}"
+  href="{{ url }}"
+  {% if plate_id != blank %}data-aw-plate="{{ plate_id }}"{% endif %}
+  {% if current %}aria-current="page"{% endif %}
+>
+  <span class="aw-line__num aw-roman" style="--n: {{ number }};" aria-hidden="true"></span>
+  <span class="aw-line__text">
+    <span class="aw-line__title">{{ title | escape }}</span>
+    {%- if note != blank -%}<span class="aw-line__note">{{ note }}</span>{%- endif -%}
+    {%- if small_image -%}
+      <span class="aw-line__plate">{% render 'image', image: small_image, sizes: '40vw', max: 600, alt: '' %}</span>
+    {%- endif -%}
+  </span>
+  <span class="aw-line__leader" aria-hidden="true"></span>
+  {%- if count != blank -%}
+    <span class="aw-line__count">{{ 'cart.works_count' | t: count: count }}</span>
+  {%- endif -%}
+</a>

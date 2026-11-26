@@ -1,0 +1,27 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+<div class="gs-block gs-rte gs-text--{{ block.settings.style }} gs-align-{{ block.settings.alignment }}" {{ block.shopify_attributes }}>
+  {{ block.settings.text }}
+</div>
+
+{% schema %}
+{
+  "name": "t:names.text",
+  "settings": [
+    { "type": "richtext", "id": "text", "label": "t:labels.text", "default": "<p>Every work is made in small numbers and signed by hand.</p>" },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:labels.style",
+      "options": [
+        { "value": "body", "label": "t:options.body" },
+        { "value": "large", "label": "t:options.large" },
+        { "value": "small", "label": "t:options.small" },
+        { "value": "eyebrow", "label": "t:options.eyebrow" }
+      ],
+      "default": "body"
+    },
+    { "type": "text_alignment", "id": "alignment", "label": "t:labels.alignment", "default": "left" }
+  ],
+  "presets": [{ "name": "t:names.text" }]
+}
+{% endschema %}

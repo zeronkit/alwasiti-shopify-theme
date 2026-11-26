@@ -1,0 +1,201 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign aw_k = section.id | split: '__' | last | replace: '-', '_'
+  assign aw_p = 'aw.product_recommendations.' | append: aw_k | append: '.'
+  assign aw_d = 'aw.product_recommendations.default.'
+  assign t_eyebrow = section.settings.eyebrow
+  if t_eyebrow == blank
+    assign t_eyebrow = aw_p | append: "eyebrow" | t
+    if t_eyebrow contains 'anslation missing'
+      assign t_eyebrow = aw_d | append: "eyebrow" | t
+      if t_eyebrow contains 'anslation missing'
+        assign t_eyebrow = ''
+      endif
+    endif
+  endif
+  assign t_heading = section.settings.heading
+  if t_heading == blank
+    assign t_heading = aw_p | append: "heading" | t
+    if t_heading contains 'anslation missing'
+      assign t_heading = aw_d | append: "heading" | t
+      if t_heading contains 'anslation missing'
+        assign t_heading = ''
+      endif
+    endif
+  endif
+-%}
+{{ 'product.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign is_rail = false
+  if section.settings.layout == 'rail'
+    assign is_rail = true
+  endif
+  # When Shopify has no recommendations, show the chosen collection, or the newest works.
+  if recommendations.performed and recommendations.products_count > 0
+    assign works = recommendations.products
+  elsif section.settings.collection != blank
+    assign works = section.settings.collection.products
+  else
+    assign works = collections.all.products | sort: 'published_at' | reverse
+  endif
+-%}
+<section class="gs-section gs-more color-{{ section.settings.color_scheme }}">
+  <gs-recommendations
+    class="gs-wrap"
+    data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit | plus: 1 }}&intent=related"
+  >
+    {%- comment -%} The list renders once the recommendations request answers, so shoppers never see it swap. {%- endcomment -%}
+    {%- if recommendations.performed and section.settings.layout == 'spread' -%}
+      {%- comment -%} More by the artist: a catalogue spread of two works, the same artist first. {%- endcomment -%}
+      {%- liquid
+        assign artist_name = product.metafields.alwasiti.artist.value.name.value | default: product.metafields.alwasiti.artist.value | default: product.vendor
+        assign spread_heading = section.settings.heading
+        if spread_heading == blank
+          assign spread_heading = 'products.art.more_by' | t: artist: artist_name
+        endif
+        assign picked = ''
+        for work in works
+          if work.id != product.id and work.vendor == product.vendor
+            assign picked = picked | append: work.handle | append: ','
+          endif
+        endfor
+        for work in works
+          if work.id != product.id and work.vendor != product.vendor
+            assign picked = picked | append: work.handle | append: ','
+          endif
+        endfor
+        assign picked = picked | split: ','
+      -%}
+      <div class="aw-spread__head">
+        {%- if t_eyebrow != blank -%}<p class="aw-walltext__eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="gs-h2">{{ spread_heading | escape }}</h2>
+      </div>
+      <div class="aw-spread">
+        {%- for handle in picked limit: 2 -%}
+          {% render 'aw-spread-work', product: all_products[handle], plate: forloop.index, id_prefix: section.id %}
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.show_artist_link and product.vendor != blank -%}
+        <p class="aw-spread__all"><a href="{{ product.vendor | url_for_vendor }}">{{ 'products.art.more_by' | t: artist: product.vendor }}</a></p>
+      {%- endif -%}
+    {%- elsif recommendations.performed -%}
+      <gs-slider class="gs-slider">
+        <div class="gs-section__head gs-more__head">
+          <div>
+            {%- if t_eyebrow != blank -%}<p class="gs-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+            <h2 class="gs-h3">{{ t_heading | escape }}</h2>
+          </div>
+          <div class="gs-section__actions">
+            {%- if is_rail -%}{% render 'slider-controls', label: t_heading %}{%- endif -%}
+            {%- if section.settings.show_artist_link and product.vendor != blank -%}
+              <a class="gs-button gs-button--text" href="{{ product.vendor | url_for_vendor }}">
+                {{- 'products.art.more_by' | t: artist: product.vendor -}} {% render 'icon', name: 'arrow' %}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+        <ol class="gs-grid gs-grid--{{ section.settings.columns }} gs-grid--m2 gs-more__list{% if is_rail %} gs-grid--rail{% endif %}" role="list"{% if is_rail %} data-gs-slider-track{% endif %}>
+          {%- assign shown = 0 -%}
+          {%- for work in works -%}
+            {%- if work.id == product.id -%}{%- continue -%}{%- endif -%}
+            {%- if shown >= section.settings.limit -%}{%- break -%}{%- endif -%}
+            {%- assign shown = shown | plus: 1 -%}
+            <li class="gs-more__item">{% render 'product-card', product: work %}</li>
+          {%- endfor -%}
+        </ol>
+        {%- if is_rail -%}
+          <span class="gs-slider__progress" data-gs-slider-progress hidden aria-hidden="true"><span></span></span>
+        {%- endif -%}
+      </gs-slider>
+    {%- endif -%}
+  </gs-recommendations>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.related_products",
+  "class": "gs-shopify-section",
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:info.related"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "t:labels.products_to_show",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:labels.columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:labels.layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:options.grid"
+        },
+        {
+          "value": "rail",
+          "label": "t:options.scroll_rail"
+        },
+        {
+          "value": "spread",
+          "label": "t:options.catalogue_spread"
+        }
+      ],
+      "default": "rail"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_artist_link",
+      "label": "t:labels.show_artist_link",
+      "default": true
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:labels.collection",
+      "info": "t:info.related_fallback"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.related_products"
+    }
+  ]
+}
+{% endschema %}

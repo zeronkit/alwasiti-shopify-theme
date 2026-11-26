@@ -1,0 +1,129 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Rendered by /search/suggest?section_id=predictive-search. Results are grouped:
+  suggestions, products, collections, pages and articles. Every result is a listbox option.
+{%- endcomment -%}
+{%- comment -%}
+  Rendered by /search/suggest?section_id=predictive-search, set like the index at the back of a book:
+  "see also" suggestions first, then the groups Works, Collections, Journal and Pages with letter-style headings.
+  Each entry: the italic title, its kind, a dotted leader and the price or count. A small plate shows beside the
+  entry in focus. Every result is a listbox option (keyboard: arrows and Enter, see assets/search.js).
+{%- endcomment -%}
+{%- if predictive_search.performed -%}
+  {%- assign res = predictive_search.resources -%}
+  <div class="gs-predictive__inner aw-idx" data-gs-predictive-content>
+    {{ 'pages.css' | asset_url | stylesheet_tag }}
+    {%- assign total = res.products.size | plus: res.collections.size | plus: res.pages.size | plus: res.articles.size | plus: res.queries.size -%}
+    {%- if total > 0 -%}
+      <ul class="gs-predictive__list aw-idx__columns" role="listbox" aria-label="{{ 'search.suggestions' | t }}">
+        {%- if res.queries.size > 0 -%}
+          <li class="aw-idx__group aw-idx__group--see" role="presentation">
+            <p class="aw-idx__heading" id="gs-ps-h-q" aria-hidden="true">{{ 'layout.index.see_also' | t }}</p>
+            <ul role="group" aria-labelledby="gs-ps-h-q">
+              {%- for query in res.queries -%}
+                <li role="option" id="gs-ps-q-{{ forloop.index }}" aria-selected="false" class="aw-idx__entry">
+                  <a href="{{ query.url }}" tabindex="-1"><span class="aw-idx__title aw-idx__title--see">{{ query.styled_text }}</span></a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </li>
+        {%- endif -%}
+        {%- if res.products.size > 0 -%}
+          <li class="aw-idx__group" role="presentation">
+            <p class="aw-idx__heading" id="gs-ps-h-p" aria-hidden="true">{{ 'layout.index.works' | t }}</p>
+            <ul role="group" aria-labelledby="gs-ps-h-p">
+              {%- for product in res.products limit: 8 -%}
+                {%- liquid
+                  assign kind = product.type
+                  assign edition_size = product.metafields.alwasiti.edition_size.value | default: 0 | plus: 0
+                  if edition_size > 0
+                    assign kind = 'products.art.edition_of' | t: size: edition_size
+                  elsif product.metafields.alwasiti.unique.value
+                    assign kind = 'products.art.unique' | t
+                  endif
+                -%}
+                <li role="option" id="gs-ps-p-{{ forloop.index }}" aria-selected="false" class="aw-idx__entry aw-idx__entry--work">
+                  <a href="{{ product.url }}" tabindex="-1">
+                    <span class="aw-idx__plate" aria-hidden="true">
+                      {%- if product.featured_media -%}
+                        {% render 'image', image: product.featured_media.preview_image, sizes: '72px', max: 200, alt: '' %}
+                      {%- endif -%}
+                    </span>
+                    <span class="aw-idx__title">{{ product.title | escape }}</span>
+                    {%- if kind != blank and product.gift_card? == false -%}<span class="aw-idx__kind">{{ kind | escape }}</span>{%- endif -%}
+                    <span class="aw-idx__leader" aria-hidden="true"></span>
+                    <span class="aw-idx__price">{% render 'price', product: product %}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </li>
+        {%- endif -%}
+        {%- if res.collections.size > 0 -%}
+          <li class="aw-idx__group" role="presentation">
+            <p class="aw-idx__heading" id="gs-ps-h-c" aria-hidden="true">{{ 'layout.index.collections' | t }}</p>
+            <ul role="group" aria-labelledby="gs-ps-h-c">
+              {%- for collection in res.collections -%}
+                <li role="option" id="gs-ps-c-{{ forloop.index }}" aria-selected="false" class="aw-idx__entry">
+                  <a href="{{ collection.url }}" tabindex="-1">
+                    <span class="aw-idx__title">{{ collection.title | escape }}</span>
+                    <span class="aw-idx__leader" aria-hidden="true"></span>
+                    <span class="aw-idx__price">{{ 'cart.works_count' | t: count: collection.products_count }}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </li>
+        {%- endif -%}
+        {%- if res.articles.size > 0 -%}
+          <li class="aw-idx__group" role="presentation">
+            <p class="aw-idx__heading" id="gs-ps-h-a" aria-hidden="true">{{ 'layout.index.journal' | t }}</p>
+            <ul role="group" aria-labelledby="gs-ps-h-a">
+              {%- for article in res.articles -%}
+                <li role="option" id="gs-ps-a-{{ forloop.index }}" aria-selected="false" class="aw-idx__entry">
+                  <a href="{{ article.url }}" tabindex="-1">
+                    <span class="aw-idx__title">{{ article.title | escape }}</span>
+                    <span class="aw-idx__leader" aria-hidden="true"></span>
+                    <span class="aw-idx__price">{{ article.published_at | date: format: 'date' }}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </li>
+        {%- endif -%}
+        {%- if res.pages.size > 0 -%}
+          <li class="aw-idx__group" role="presentation">
+            <p class="aw-idx__heading" id="gs-ps-h-pg" aria-hidden="true">{{ 'layout.index.pages' | t }}</p>
+            <ul role="group" aria-labelledby="gs-ps-h-pg">
+              {%- for page in res.pages -%}
+                <li role="option" id="gs-ps-pg-{{ forloop.index }}" aria-selected="false" class="aw-idx__entry">
+                  <a href="{{ page.url }}" tabindex="-1">
+                    <span class="aw-idx__title">{{ page.title | escape }}</span>
+                    <span class="aw-idx__leader" aria-hidden="true"></span>
+                    <span class="aw-idx__price">{{ 'layout.index.page' | t }}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </li>
+        {%- endif -%}
+        <li class="aw-idx__group aw-idx__group--all" role="presentation">
+          <ul role="group">
+            <li role="option" id="gs-ps-all" aria-selected="false" class="aw-idx__entry aw-idx__all">
+              <a href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&amp;options%5Bprefix%5D=last" tabindex="-1"><span class="aw-idx__title">{{ 'search.view_all' | t: terms: predictive_search.terms }}</span><span class="aw-idx__leader" aria-hidden="true"></span><span class="aw-idx__price">{% render 'icon', name: 'arrow' %}</span></a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    {%- else -%}
+      <p class="aw-idx__none">{{ 'search.no_results_title' | t: terms: predictive_search.terms }} {{ 'search.no_results_hint' | t }}</p>
+    {%- endif -%}
+    <p class="gs-visually-hidden" data-gs-predictive-status>{{ 'search.results_count' | t: count: total }}</p>
+  </div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:names.predictive_search",
+  "settings": []
+}
+{% endschema %}

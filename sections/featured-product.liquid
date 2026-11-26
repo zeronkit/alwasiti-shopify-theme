@@ -1,0 +1,127 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign aw_k = section.id | split: '__' | last | replace: '-', '_'
+  assign aw_p = 'aw.featured_product.' | append: aw_k | append: '.'
+  assign aw_d = 'aw.featured_product.default.'
+  assign t_eyebrow = section.settings.eyebrow
+  if t_eyebrow == blank
+    assign t_eyebrow = aw_p | append: "eyebrow" | t
+    if t_eyebrow contains 'anslation missing'
+      assign t_eyebrow = aw_d | append: "eyebrow" | t
+      if t_eyebrow contains 'anslation missing'
+        assign t_eyebrow = ''
+      endif
+    endif
+  endif
+-%}
+{%- liquid
+  assign product = section.settings.product
+  if product == blank
+    for candidate in collections.all.products limit: 20
+      if candidate.available
+        assign product = candidate
+        break
+      endif
+    endfor
+  endif
+  assign variant = product.selected_or_first_available_variant
+-%}
+{%- comment -%}
+  The work, then the label: the work centred in a wide mat with no side column, then a full-width label row
+  in three parts divided by thin rules: (1) title, artist, year and medium; (2) edition, size and frame;
+  (3) price, quantity, Add to cart and View the work. Phones stack the three parts under the work.
+{%- endcomment -%}
+{%- liquid
+  assign artist_name = product.metafields.alwasiti.artist.value.name.value | default: product.metafields.alwasiti.artist.value | default: product.vendor
+  assign year = product.metafields.alwasiti.year.value
+  assign medium = product.metafields.alwasiti.medium.value | default: product.type
+  assign edition_size = product.metafields.alwasiti.edition_size.value | default: 0 | plus: 0
+  assign work_media = variant.featured_media | default: product.featured_media
+-%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+<section class="gs-section aw-focus gs-featured-product color-{{ section.settings.color_scheme }}">
+  {%- if product != blank -%}
+    <gs-product class="gs-wrap aw-focus__grid" data-section-id="{{ section.id }}" data-url="{{ product.url }}">
+      <div class="aw-focus__wall" data-gs-swap="work-{{ section.id }}">
+        <div class="aw-focus__mat">
+          {%- if work_media -%}
+            {% render 'image', image: work_media.preview_image, sizes: '(min-width: 990px) 40vw, 85vw', max: 1600, class: 'aw-focus__img' %}
+          {%- else -%}
+            {{ 'product-3' | placeholder_svg_tag: 'gs-placeholder aw-focus__img' }}
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="aw-focus__label">
+        <div class="aw-focus__part">
+          {%- if t_eyebrow != blank -%}<p class="aw-walltext__eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+          <h2 class="aw-focus__title">{{ product.title | escape }}</h2>
+          <p class="aw-focus__by">{{ artist_name | escape }}{% if year != blank %}, {{ year | escape }}{% endif %}</p>
+          {%- if medium != blank -%}<p class="aw-focus__medium">{{ medium | escape }}</p>{%- endif -%}
+        </div>
+        <div class="aw-focus__part">
+          {%- if edition_size > 0 -%}
+            <p class="aw-focus__edition">{{ 'products.art.edition_of' | t: size: edition_size }}</p>
+          {%- elsif product.metafields.alwasiti.unique.value -%}
+            <p class="aw-focus__edition">{{ 'products.art.unique' | t }}</p>
+          {%- endif -%}
+          <div data-gs-swap="picker-featured" data-variant-id="{{ variant.id }}" data-variant-media="{{ variant.featured_media.id }}">
+            {% render 'variant-picker', product: product, section_id: section.id, style: 'chips' %}
+          </div>
+        </div>
+        <div class="aw-focus__part aw-focus__part--buy">
+          <div data-gs-swap="price-featured">{% render 'price', product: product, variant: variant, class: 'gs-price--large' %}</div>
+          <div data-gs-swap="buy-featured">
+            {% render 'buy-form', product: product, variant: variant, section_id: section.id, show_checkout: section.settings.show_dynamic_checkout, show_pickup: false, show_quantity: true %}
+          </div>
+          <a class="aw-focus__view" href="{{ product.url }}">{{ 'sections.home.view_work' | t }}<span class="gs-visually-hidden">: {{ product.title | escape }}</span></a>
+        </div>
+      </div>
+    </gs-product>
+  {%- else -%}
+    <div class="gs-wrap aw-focus__grid">
+      <div class="aw-focus__wall"><div class="aw-focus__mat">{{ 'product-3' | placeholder_svg_tag: 'gs-placeholder aw-focus__img' }}</div></div>
+      <div class="aw-focus__label">
+        <div class="aw-focus__part">
+          <h2 class="aw-focus__title">{{ 'products.placeholder_title' | t }}</h2>
+          <p class="gs-muted">{{ 'products.placeholder_help' | t }}</p>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:names.featured_product",
+  "class": "gs-shopify-section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:labels.product"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "t:labels.show_dynamic_checkout",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.featured_product"
+    }
+  ]
+}
+{% endschema %}

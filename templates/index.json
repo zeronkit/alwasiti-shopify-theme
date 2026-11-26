@@ -1,0 +1,258 @@
+{
+  "sections": {
+    "exhibition": {
+      "type": "home-exhibition",
+      "settings": {
+        "eager": true,
+        "frame_style": "frame",
+        "art_position": "end",
+        "show_label": true,
+        "label_position": "below",
+        "show_price": true,
+        "color_scheme": "scheme-1",
+        "link": "shopify://collections/all",
+        "second_link": "shopify://collections"
+      }
+    },
+    "new_works": {
+      "type": "featured-collection",
+      "settings": {
+        "limit": 8,
+        "columns": 4,
+        "layout": "spread",
+        "show_arrows": true,
+        "show_view_all": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "artist": {
+      "type": "home-artist",
+      "blocks": {
+        "fact-1": {
+          "type": "fact",
+          "settings": {}
+        },
+        "fact-2": {
+          "type": "fact",
+          "settings": {}
+        },
+        "fact-3": {
+          "type": "fact",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "fact-1",
+        "fact-2",
+        "fact-3"
+      ],
+      "settings": {
+        "portrait_ratio": "portrait",
+        "portrait_position": "start",
+        "show_works": true,
+        "works_count": 3,
+        "color_scheme": "scheme-1",
+        "portrait": "shopify://shop_images/alwasiti-studio-easel.jpg"
+      }
+    },
+    "salon": {
+      "type": "home-salon-wall",
+      "settings": {
+        "limit": 7,
+        "show_key": true,
+        "key_position": "end",
+        "show_vendor": true,
+        "show_price": true,
+        "show_view_all": true,
+        "color_scheme": "scheme-3"
+      }
+    },
+    "mediums": {
+      "type": "collection-list",
+      "blocks": {
+        "c1": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c2": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c3": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c4": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c5": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c6": {
+          "type": "collection",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "settings": {
+        "style": "shelf",
+        "columns": 2,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "sizes": {
+      "type": "home-print-sizes",
+      "blocks": {
+        "s1": {
+          "type": "size",
+          "settings": {
+            "width": 21,
+            "height": 29.7
+          }
+        },
+        "s2": {
+          "type": "size",
+          "settings": {
+            "width": 29.7,
+            "height": 42
+          }
+        },
+        "s3": {
+          "type": "size",
+          "settings": {
+            "width": 42,
+            "height": 59.4
+          }
+        },
+        "s4": {
+          "type": "size",
+          "settings": {
+            "width": 50,
+            "height": 70
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "unit": "cm",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "spotlight": {
+      "type": "featured-product",
+      "settings": {
+        "show_dynamic_checkout": true,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "shows": {
+      "type": "home-shows",
+      "blocks": {
+        "show-1": {
+          "type": "show",
+          "settings": {
+            "status": "current"
+          }
+        },
+        "show-2": {
+          "type": "show",
+          "settings": {
+            "status": "upcoming"
+          }
+        },
+        "show-3": {
+          "type": "show",
+          "settings": {
+            "status": "upcoming"
+          }
+        },
+        "show-4": {
+          "type": "show",
+          "settings": {
+            "status": "past"
+          }
+        }
+      },
+      "block_order": [
+        "show-1",
+        "show-2",
+        "show-3",
+        "show-4"
+      ],
+      "settings": {
+        "hide_past": false,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "palettes": {
+      "type": "colour-story",
+      "blocks": {
+        "palette-1": {
+          "type": "palette",
+          "settings": {
+            "colour_1": "#1F3A5F",
+            "colour_2": "#4C78A8",
+            "colour_3": "#E8EEF5"
+          }
+        },
+        "palette-2": {
+          "type": "palette",
+          "settings": {
+            "colour_1": "#C8963E",
+            "colour_2": "#A0522D",
+            "colour_3": "#5B4636"
+          }
+        },
+        "palette-3": {
+          "type": "palette",
+          "settings": {
+            "colour_1": "#161616",
+            "colour_2": "#6B6B6B",
+            "colour_3": "#EFEEE9"
+          }
+        }
+      },
+      "block_order": [
+        "palette-1",
+        "palette-2",
+        "palette-3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "layout": "inline",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "exhibition",
+    "mediums",
+    "new_works",
+    "salon",
+    "artist",
+    "sizes",
+    "spotlight",
+    "palettes",
+    "shows",
+    "newsletter"
+  ]
+}

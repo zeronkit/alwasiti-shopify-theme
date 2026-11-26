@@ -1,0 +1,55 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  The cart drawer as a gallery invoice: a full-screen sheet of paper with the studio name, "Invoice (draft)"
+  and the date, the table of works, then the notes on the start side and the totals on the end side.
+  On phones the rows stack and the totals with Checkout stay at the bottom of the sheet.
+{%- endcomment -%}
+{%- assign form_id = 'CartForm-drawer' -%}
+<dialog class="aw-inv-sheet color-{{ settings.drawer_scheme }}" id="CartDrawer" aria-labelledby="CartDrawerTitle">
+  <gs-cart class="aw-inv-sheet__cart" data-section-id="cart-drawer">
+    <div class="aw-inv-sheet__paper" data-gs-cart-content data-count="{{ cart.item_count }}" data-count-label="{{ 'cart.title_with_count' | t: count: cart.item_count }}">
+      <div class="aw-inv__head">
+        <p class="aw-inv__studio">{% render 'aw-ornament' %}<span>{{ shop.name | escape }}</span></p>
+        <h2 class="aw-inv__title" id="CartDrawerTitle">{{ 'layout.invoice.draft' | t }}</h2>
+        <p class="aw-inv__date">
+          {{ 'now' | date: format: 'date' }}
+          {%- if cart.item_count > 0 %} · {{ 'cart.works_count' | t: count: cart.item_count }}{% endif -%}
+        </p>
+        <button type="button" class="aw-inv__close" data-gs-close>{{ 'general.close' | t }}</button>
+      </div>
+      {%- if cart.item_count > 0 -%}
+        <form action="{{ routes.cart_url }}" method="post" id="{{ form_id }}" class="aw-inv__body" novalidate>
+          {% render 'cart-lines', section_id: 'drawer' %}
+        </form>
+        <div class="aw-inv__foot">
+          {%- assign care_text = 'aw.main_cart.default.care_note_html' | t -%}
+          {% render 'cart-summary', part: 'notes', form_id: form_id, show_note: settings.cart_note, care_text: care_text %}
+          {%- assign full_label = 'layout.invoice.view_full' | t -%}
+          {% render 'cart-summary', part: 'totals', form_id: form_id, link_url: routes.cart_url, link_label: full_label %}
+        </div>
+      {%- else -%}
+        {%- assign newest = collections.all.products | sort: 'published_at' | reverse -%}
+        <div class="aw-inv__empty">
+          <p class="aw-inv__empty-title">{{ 'layout.invoice.empty' | t }}</p>
+          <p class="gs-muted">{{ 'cart.empty_hint' | t }}</p>
+          <a class="gs-button gs-button--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+        </div>
+        {%- if newest.size > 0 -%}
+          <div class="aw-spread aw-inv__spread">
+            {%- for product in newest limit: 2 -%}
+              {% render 'aw-spread-work', product: product, plate: forloop.index, id_prefix: 'CartDrawerNew', sizes: '(min-width: 750px) 30vw, 90vw' %}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </gs-cart>
+</dialog>
+
+{% schema %}
+{
+  "name": "t:names.cart_drawer",
+  "settings": []
+}
+{% endschema %}

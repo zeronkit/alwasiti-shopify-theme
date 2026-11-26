@@ -1,0 +1,110 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign aw_k = section.id | split: '__' | last | replace: '-', '_'
+  assign aw_p = 'aw.main_blog.' | append: aw_k | append: '.'
+  assign aw_d = 'aw.main_blog.default.'
+  assign t_eyebrow = section.settings.eyebrow
+  if t_eyebrow == blank
+    assign t_eyebrow = aw_p | append: "eyebrow" | t
+    if t_eyebrow contains 'anslation missing'
+      assign t_eyebrow = aw_d | append: "eyebrow" | t
+      if t_eyebrow contains 'anslation missing'
+        assign t_eyebrow = ''
+      endif
+    endif
+  endif
+-%}
+{%- comment -%}
+  Journal: the newest post can hang large like a feature work, the rest follow in a ruled grid.
+{%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+<section class="gs-section gs-journal aw-folio-page color-{{ section.settings.color_scheme }}">
+  <div class="gs-wrap">
+    <header class="gs-journal__head">
+      {%- if t_eyebrow != blank -%}
+        <p class="gs-eyebrow">{{ t_eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="gs-display">{{ blog.title | escape }}</h1>
+      {%- if blog.all_tags.size > 0 -%}
+        <nav class="gs-journal__tags" aria-label="{{ 'blogs.tags' | t }}">
+          <ul class="gs-rail__list gs-rail__list--wrap" role="list">
+            <li><a class="gs-rail__pill" href="{{ blog.url }}"{% unless current_tags %} aria-current="page"{% endunless %}>{{ 'blogs.all' | t }}</a></li>
+            {%- for tag in blog.all_tags -%}
+              <li>
+                <a class="gs-rail__pill" href="{{ blog.url }}/tagged/{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="page"{% endif %}>{%- assign aw_th = tag | handleize | replace: '-', '_' -%}{%- assign aw_tag_key = 'aw_ui.tags.' | append: aw_th -%}{%- assign aw_tag = aw_tag_key | t -%}{%- if aw_tag contains 'anslation missing' -%}{%- assign aw_tag = tag -%}{%- endif -%}{{ aw_tag | escape }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </header>
+    {%- comment -%}
+      The catalogue of folios: the newest post hangs large and centred (its picture in a mat, never cropped) with its
+      caption centred under it; the older posts follow in three masonry columns of folios in their own proportions.
+    {%- endcomment -%}
+    {%- paginate blog.articles by section.settings.per_page -%}
+      {%- liquid
+        assign feature = false
+        if section.settings.feature_first and paginate.current_page == 1 and blog.articles.size > 1
+          assign feature = true
+        endif
+      -%}
+      {%- if blog.articles.size == 0 -%}
+        <p class="gs-muted">{{ 'blogs.empty' | t }}</p>
+      {%- endif -%}
+      {%- for article in blog.articles limit: 1 -%}
+        {%- if feature -%}
+          {% render 'article-card', article: article, style: 'feature', number: 1, sizes: '(min-width: 990px) 56vw, 92vw' %}
+        {%- endif -%}
+      {%- endfor -%}
+      <ol class="aw-folios" role="list">
+        {%- for article in blog.articles -%}
+          {%- if feature and forloop.first -%}{%- continue -%}{%- endif -%}
+          {%- assign folio_number = paginate.current_offset | plus: forloop.index -%}
+          <li>{% render 'article-card', article: article, style: 'folio', number: folio_number %}</li>
+        {%- endfor -%}
+      </ol>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.blog_posts",
+  "class": "gs-shopify-section",
+  "enabled_on": {
+    "templates": [
+      "blog"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "checkbox",
+      "id": "feature_first",
+      "label": "t:labels.feature_first_post",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "t:labels.posts_per_page",
+      "min": 3,
+      "max": 24,
+      "step": 3,
+      "default": 9
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

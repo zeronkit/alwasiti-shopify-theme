@@ -1,0 +1,52 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Params: article, sizes, style ('card' default | 'feature' the large centred plate | 'folio' a masonry folio), number (folio number)
+  Pictures keep their own proportion in the feature and folio styles.
+{%- endcomment -%}
+{%- assign sizes = sizes | default: '(min-width: 990px) 33vw, 100vw' -%}
+{%- if style == 'feature' or style == 'folio' -%}
+  {%- liquid
+    if article.excerpt != blank
+      assign line = article.excerpt | strip_html | truncatewords: 22
+    else
+      assign line = article.content | strip_html | truncatewords: 22
+    endif
+    assign title_tag = 'h3'
+    if style == 'feature'
+      assign title_tag = 'h2'
+    endif
+  -%}
+  <article class="aw-leaf aw-leaf--{{ style }}">
+    {%- if article.image -%}
+      <a class="aw-leaf__media" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
+        {% render 'image', image: article.image, sizes: sizes, max: 1800, alt: '' %}
+      </a>
+    {%- endif -%}
+    <div class="aw-leaf__caption">
+      <p class="aw-leaf__meta">
+        {%- if style == 'folio' -%}<span class="aw-leaf__folio" aria-hidden="true">{{ 'layout.folio.folio' | t }} <span class="aw-roman" style="--n: {{ number | default: 1 }};"></span></span>{%- endif -%}
+        {{ article.published_at | time_tag: format: 'date' }}
+      </p>
+      <{{ title_tag }} class="aw-leaf__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></{{ title_tag }}>
+      {%- if style == 'feature' -%}
+        {%- if line != blank -%}<p class="aw-leaf__line">{{ line }}</p>{%- endif -%}
+        <a class="aw-leaf__read" href="{{ article.url }}" aria-hidden="true" tabindex="-1">{{ 'layout.folio.read' | t }}</a>
+      {%- endif -%}
+    </div>
+  </article>
+{%- else -%}
+<article class="gs-text-card gs-article-card">
+  {%- if article.image -%}
+    <div class="gs-article-card__media">
+      {% render 'image', image: article.image, sizes: sizes, max: 1200, alt: '' %}
+    </div>
+  {%- endif -%}
+  <p class="gs-eyebrow">{{ article.published_at | time_tag: format: 'date' }}</p>
+  <h3 class="gs-h4"><a class="gs-card__link" href="{{ article.url }}">{{ article.title | escape }}</a></h3>
+  {%- if article.excerpt != blank -%}
+    <div class="gs-small gs-muted">{{ article.excerpt | strip_html | truncatewords: 24 }}</div>
+  {%- else -%}
+    <p class="gs-small gs-muted">{{ article.content | strip_html | truncatewords: 24 }}</p>
+  {%- endif -%}
+</article>
+{%- endif -%}

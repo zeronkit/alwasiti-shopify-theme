@@ -1,0 +1,77 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Catalogue entry: medium, support, size, year, edition, signature and framing.
+  Product or variant metafields (namespace alwasiti): medium, support, dimensions, year,
+  edition_size (integer), edition_number, signed (true or false), framing.
+  Medium falls back to the product type, size to the size option, framing to the frame option.
+  Params: product, variant, block, frame_value (selected frame option value, may be blank)
+{%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+  assign medium = variant.metafields.alwasiti.medium.value | default: product.metafields.alwasiti.medium.value | default: product.type
+  assign support = variant.metafields.alwasiti.support.value | default: product.metafields.alwasiti.support.value
+  capture dims
+    render 'artwork-dimensions', product: product, variant: variant
+  endcapture
+  assign year = product.metafields.alwasiti.year.value
+  assign edition_size = variant.metafields.alwasiti.edition_size.value | default: product.metafields.alwasiti.edition_size.value | default: 0 | plus: 0
+  assign edition_number = variant.metafields.alwasiti.edition_number.value | default: product.metafields.alwasiti.edition_number.value
+  assign signed = product.metafields.alwasiti.signed.value
+  assign framing = variant.metafields.alwasiti.framing.value | default: product.metafields.alwasiti.framing.value | default: frame_value
+  assign remaining = -1
+  if edition_size > 0 and variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny'
+    assign remaining = variant.inventory_quantity | at_least: 0 | at_most: edition_size
+  endif
+-%}
+{%- capture rows -%}
+    {%- if s.show_medium and medium != blank -%}
+      <div class="gs-details__row"><dt>{{ 'products.art.medium' | t }}</dt><dd>{{ medium | escape }}</dd></div>
+    {%- endif -%}
+    {%- if s.show_support and support != blank -%}
+      <div class="gs-details__row"><dt>{{ 'products.art.support' | t }}</dt><dd>{{ support | escape }}</dd></div>
+    {%- endif -%}
+    {%- if s.show_size and dims != blank -%}
+      <div class="gs-details__row"><dt>{{ 'products.art.size' | t }}</dt><dd>{{ dims }}</dd></div>
+    {%- endif -%}
+    {%- if s.show_year and year != blank -%}
+      <div class="gs-details__row"><dt>{{ 'products.art.year' | t }}</dt><dd>{{ year | escape }}</dd></div>
+    {%- endif -%}
+    {%- if s.show_edition -%}
+      {%- if edition_size > 0 -%}
+        <div class="gs-details__row">
+          <dt>{{ 'products.art.edition' | t }}</dt>
+          <dd>
+            {%- if edition_number != blank -%}
+              {{ 'products.art.edition_number' | t: number: edition_number, size: edition_size }}
+            {%- else -%}
+              {{ 'products.art.edition_of' | t: size: edition_size }}
+            {%- endif -%}
+          </dd>
+        </div>
+      {%- elsif product.metafields.alwasiti.unique.value -%}
+        <div class="gs-details__row"><dt>{{ 'products.art.edition' | t }}</dt><dd>{{ 'products.art.unique' | t }}</dd></div>
+      {%- endif -%}
+    {%- endif -%}
+    {%- if s.show_signed and product.metafields.alwasiti.signed != blank -%}
+      <div class="gs-details__row">
+        <dt>{{ 'products.art.signature' | t }}</dt>
+        <dd>{% if signed %}{{ 'products.art.signed' | t }}{% else %}{{ 'products.art.unsigned' | t }}{% endif %}</dd>
+      </div>
+    {%- endif -%}
+    {%- if s.show_framing and framing != blank -%}
+      <div class="gs-details__row"><dt>{{ 'products.art.framing' | t }}</dt><dd>{{ framing | escape }}</dd></div>
+    {%- endif -%}
+{%- endcapture -%}
+{%- if rows != blank -%}
+<div class="gs-details" {{ block.shopify_attributes }}>
+  {%- if heading_text != blank -%}<h2 class="gs-field__label gs-details__heading">{{ heading_text | escape }}</h2>{%- endif -%}
+  <dl class="gs-details__list">{{ rows }}</dl>
+  {%- if s.show_edition and s.show_remaining and remaining >= 0 -%}
+    {%- assign percent = remaining | times: 100 | divided_by: edition_size -%}
+    <div class="gs-edition">
+      <p class="gs-small">{{ 'products.art.remaining' | t: count: remaining, size: edition_size }}</p>
+      <span class="gs-edition__bar" aria-hidden="true"><span style="inline-size: {{ percent }}%"></span></span>
+    </div>
+  {%- endif -%}
+</div>
+{%- endif -%}

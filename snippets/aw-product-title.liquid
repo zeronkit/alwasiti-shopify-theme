@@ -1,0 +1,27 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  The caption block of the product page: artist in rubric capitals, the title with the year, then the medium and size.
+  A gift card shows only its title. Params: product, variant, block, artist_name, year
+{%- endcomment -%}
+{%- liquid
+  capture dims
+    render 'artwork-dimensions', product: product, variant: variant
+  endcapture
+  assign medium = variant.metafields.alwasiti.medium.value | default: product.metafields.alwasiti.medium.value | default: product.type
+  if product.gift_card?
+    assign medium = ''
+  endif
+-%}
+<div class="gs-product__label" data-gs-swap="title-{{ block.id }}" {{ block.shopify_attributes }}>
+  {%- if block.settings.show_artist and artist_name != blank -%}
+    <p class="gs-product__artist">{{ artist_name | escape }}</p>
+  {%- endif -%}
+  <h1 class="gs-h2 gs-product__name">
+    {{- product.title | escape -}}
+    {%- if block.settings.show_year and year != blank -%}<span class="gs-product__year">, {{ year | escape }}</span>{%- endif -%}
+  </h1>
+  {%- if block.settings.show_medium -%}
+    {%- capture medium_line -%}{{ medium | escape }}{% if medium != blank and dims != blank %}. {% endif %}{{ dims }}{%- endcapture -%}
+    {%- if medium_line != blank -%}<p class="gs-product__medium">{{ medium_line }}</p>{%- endif -%}
+  {%- endif -%}
+</div>

@@ -1,0 +1,61 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  What a shopper sees before typing: popular searches, recent searches (filled by search.js) and new products.
+  Params: id (unique), show_products (boolean), heading_tag, style ('index': popular searches as index lines), heading_label (index style)
+{%- endcomment -%}
+{%- liquid
+  assign popular_text = settings.search_popular
+  if popular_text == blank
+    assign popular_text = 'aw_ui.search_popular' | t
+  endif
+  assign popular = popular_text | replace: '،', ',' | split: ','
+  assign heading_tag = heading_tag | default: 'h2'
+-%}
+{%- if heading_label == blank -%}{%- assign heading_label = 'layout.index.frequent' | t -%}{%- endif -%}
+{%- if popular.size > 0 and style == 'index' -%}
+  <div class="aw-idx__frequent">
+    <{{ heading_tag }} class="aw-idx__heading">{{ heading_label | escape }}</{{ heading_tag }}>
+    <ul class="aw-idx__lines" role="list">
+      {%- for term in popular -%}
+        {%- assign clean = term | strip -%}
+        {%- if clean != blank -%}
+          <li><a class="aw-idx__line" href="{{ routes.search_url }}?q={{ clean | url_encode }}&amp;options%5Bprefix%5D=last"><span class="aw-idx__title">{{ clean | escape }}</span><span class="aw-idx__leader" aria-hidden="true"></span><span class="aw-idx__kind">{{ 'layout.index.look_up' | t }}</span></a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- elsif popular.size > 0 -%}
+  <div class="gs-search-block">
+    <{{ heading_tag }} class="gs-field__label">{{ 'search.popular' | t }}</{{ heading_tag }}>
+    <ul class="gs-chips" role="list">
+      {%- for term in popular -%}
+        {%- assign clean = term | strip -%}
+        {%- if clean != blank -%}
+          <li><a class="gs-pill" href="{{ routes.search_url }}?q={{ clean | url_encode }}&amp;options%5Bprefix%5D=last">{{ clean | escape }}</a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}
+
+<div class="gs-search-block" data-gs-recent hidden>
+  <div class="gs-recent__head">
+    <{{ heading_tag }} class="gs-field__label">{{ 'search.recent' | t }}</{{ heading_tag }}>
+    <button type="button" class="gs-link-button" data-gs-recent-clear>{{ 'search.recent_clear' | t }}</button>
+  </div>
+  <ul class="gs-chips" role="list" data-gs-recent-list></ul>
+</div>
+
+{%- if show_products -%}
+  {%- assign newest = collections.all.products | sort: 'published_at' | reverse -%}
+  {%- if newest.size > 0 -%}
+    <div class="gs-search-block">
+      <{{ heading_tag }} class="gs-field__label">{{ 'search.new_in' | t }}</{{ heading_tag }}>
+      <ul class="gs-grid gs-grid--4 gs-grid--m2" role="list">
+        {%- for product in newest limit: 4 -%}
+          <li>{% render 'product-card', product: product, sizes: '(min-width: 990px) 22vw, 50vw' %}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+{%- endif -%}

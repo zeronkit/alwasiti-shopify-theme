@@ -1,0 +1,99 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  One work hung on the gallery wall (a list item), with its museum label underneath.
+  The width follows the picture's own proportion; when the size is known (metafield alwasiti.dimensions,
+  for example "50 x 70 cm"), bigger works hang bigger, so the wall reads like a real hang. Never cropped.
+  Params: product, plate (number shown as a roman numeral), eager (boolean), heading ('h2' or 'h3', default h3)
+{%- endcomment -%}
+{%- liquid
+  assign heading = heading | default: 'h3'
+  assign image = product.featured_media.preview_image
+  assign ratio = 0.8
+  if image
+    assign ratio = image.aspect_ratio
+  endif
+  # The physical height from "W x H cm" (the last size when a range is given) sets the hang size.
+  assign scale = 100
+  assign dims = product.metafields.alwasiti.dimensions.value | append: '' | replace: '×', 'x' | replace: 'X', 'x'
+  if dims contains 'x'
+    assign dim_parts = dims | split: 'x'
+    assign height_cm = dim_parts.last | strip | split: ' ' | first | plus: 0
+    if height_cm > 0
+      assign scale = height_cm | times: 100 | divided_by: 220 | plus: 45 | at_least: 60 | at_most: 100
+    endif
+  endif
+  assign grow = ratio | times: scale | divided_by: 100.0 | round: 3
+  assign medium = product.metafields.alwasiti.medium.value | default: product.type
+  capture size_text
+    render 'artwork-dimensions', product: product, variant: product.selected_or_first_available_variant
+  endcapture
+  assign size_text = size_text | strip
+  # One badge: Sold out, then Sale, then New (the same rule as the cards).
+  assign is_new = false
+  for tag in product.tags
+    assign tag_down = tag | downcase | strip
+    if tag_down == 'new'
+      assign is_new = true
+      break
+    endif
+  endfor
+  if is_new == false and settings.new_badge_days > 0 and product.published_at
+    assign age_seconds = 'now' | date: '%s' | minus: 0
+    assign published_seconds = product.published_at | date: '%s' | minus: 0
+    assign age_days = age_seconds | minus: published_seconds | divided_by: 86400
+    if age_days <= settings.new_badge_days
+      assign is_new = true
+    endif
+  endif
+  assign label_id = 'WallLabel-' | append: section.id | append: '-' | append: product.id
+-%}
+<li class="aw-wall__item" style="--r: {{ ratio }}; --g: {{ grow }}; --s: {{ scale | divided_by: 100.0 }};">
+<article class="aw-work" aria-labelledby="{{ label_id }}">
+  <a class="aw-work__hang" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    <span class="aw-work__frame">
+      {%- if image -%}
+        {% render 'image', image: image, sizes: '(min-width: 990px) 30vw, (min-width: 750px) 45vw, 90vw', class: 'aw-work__img', eager: eager, max: 1400, alt: '' %}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'gs-placeholder aw-work__img' }}
+      {%- endif -%}
+    </span>
+  </a>
+  <div class="aw-work__label">
+    <p class="aw-work__plate">
+      <span class="aw-roman" style="--n: {{ plate | default: 1 }};" aria-hidden="true"></span>
+      <span class="gs-visually-hidden">{{ 'layout.wall.plate' | t: number: plate }}</span>
+      {%- if product.available == false and product.gift_card? == false -%}
+        <span class="aw-work__flag aw-work__flag--out">{{ 'products.sold_out' | t }}</span>
+      {%- elsif product.compare_at_price > product.price -%}
+        <span class="aw-work__flag aw-work__flag--sale">{{ 'products.badge_sale' | t }}</span>
+      {%- elsif is_new -%}
+        <span class="aw-work__flag">{{ 'products.new' | t }}</span>
+      {%- endif -%}
+    </p>
+    <{{ heading }} class="aw-work__title" id="{{ label_id }}"><a href="{{ product.url }}">{{ product.title | escape }}</a></{{ heading }}>
+    {%- if medium != blank and product.gift_card? == false -%}
+      <p class="aw-work__medium">{{ medium | escape }}</p>
+    {%- endif -%}
+    {%- if size_text != blank -%}
+      <p class="aw-work__size">{{ size_text }}</p>
+    {%- endif -%}
+    <div class="aw-work__foot">
+      {% render 'price', product: product %}
+      {%- if product.available and product.has_only_default_variant and product.gift_card? == false -%}
+        {%- assign form_id = 'WallAdd-' | append: section.id | append: '-' | append: product.id -%}
+        <gs-product-form class="aw-work__buy">
+          {%- form 'product', product, id: form_id, novalidate: 'novalidate' -%}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <button type="submit" class="aw-work__acquire" aria-describedby="{{ label_id }}">{{ 'layout.wall.acquire' | t }}</button>
+            <p class="aw-work__error" role="alert" data-gs-error hidden></p>
+          {%- endform -%}
+        </gs-product-form>
+      {%- elsif product.available -%}
+        <a class="aw-work__acquire" href="{{ product.url }}" aria-describedby="{{ label_id }}">
+          {%- if product.gift_card? -%}{{ 'layout.wall.choose_amount' | t }}{%- else -%}{{ 'layout.wall.choose_size' | t }}{%- endif -%}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</article>
+</li>

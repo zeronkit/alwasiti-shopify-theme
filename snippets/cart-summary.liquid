@@ -1,0 +1,65 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  The two parts under the invoice table.
+  part 'notes': packing and care, and the note field (when Cart note is on), on the start side.
+  part 'totals': the free delivery rule, discounts, subtotal, the taxes note, Checkout and an optional link, on the end side.
+  Params: part, form_id, show_note, care_heading, care_text, link_url, link_label
+{%- endcomment -%}
+{%- liquid
+  assign care_title = care_heading
+  if care_title == blank
+    assign care_title = 'cart.care_label' | t
+  endif
+-%}
+{%- if part == 'notes' -%}
+  <div class="aw-inv__notes">
+    {%- if care_text != blank -%}
+      <div class="aw-inv__care">
+        <p class="aw-inv__label">{{ care_title | escape }}</p>
+        <div class="gs-rte">{{ care_text }}</div>
+      </div>
+    {%- endif -%}
+    {%- if show_note -%}
+      <div class="aw-note">
+        <label class="aw-inv__label" for="{{ form_id }}-note">{{ 'cart.note' | t }}</label>
+        <textarea class="gs-input aw-note__field" id="{{ form_id }}-note" name="note" form="{{ form_id }}" rows="3" placeholder="{{ 'cart.note_hint' | t }}" data-gs-note>{{ cart.note }}</textarea>
+      </div>
+    {%- endif -%}
+  </div>
+{%- else -%}
+  <div class="aw-inv__totals gs-summary">
+    {% render 'aw-free-delivery', mode: 'meter', section_id: form_id %}
+    {%- if cart.cart_level_discount_applications.size > 0 -%}
+      <ul class="gs-summary__discounts" role="list">
+        {%- for discount in cart.cart_level_discount_applications -%}
+          <li class="gs-discount">
+            <span>{{ discount.title | escape }}</span>
+            <span>-{{ discount.total_allocated_amount | money }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    <p class="aw-inv__total">
+      <span>{{ 'cart.subtotal' | t }}</span>
+      <span class="aw-inv__total-amount">{{ cart.total_price | money_with_currency }}</span>
+    </p>
+    <p class="aw-inv__tax">
+      {%- if cart.duties_included and cart.taxes_included -%}
+        {{ 'cart.duties_taxes_included' | t }}
+      {%- elsif cart.taxes_included -%}
+        {{ 'cart.taxes_included' | t }}
+      {%- else -%}
+        {{ 'cart.taxes_at_checkout' | t }}
+      {%- endif -%}
+    </p>
+    <button type="submit" name="checkout" form="{{ form_id }}" class="gs-button gs-button--primary gs-button--full">
+      {{ 'cart.checkout' | t }}
+    </button>
+    {%- if additional_checkout_buttons -%}
+      <div class="gs-summary__extra">{{ content_for_additional_checkout_buttons }}</div>
+    {%- endif -%}
+    {%- if link_url != blank -%}
+      <a class="aw-inv__link" href="{{ link_url }}">{{ link_label }}</a>
+    {%- endif -%}
+  </div>
+{%- endif -%}

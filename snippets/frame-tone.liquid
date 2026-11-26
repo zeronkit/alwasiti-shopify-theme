@@ -1,0 +1,28 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Outputs the moulding colour for a frame option value, or "none" when the work is unframed.
+  Matches common words in the value, so "Black oak", "Natural ash" or "No frame" all work.
+  Params: value (the option value, any case)
+{%- endcomment -%}
+{%- liquid
+  assign v = value | downcase | strip
+  if v == blank or v contains 'unframed' or v contains 'no frame' or v contains 'without' or v contains 'print only' or v contains 'rolled' or v == 'none' or v contains 'بلا إطار' or v contains 'بدون إطار' or v contains 'غير مؤطر'
+    echo 'none'
+  elsif v contains 'black' or v contains 'ebony' or v contains 'أسود' or v contains 'سوداء' or v contains 'أبنوس'
+    echo '#1c1b19'
+  elsif v contains 'white' or v contains 'أبيض' or v contains 'بيضاء'
+    echo '#f2f0ea'
+  elsif v contains 'walnut' or v contains 'dark wood' or v contains 'mahogany' or v contains 'جوز' or v contains 'ماهوجني'
+    echo '#5a3a24'
+  elsif v contains 'oak' or v contains 'natural' or v contains 'wood' or v contains 'ash' or v contains 'maple' or v contains 'pine' or v contains 'بلوط' or v contains 'طبيعي' or v contains 'خشب' or v contains 'دردار' or v contains 'صنوبر'
+    echo '#b98c5b'
+  elsif v contains 'gold' or v contains 'brass' or v contains 'ذهبي' or v contains 'نحاس'
+    echo '#b8933f'
+  elsif v contains 'silver' or v contains 'alumin' or v contains 'steel' or v contains 'chrome' or v contains 'فضي' or v contains 'ألمنيوم'
+    echo '#a9abae'
+  elsif v contains 'grey' or v contains 'gray' or v contains 'رمادي'
+    echo '#7b7a76'
+  else
+    echo 'var(--gs-frame-color)'
+  endif
+-%}

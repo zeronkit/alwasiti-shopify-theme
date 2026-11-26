@@ -1,0 +1,79 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Option pickers. The selected option value ids are sent back to Shopify and the
+  section is re-rendered server side, so availability is always exact.
+  Params: product, section_id, style ('chips' | 'dropdown'),
+          skip_option (optional: lowercase option name shown by another block, such as the frame choice)
+{%- endcomment -%}
+{%- assign locale_colour_names = 'products.option_names.colour' | t -%}
+{%- assign colour_names = settings.colour_option_names | append: ',' | append: locale_colour_names | downcase | replace: ', ', ',' | split: ',' -%}
+{%- unless product.has_only_default_variant -%}
+  <div class="gs-picker" data-gs-picker>
+    {%- for option in product.options_with_values -%}
+      {%- liquid
+        assign has_swatch = false
+        assign option_name = option.name | downcase | strip
+        if skip_option != blank and option_name == skip_option
+          continue
+        endif
+        if option.values.first.swatch != blank or colour_names contains option_name
+          assign has_swatch = true
+        endif
+        assign field_id = section_id | append: '-option-' | append: option.position
+      -%}
+      {%- if style == 'dropdown' and has_swatch == false -%}
+        <div class="gs-field">
+          <label class="gs-field__label" for="{{ field_id }}">{{ option.name | escape }}</label>
+          <div class="gs-select">
+            <select id="{{ field_id }}" data-gs-option>
+              {%- for value in option.values -%}
+                <option
+                  value="{{ value | escape }}"
+                  data-option-value-id="{{ value.id }}"
+                  data-product-url="{{ value.product_url }}"
+                  {% if value.selected %}selected{% endif %}
+                >
+                  {{ value | escape }}{% unless value.available %} ({{ 'products.unavailable_short' | t }}){% endunless %}
+                </option>
+              {%- endfor -%}
+            </select>
+            {% render 'icon', name: 'down' %}
+          </div>
+        </div>
+      {%- else -%}
+        <fieldset class="gs-options{% if has_swatch %} gs-options--swatch{% endif %}"{% if has_swatch %} data-gs-colour-option{% endif %}>
+          <legend class="gs-field__label">
+            {{ option.name | escape }}<span class="gs-options__current">{{ option.selected_value | escape }}</span>
+          </legend>
+          <div class="gs-options__list">
+            {%- for value in option.values -%}
+              {%- assign input_id = field_id | append: '-' | append: forloop.index -%}
+              <input
+                class="gs-options__input"
+                type="radio"
+                id="{{ input_id }}"
+                name="{{ field_id }}"
+                value="{{ value | escape }}"
+                data-gs-option
+                data-option-value-id="{{ value.id }}"
+                data-product-url="{{ value.product_url }}"
+                {% if value.selected %}checked{% endif %}
+              >
+              <label class="gs-chip{% unless value.available %} gs-chip--out{% endunless %}" for="{{ input_id }}">
+                {%- if has_swatch -%}
+                  {% render 'swatch', value: value, size: 'large' %}
+                  <span class="gs-visually-hidden">{{ value | escape }}</span>
+                {%- else -%}
+                  {{ value | escape }}
+                {%- endif -%}
+                {%- unless value.available -%}
+                  <span class="gs-visually-hidden">{{ 'products.unavailable_short' | t }}</span>
+                {%- endunless -%}
+              </label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endunless -%}

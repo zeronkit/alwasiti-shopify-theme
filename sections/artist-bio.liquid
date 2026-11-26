@@ -1,0 +1,131 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign aw_k = section.id | split: '__' | last | replace: '-', '_'
+  assign aw_p = 'aw.artist_bio.' | append: aw_k | append: '.'
+  assign aw_d = 'aw.artist_bio.default.'
+  assign t_heading = section.settings.heading
+  if t_heading == blank
+    assign t_heading = aw_p | append: "heading" | t
+    if t_heading contains 'anslation missing'
+      assign t_heading = aw_d | append: "heading" | t
+      if t_heading contains 'anslation missing'
+        assign t_heading = ''
+      endif
+    endif
+  endif
+  assign t_bio = section.settings.bio
+  if t_bio == blank
+    assign t_bio = aw_p | append: "bio_html" | t
+    if t_bio contains 'anslation missing'
+      assign t_bio = aw_d | append: "bio_html" | t
+      if t_bio contains 'anslation missing'
+        assign t_bio = ''
+      endif
+    endif
+  endif
+-%}
+{{ 'product.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  # On a product page the artist comes from the product. Elsewhere, the chosen product or the newest one.
+  assign artist_product = product | default: section.settings.product
+  if artist_product == blank
+    assign artist_product = collections.all.products | sort: 'published_at' | reverse | first
+  endif
+  assign works_collection = section.settings.collection | default: collections.all
+-%}
+{%- if artist_product != blank and artist_product.gift_card? == false -%}
+  <section class="gs-section color-{{ section.settings.color_scheme }} gs-artist-band" aria-labelledby="ArtistHeading-{{ section.id }}">
+    <div class="gs-wrap">
+      {% render 'product-artist',
+        product: artist_product,
+        layout: 'band',
+        heading: t_heading,
+        show_portrait: section.settings.show_portrait,
+        bio_words: 0,
+        fallback_bio: t_bio,
+        fallback_image: section.settings.portrait,
+        show_link: section.settings.show_link,
+        works_collection: works_collection,
+        works_limit: section.settings.works_limit,
+        section_id: section.id
+      %}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:names.artist_bio",
+  "class": "gs-shopify-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:info.artist_metafields"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_portrait",
+      "label": "t:labels.show_portrait",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_link",
+      "label": "t:labels.show_artist_link",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "works_limit",
+      "label": "t:labels.works_limit",
+      "info": "t:info.works_limit",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:labels.works_collection",
+      "info": "t:info.artist_works_collection"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:labels.product",
+      "info": "t:info.artist_product"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.artist_fallback"
+    },
+    {
+      "type": "richtext",
+      "id": "bio",
+      "label": "t:labels.artist_bio"
+    },
+    {
+      "type": "image_picker",
+      "id": "portrait",
+      "label": "t:labels.artist_portrait"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.artist_bio"
+    }
+  ]
+}
+{% endschema %}

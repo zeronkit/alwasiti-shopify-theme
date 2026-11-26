@@ -1,0 +1,24 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  The plate on the facing page of a contents spread: a picture in a mat with its caption.
+  Only one plate shows at a time (the first by default); the others wait with the hidden attribute.
+  Params: plate_id, image, number, title, text (optional), url (optional), link_label (optional), first (boolean), sizes
+{%- endcomment -%}
+{%- assign plate_sizes = sizes | default: '(min-width: 990px) 34vw, 45vw' -%}
+<figure class="aw-plate" id="{{ plate_id }}" {% unless first %}hidden{% endunless %}>
+  <div class="aw-plate__mat">
+    {%- if image -%}
+      {% render 'image', image: image, sizes: plate_sizes, max: 1400, alt: '', eager: first %}
+    {%- else -%}
+      {{ 'collection-1' | placeholder_svg_tag: 'gs-placeholder' }}
+    {%- endif -%}
+  </div>
+  <figcaption class="aw-plate__caption">
+    <span class="aw-plate__label">{{ 'layout.contents.plate' | t }} <span class="aw-roman" style="--n: {{ number }};"></span></span>
+    <span class="aw-plate__title">{{ title | escape }}</span>
+    {%- if text != blank -%}<span class="aw-plate__text">{{ text }}</span>{%- endif -%}
+    {%- if url != blank and link_label != blank -%}
+      <a class="aw-plate__link" href="{{ url }}">{{ link_label }}<span class="gs-visually-hidden">: {{ title | escape }}</span></a>
+    {%- endif -%}
+  </figcaption>
+</figure>

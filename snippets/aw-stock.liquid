@@ -1,0 +1,32 @@
+{%- comment -%} Alwasiti: stock and delivery box under the buy buttons. Params: product, variant, frame_value, pack (packing line, optional) {%- endcomment -%}
+{%- liquid
+  capture aw_frame_tone
+    render 'frame-tone', value: frame_value
+  endcapture
+  if product.metafields.alwasiti.unique.value == true
+    assign aw_ship = 'aw_ui.ship_original' | t
+  elsif frame_value != blank and aw_frame_tone != 'none'
+    assign aw_ship = 'aw_ui.ship_framed' | t
+  else
+    assign aw_ship = 'aw_ui.ship_print' | t
+  endif
+  assign aw_ship_url = pages['shipping-and-returns'].url | default: shop.shipping_policy.url | default: shop.refund_policy.url | default: routes.root_url
+-%}
+<div class="aw-stock" role="group" aria-label="{{ 'aw_ui.stock_title' | t }}">
+  <p class="aw-stock__title">{{ 'aw_ui.stock_title' | t }}</p>
+  <p class="aw-stock__line aw-stock__line--{% if variant.available %}in{% else %}out{% endif %}">
+    <span class="aw-stock__mark" aria-hidden="true"></span>
+    {%- if variant.available == false -%}
+      {{ 'aw_ui.stock_out' | t }}
+    {%- elsif variant.inventory_management == 'shopify' and variant.inventory_quantity > 0 and variant.inventory_quantity <= 5 -%}
+      {{ 'aw_ui.stock_low' | t: count: variant.inventory_quantity }}
+    {%- else -%}
+      {{ 'aw_ui.stock_in' | t }}
+    {%- endif -%}
+  </p>
+  <p class="aw-stock__line"><span class="aw-stock__mark aw-stock__mark--ship" aria-hidden="true"></span>{{ aw_ship }}</p>
+  {%- if pack != blank -%}<p class="aw-stock__note aw-stock__pack">{{ pack | escape }}</p>{%- endif -%}
+  {%- unless product.gift_card? or variant.requires_shipping == false -%}
+    {% render 'aw-free-delivery', mode: 'note', url: aw_ship_url %}
+  {%- endunless -%}
+</div>

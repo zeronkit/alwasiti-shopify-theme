@@ -1,0 +1,129 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Fonts, global tokens and one class per colour scheme.
+  Theme settings > Style offers ready-made choices (palette, background style, font pairing, corners,
+  spacing, type scale) that map onto these variables. "Custom" keeps the raw pickers in charge.
+  Design tokens are documented in _pending/TOKENS.md (prefix gs-).
+{%- endcomment -%}
+{%- liquid
+  assign heading_font = settings.type_heading_font
+  assign body_font = settings.type_body_font
+  assign body_bold = body_font | font_modify: 'weight', 'bold'
+  assign body_italic = body_font | font_modify: 'style', 'italic'
+  assign pairing = settings.font_pairing | default: 'custom'
+
+  assign sans = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+  case pairing
+    when 'gallery'
+      assign stack_heading = '"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif'
+      assign stack_body = sans
+    when 'grotesk'
+      assign stack_heading = '"Helvetica Neue", "Neue Haas Grotesk Text", Arial, ui-sans-serif, system-ui, sans-serif'
+      assign stack_body = stack_heading
+    when 'museum'
+      assign stack_heading = 'Didot, "Bodoni 72", "Bodoni MT", "Hoefler Text", "Times New Roman", serif'
+      assign stack_body = 'Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif'
+    when 'catalogue'
+      assign stack_heading = 'ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace'
+      assign stack_body = sans
+    when 'arabic'
+      assign stack_heading = '"Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro", system-ui, sans-serif'
+      assign stack_body = '"Noto Sans Arabic", "Noto Kufi Arabic", "Segoe UI", Tahoma, "Geeza Pro", system-ui, sans-serif'
+  endcase
+
+  case settings.corner_style
+    when 'sharp'
+      assign radius = 0
+    when 'soft'
+      assign radius = 3
+    when 'round'
+      assign radius = 10
+    else
+      assign radius = settings.corner_radius
+  endcase
+
+  case settings.type_scale
+    when 'compact'
+      assign type_factor = 0.88
+    when 'bold'
+      assign type_factor = 1.16
+    else
+      assign type_factor = 1
+  endcase
+-%}
+{%- if pairing == 'custom' -%}
+  {{ heading_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+  {{ body_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+{%- endif -%}
+{% style %}
+  {%- if pairing == 'custom' %}
+    {{ heading_font | font_face: font_display: 'swap' }}
+    {{ body_font | font_face: font_display: 'swap' }}
+    {{ body_bold | font_face: font_display: 'swap' }}
+    {{ body_italic | font_face: font_display: 'swap' }}
+  {%- endif %}
+
+  :root {
+    --gs-font-script: "Noto Kufi Arabic", "Noto Sans Arabic", "Geeza Pro", Tahoma;
+    {%- if pairing == 'custom' %}
+      --gs-font-heading: {{ heading_font.family }}, var(--gs-font-script), {{ heading_font.fallback_families }};
+      --gs-font-heading-weight: {{ heading_font.weight }};
+      --gs-font-heading-style: {{ heading_font.style }};
+      --gs-font-body: {{ body_font.family }}, var(--gs-font-script), {{ body_font.fallback_families }};
+      --gs-font-body-weight: {{ body_font.weight }};
+      --gs-font-body-weight-bold: {{ body_bold.weight | default: 700 }};
+    {%- else %}
+      --gs-font-heading: {{ stack_heading }};
+      --gs-font-heading-weight: {% if pairing == 'catalogue' %}600{% else %}500{% endif %};
+      --gs-font-heading-style: normal;
+      --gs-font-body: {{ stack_body }};
+      --gs-font-body-weight: 400;
+      --gs-font-body-weight-bold: 700;
+    {%- endif %}
+    --gs-heading-scale: {{ settings.heading_scale | divided_by: 100.0 | times: type_factor }};
+    --gs-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
+    --gs-page-width: {{ settings.page_width }}px;
+    --gs-radius: {{ radius }}px;
+    --gs-button-radius: {% if settings.button_style == 'pill' %}999px{% else %}{{ radius }}px{% endif %};
+    --gs-card-ratio: {{ settings.card_ratio }};
+  }
+
+  {% for scheme in settings.color_schemes -%}
+    {% render 'scheme-vars', id: scheme.id, bg: scheme.settings.background, gradient: scheme.settings.background_gradient, text: scheme.settings.text, accent: scheme.settings.accent, button: scheme.settings.button, label: scheme.settings.button_label %}
+  {% endfor %}
+
+  {%- comment -%} A ready-made palette replaces the main scheme (1) and the soft scheme (3). Order: bg, text, accent, button, label, soft bg. {%- endcomment -%}
+  {%- liquid
+    case settings.palette
+      when 'gallery'
+        assign p = '#FAFAF7,#161616,#B3410E,#161616,#FAFAF7,#EFEEE9' | split: ','
+      when 'canvas'
+        assign p = '#EFE9DD,#26211B,#8A3B12,#26211B,#EFE9DD,#E4DCCB' | split: ','
+      when 'cyanotype'
+        assign p = '#EEF2F7,#0C2340,#1F4E8C,#0C2340,#EEF2F7,#DCE5EF' | split: ','
+      when 'ochre'
+        assign p = '#F4EBD9,#2A2216,#8C5A12,#2A2216,#F4EBD9,#EADCC0' | split: ','
+      when 'riso'
+        assign p = '#FBF4EE,#1E1B2E,#C2185B,#1E1B2E,#FBF4EE,#F3E3DA' | split: ','
+      when 'terre_verte'
+        assign p = '#EEF0E8,#1F2A22,#4F6F52,#1F2A22,#EEF0E8,#DEE3D6' | split: ','
+      when 'oxblood'
+        assign p = '#F6F1EC,#1E1414,#7B1E22,#7B1E22,#F6F1EC,#EBE0D8' | split: ','
+      when 'sumi'
+        assign p = '#FFFFFF,#0A0A0A,#0A0A0A,#0A0A0A,#FFFFFF,#F3F3F3' | split: ','
+      when 'charcoal'
+        assign p = '#1A1A1A,#ECE9E2,#E0A458,#ECE9E2,#1A1A1A,#242424' | split: ','
+      when 'slate'
+        assign p = '#E6E8EA,#1C2329,#3D5A73,#1C2329,#E6E8EA,#D7DBDF' | split: ','
+      else
+        assign p = nil
+    endcase
+    if settings.background_style == 'dark'
+      assign p = '#141414,#ECE9E2,#E0A458,#ECE9E2,#141414,#1F1F1F' | split: ','
+    endif
+  -%}
+  {%- if p -%}
+    {% render 'scheme-vars', id: 'scheme-1', bg: p[0], text: p[1], accent: p[2], button: p[3], label: p[4] %}
+    {% render 'scheme-vars', id: 'scheme-3', bg: p[5], text: p[1], accent: p[2], button: p[3], label: p[4] %}
+  {%- endif -%}
+{% endstyle %}

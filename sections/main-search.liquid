@@ -1,0 +1,276 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign aw_k = section.id | split: '__' | last | replace: '-', '_'
+  assign aw_p = 'aw.main_search.' | append: aw_k | append: '.'
+  assign aw_d = 'aw.main_search.default.'
+  assign t_heading = section.settings.heading
+  if t_heading == blank
+    assign t_heading = aw_p | append: "heading" | t
+    if t_heading contains 'anslation missing'
+      assign t_heading = aw_d | append: "heading" | t
+      if t_heading contains 'anslation missing'
+        assign t_heading = ''
+      endif
+    endif
+  endif
+  assign t_intro = section.settings.intro
+  if t_intro == blank
+    assign t_intro = aw_p | append: "intro" | t
+    if t_intro contains 'anslation missing'
+      assign t_intro = aw_d | append: "intro" | t
+      if t_intro contains 'anslation missing'
+        assign t_intro = ''
+      endif
+    endif
+  endif
+-%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign current_type = 'all'
+  if search.types.size == 1
+    assign current_type = search.types.first
+  endif
+  assign encoded_terms = search.terms | url_encode
+  assign base_url = routes.search_url | append: '?q=' | append: encoded_terms | append: '&options%5Bprefix%5D=last'
+-%}
+{%- liquid
+  # A shopper's "Show" choice is kept in a hidden cart attribute, because Liquid cannot read URL parameters.
+  assign per_page = section.settings.per_page
+  assign chosen = cart.attributes['_gs_per_page'] | plus: 0
+  if section.settings.show_per_page and chosen >= 8 and chosen <= 48
+    assign per_page = chosen
+  endif
+-%}
+{%- liquid
+  assign start_heading = t_heading
+  if start_heading == blank
+    assign start_heading = 'search.page_heading' | t
+  endif
+-%}
+{%- comment -%}
+  The search page as an index: an index head ("Index: 'ink'" in italics, the field as a ruled line, the count as a
+  printer's note), the tabs as small-capital words, works on the gallery wall of the collection page, journal entries
+  and pages as index lines. Empty: "No entry for ...", See also lines, then one row of three works with labels.
+{%- endcomment -%}
+{%- liquid
+  assign suggested = section.settings.suggested_collection
+  if suggested == blank
+    assign suggested_products = collections.all.products | sort: 'published_at' | reverse
+  else
+    assign suggested_products = suggested.products
+  endif
+  assign see_also = 'layout.index.see_also' | t
+-%}
+<section class="gs-section aw-sindex color-{{ section.settings.color_scheme }}">
+  <div class="gs-wrap">
+    {%- if search.performed -%}
+      {%- paginate search.results by per_page -%}
+        <gs-facets class="gs-facets aw-wallpage__facets" data-section-id="{{ section.id }}">
+          <div class="aw-wallpage__head">
+            <header class="aw-walltext aw-sindex__head">
+              <p class="aw-walltext__eyebrow">{{ 'layout.index.title' | t }}</p>
+              <h1 class="aw-sindex__title">{{ 'layout.index.heading' | t: terms: search.terms }}</h1>
+              {% render 'search-form', id: 'MainSearch', predictive: settings.predictive_search, value: search.terms %}
+              <p class="aw-sindex__note">{{ 'layout.index.entries' | t: count: search.results_count }}</p>
+              <nav class="aw-sindex__tabs" aria-label="{{ 'search.tabs_label' | t }}">
+                <a href="{{ base_url }}"{% if current_type == 'all' %} aria-current="page"{% endif %}>{{ 'search.tab_all' | t }}</a>
+                <a href="{{ base_url }}&amp;type=product"{% if current_type == 'product' %} aria-current="page"{% endif %}>{{ 'search.tab_products' | t }}</a>
+                <a href="{{ base_url }}&amp;type=article"{% if current_type == 'article' %} aria-current="page"{% endif %}>{{ 'search.tab_articles' | t }}</a>
+                <a href="{{ base_url }}&amp;type=page"{% if current_type == 'page' %} aria-current="page"{% endif %}>{{ 'search.tab_pages' | t }}</a>
+              </nav>
+            </header>
+            {%- liquid
+              assign clear_url = base_url
+              if current_type != 'all'
+                assign clear_url = clear_url | append: '&type=' | append: current_type
+              endif
+            -%}
+            {%- if search.results_count > 0 -%}
+              {% render 'facets',
+                layout: 'wall',
+                filters: search.filters,
+                sort_options: search.sort_options,
+                sort_by: search.sort_by,
+                default_sort: search.default_sort_by,
+                count: search.results_count,
+                section_id: section.id,
+                clear_url: clear_url,
+                enable_filtering: section.settings.enable_filtering,
+                enable_sorting: section.settings.enable_sorting,
+                show_colour_bar: section.settings.enable_filtering,
+                show_count: true,
+                terms: search.terms,
+                search_type: current_type,
+                scheme: section.settings.color_scheme,
+                show_per_page: section.settings.show_per_page,
+                per_page: per_page
+              %}
+            {%- endif -%}
+          </div>
+          <div class="gs-search-block aw-sindex__chapters" data-gs-search-collections data-terms="{{ search.terms | escape }}" hidden>
+            <h2 class="aw-idx__heading">{{ 'search.matching_collections' | t }}</h2>
+            <ul class="gs-chips" role="list" data-gs-search-collections-list></ul>
+          </div>
+          <div class="gs-facets__results aw-wallpage__results" data-gs-results>
+            {%- if search.results_count > 0 -%}
+              {%- liquid
+                assign plate = paginate.current_offset
+                assign has_text = false
+                for item in search.results
+                  if item.object_type != 'product'
+                    assign has_text = true
+                  endif
+                endfor
+              -%}
+              <ul class="aw-wall" role="list" data-gs-list>
+                {%- for item in search.results -%}
+                  {%- if item.object_type == 'product' -%}
+                    {%- assign plate = plate | plus: 1 -%}
+                    {% render 'aw-wall-work', product: item, plate: plate, eager: forloop.first %}
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+              {%- if has_text -%}
+                <div class="aw-sindex__text">
+                  <h2 class="aw-idx__heading">{{ 'layout.index.journal' | t }} · {{ 'layout.index.pages' | t }}</h2>
+                  <ul class="aw-idx__lines" role="list">
+                    {%- for item in search.results -%}
+                      {%- if item.object_type == 'article' -%}
+                        <li><a class="aw-idx__line" href="{{ item.url }}"><span class="aw-idx__title">{{ item.title | escape }}</span><span class="aw-idx__kind">{{ item.blog.title | escape }}</span><span class="aw-idx__leader" aria-hidden="true"></span><span class="aw-idx__price">{{ item.published_at | date: format: 'date' }}</span></a></li>
+                      {%- elsif item.object_type == 'page' -%}
+                        <li><a class="aw-idx__line" href="{{ item.url }}"><span class="aw-idx__title">{{ item.title | escape }}</span><span class="aw-idx__leader" aria-hidden="true"></span><span class="aw-idx__price">{{ 'layout.index.page' | t }}</span></a></li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+            {%- else -%}
+              <div class="aw-sindex__empty">
+                <p class="aw-sindex__none">{{ 'layout.index.no_entry' | t: terms: search.terms }}</p>
+                <p class="gs-muted">{{ 'search.no_results_hint' | t }}</p>
+                {% render 'search-discovery', id: 'NoResults', show_products: false, heading_tag: 'h2', style: 'index', heading_label: see_also %}
+              </div>
+              {%- if suggested_products.size > 0 -%}
+                <h2 class="aw-idx__heading aw-sindex__row-title">{{ 'search.you_may_like' | t }}</h2>
+                <ul class="aw-wall aw-wall--row" role="list">
+                  {%- for product in suggested_products limit: 3 -%}
+                    {% render 'aw-wall-work', product: product, plate: forloop.index %}
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            {%- endif -%}
+            {%- assign shown = paginate.current_offset | plus: search.results.size -%}
+            {% render 'pagination', paginate: paginate, style: section.settings.pagination_style, shown: shown, wall: true %}
+          </div>
+        </gs-facets>
+      {%- endpaginate -%}
+    {%- else -%}
+      <header class="aw-walltext aw-sindex__head aw-sindex__head--start">
+        <p class="aw-walltext__eyebrow">{{ 'layout.index.title' | t }}</p>
+        <h1 class="aw-sindex__title">{{ start_heading | escape }}</h1>
+        {%- if t_intro != blank -%}<p class="aw-sindex__note">{{ t_intro | escape }}</p>{%- endif -%}
+        {% render 'search-form', id: 'MainSearch', predictive: settings.predictive_search, value: search.terms %}
+      </header>
+      <div class="aw-sindex__empty">
+        {% render 'search-discovery', id: 'SearchStart', show_products: false, heading_tag: 'h2', style: 'index' %}
+      </div>
+      {%- if suggested_products.size > 0 -%}
+        <h2 class="aw-idx__heading aw-sindex__row-title">{{ 'search.new_in' | t }}</h2>
+        <ul class="aw-wall aw-wall--row" role="list">
+          {%- for product in suggested_products limit: 3 -%}
+            {% render 'aw-wall-work', product: product, plate: forloop.index %}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.search_results",
+  "class": "gs-shopify-section",
+  "enabled_on": {
+    "templates": [
+      "search"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "t:labels.intro"
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "t:labels.products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "pagination_style",
+      "label": "t:labels.pagination_style",
+      "options": [
+        {
+          "value": "numbered",
+          "label": "t:options.pagination_numbered"
+        },
+        {
+          "value": "load_more",
+          "label": "t:options.pagination_load_more"
+        },
+        {
+          "value": "infinite",
+          "label": "t:options.pagination_infinite"
+        }
+      ],
+      "default": "numbered"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_per_page",
+      "label": "t:labels.show_per_page",
+      "default": true,
+      "info": "t:info.show_per_page"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "t:labels.enable_filtering",
+      "default": true,
+      "info": "t:info.filters"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "t:labels.enable_sorting",
+      "default": true
+    },
+    {
+      "type": "collection",
+      "id": "suggested_collection",
+      "label": "t:labels.suggested_collection",
+      "info": "t:info.suggested_collection"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:info.search_popular_where"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

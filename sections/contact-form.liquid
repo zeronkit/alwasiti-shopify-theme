@@ -1,0 +1,838 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign aw_k = section.id | split: '__' | last | replace: '-', '_'
+  assign aw_p = 'aw.contact_form.' | append: aw_k | append: '.'
+  assign aw_d = 'aw.contact_form.default.'
+  assign t_eyebrow = section.settings.eyebrow
+  if t_eyebrow == blank
+    assign t_eyebrow = aw_p | append: "eyebrow" | t
+    if t_eyebrow contains 'anslation missing'
+      assign t_eyebrow = aw_d | append: "eyebrow" | t
+      if t_eyebrow contains 'anslation missing'
+        assign t_eyebrow = ''
+      endif
+    endif
+  endif
+  assign t_heading = section.settings.heading
+  if t_heading == blank
+    assign t_heading = aw_p | append: "heading" | t
+    if t_heading contains 'anslation missing'
+      assign t_heading = aw_d | append: "heading" | t
+      if t_heading contains 'anslation missing'
+        assign t_heading = ''
+      endif
+    endif
+  endif
+  assign t_intro = section.settings.intro
+  if t_intro == blank
+    assign t_intro = aw_p | append: "intro_html" | t
+    if t_intro contains 'anslation missing'
+      assign t_intro = aw_d | append: "intro_html" | t
+      if t_intro contains 'anslation missing'
+        assign t_intro = ''
+      endif
+    endif
+  endif
+  assign t_button_label = section.settings.button_label
+  if t_button_label == blank
+    assign t_button_label = aw_p | append: "button_label" | t
+    if t_button_label contains 'anslation missing'
+      assign t_button_label = aw_d | append: "button_label" | t
+      if t_button_label contains 'anslation missing'
+        assign t_button_label = ''
+      endif
+    endif
+  endif
+  assign t_success_message = section.settings.success_message
+  if t_success_message == blank
+    assign t_success_message = aw_p | append: "success_message" | t
+    if t_success_message contains 'anslation missing'
+      assign t_success_message = aw_d | append: "success_message" | t
+      if t_success_message contains 'anslation missing'
+        assign t_success_message = ''
+      endif
+    endif
+  endif
+  assign t_info_commissions = section.settings.info_commissions
+  if t_info_commissions == blank
+    assign t_info_commissions = aw_p | append: "info_commissions_html" | t
+    if t_info_commissions contains 'anslation missing'
+      assign t_info_commissions = aw_d | append: "info_commissions_html" | t
+      if t_info_commissions contains 'anslation missing'
+        assign t_info_commissions = ''
+      endif
+    endif
+  endif
+  assign t_info_hours = section.settings.info_hours
+  if t_info_hours == blank
+    assign t_info_hours = aw_p | append: "info_hours_html" | t
+    if t_info_hours contains 'anslation missing'
+      assign t_info_hours = aw_d | append: "info_hours_html" | t
+      if t_info_hours contains 'anslation missing'
+        assign t_info_hours = ''
+      endif
+    endif
+  endif
+  assign t_info_address = section.settings.info_address
+  if t_info_address == blank
+    assign t_info_address = aw_p | append: "info_address_html" | t
+    if t_info_address contains 'anslation missing'
+      assign t_info_address = aw_d | append: "info_address_html" | t
+      if t_info_address contains 'anslation missing'
+        assign t_info_address = ''
+      endif
+    endif
+  endif
+-%}
+{%- comment -%}
+  Contact form. Uses Shopify's own contact form, so messages go to the store's sender email.
+  Field blocks can be added, removed and reordered. An email field is always present, because
+  Shopify needs it to send the message.
+{%- endcomment -%}
+{%- if section.settings.enabled -%}
+  {{ 'pages.css' | asset_url | stylesheet_tag }}
+  {%- liquid
+    assign has_email_block = false
+    for block in section.blocks
+      if block.type == 'email'
+        assign has_email_block = true
+      endif
+    endfor
+    assign form_id = 'ContactForm-' | append: section.id
+    assign success_text = t_success_message
+    if success_text == blank
+      assign success_text = 'contact.success' | t
+    endif
+    assign button_text = t_button_label
+    if button_text == blank
+      assign button_text = 'contact.send' | t
+    endif
+  -%}
+  {%- if section.settings.layout == 'letter' -%}
+    {%- comment -%}
+      A letter: on the start side the italic page title as a label and the intro in small type, with superscript
+      numbers pointing to the footnotes; on the end side the form written as a letter (salutation, fields as
+      writing lines, a ruled message area, "With thanks," and Send); the studio details as numbered footnotes under it.
+    {%- endcomment -%}
+    {%- liquid
+      assign contact_email = section.settings.info_email | default: settings.store_contact_email | strip
+      assign note_n = 0
+      assign n_commissions = 0
+      assign n_email = 0
+      assign n_hours = 0
+      assign n_address = 0
+      assign n_links = 0
+      if t_info_commissions != blank
+        assign note_n = note_n | plus: 1
+        assign n_commissions = note_n
+      endif
+      if contact_email != blank
+        assign note_n = note_n | plus: 1
+        assign n_email = note_n
+      endif
+      if t_info_hours != blank
+        assign note_n = note_n | plus: 1
+        assign n_hours = note_n
+      endif
+      if t_info_address != blank
+        assign note_n = note_n | plus: 1
+        assign n_address = note_n
+      endif
+      if section.settings.info_menu.links.size > 0
+        assign note_n = note_n | plus: 1
+        assign n_links = note_n
+      endif
+      assign letter_title = page.title | default: t_heading
+    -%}
+    <section class="gs-section aw-post color-{{ section.settings.color_scheme }}" aria-labelledby="ContactTitle-{{ section.id }}">
+      <div class="gs-wrap aw-post__grid">
+        <div class="aw-post__aside">
+          {%- if page != blank -%}
+            <h1 class="aw-post__title" id="ContactTitle-{{ section.id }}">{{ letter_title | escape }}</h1>
+          {%- else -%}
+            <h2 class="aw-post__title" id="ContactTitle-{{ section.id }}">{{ letter_title | escape }}</h2>
+          {%- endif -%}
+          {%- if page.content != blank -%}
+            <div class="gs-rte aw-post__intro">{{ page.content }}</div>
+          {%- elsif t_intro != blank -%}
+            <div class="gs-rte aw-post__intro">{{ t_intro }}</div>
+          {%- endif -%}
+          {%- if note_n > 0 -%}
+            <p class="aw-post__refs">
+              {%- if n_commissions > 0 -%}<a href="#Note-{{ section.id }}-{{ n_commissions }}">{{ 'contact.commissions' | t }}<sup>{{ n_commissions }}</sup></a>{%- endif -%}
+              {%- if n_email > 0 -%}<a href="#Note-{{ section.id }}-{{ n_email }}">{{ 'contact.email' | t }}<sup>{{ n_email }}</sup></a>{%- endif -%}
+              {%- if n_hours > 0 -%}<a href="#Note-{{ section.id }}-{{ n_hours }}">{{ 'contact.hours' | t }}<sup>{{ n_hours }}</sup></a>{%- endif -%}
+              {%- if n_address > 0 -%}<a href="#Note-{{ section.id }}-{{ n_address }}">{{ 'contact.address' | t }}<sup>{{ n_address }}</sup></a>{%- endif -%}
+              {%- if n_links > 0 -%}<a href="#Note-{{ section.id }}-{{ n_links }}">{{ 'contact.more_pages' | t }}<sup>{{ n_links }}</sup></a>{%- endif -%}
+            </p>
+          {%- endif -%}
+        </div>
+        <div class="aw-post__letter">
+          {%- form 'contact', id: form_id, class: 'aw-post__form' -%}
+            {%- if form.posted_successfully? -%}
+              <p class="gs-notice gs-notice--success" role="status">{% render 'icon', name: 'check' %} {{ success_text | escape }}</p>
+            {%- elsif form.errors -%}
+              <div class="gs-notice gs-notice--error" role="alert" id="{{ form_id }}-errors">
+                <div>
+                  <p class="gs-strong">{{ 'contact.error_heading' | t }}</p>
+                  {{ form.errors | default_errors }}
+                </div>
+              </div>
+            {%- endif -%}
+            <p class="aw-post__salute">{{ 'aw_ui.letter_salute' | t }}</p>
+          <div class="gs-contact__fields aw-post__fields">
+            {%- unless has_email_block -%}
+              {%- assign email_id = form_id | append: '-email' -%}
+              {% render 'contact-field', type: 'email', id: email_id, form: form, form_id: form_id, width: 'full', required: true %}
+            {%- endunless -%}
+            {%- for block in section.blocks -%}{%- liquid
+  assign aw_bk = block.id | replace: '-', '_'
+  assign aw_bt = block.type | replace: '-', '_'
+  assign bt_label = block.settings.label
+  if bt_label == blank
+    assign bt_label = aw_p | append: aw_bk | append: "_label" | t
+    if bt_label contains 'anslation missing'
+      assign bt_label = aw_d | append: aw_bt | append: "_label" | t
+      if bt_label contains 'anslation missing'
+        assign bt_label = ''
+      endif
+    endif
+  endif
+  assign bt_placeholder = block.settings.placeholder
+  if bt_placeholder == blank
+    assign bt_placeholder = aw_p | append: aw_bk | append: "_placeholder" | t
+    if bt_placeholder contains 'anslation missing'
+      assign bt_placeholder = aw_d | append: aw_bt | append: "_placeholder" | t
+      if bt_placeholder contains 'anslation missing'
+        assign bt_placeholder = ''
+      endif
+    endif
+  endif
+  assign bt_options = block.settings.options
+  if bt_options == blank
+    assign bt_options = aw_p | append: aw_bk | append: "_options" | t
+    if bt_options contains 'anslation missing'
+      assign bt_options = aw_d | append: aw_bt | append: "_options" | t
+      if bt_options contains 'anslation missing'
+        assign bt_options = ''
+      endif
+    endif
+  endif
+  assign bt_text = block.settings.text
+  if bt_text == blank
+    assign bt_text = aw_p | append: aw_bk | append: "_text_html" | t
+    if bt_text contains 'anslation missing'
+      assign bt_text = aw_d | append: aw_bt | append: "_text_html" | t
+      if bt_text contains 'anslation missing'
+        assign bt_text = ''
+      endif
+    endif
+  endif
+-%}
+              {%- liquid
+                assign field_id = form_id | append: '-' | append: block.id
+                assign required = block.settings.required
+                if block.type == 'email'
+                  assign required = true
+                endif
+              -%}
+              {% render 'contact-field',
+                type: block.type,
+                id: field_id,
+                form: form,
+                form_id: form_id,
+                label: bt_label,
+                placeholder: bt_placeholder,
+                width: block.settings.width,
+                required: required,
+                options: bt_options,
+                consent_text: bt_text,
+                attributes: block.shopify_attributes
+              %}
+            {%- endfor -%}
+          </div>
+            <p class="aw-post__close">{{ 'layout.letter.closing' | t }}</p>
+            <div class="aw-post__send">
+              <button type="submit" class="gs-button gs-button--primary">{{- button_text | escape -}}</button>
+              <p class="aw-post__required">{{ 'contact.required_note' | t }}</p>
+            </div>
+          {%- endform -%}
+          {%- if note_n > 0 -%}
+            <ol class="aw-post__notes" role="list" aria-label="{{ 'contact.info_label' | t }}">
+              {%- if n_commissions > 0 -%}
+                <li id="Note-{{ section.id }}-{{ n_commissions }}"><span class="aw-post__n" aria-hidden="true">{{ n_commissions }}</span><div><p class="aw-post__nt">{{ 'contact.commissions' | t }}</p><div class="gs-rte">{{ t_info_commissions }}</div></div></li>
+              {%- endif -%}
+              {%- if n_email > 0 -%}
+                <li id="Note-{{ section.id }}-{{ n_email }}"><span class="aw-post__n" aria-hidden="true">{{ n_email }}</span><div><p class="aw-post__nt">{{ 'contact.email' | t }}</p><p><a class="aw-mailto" href="mailto:{{ contact_email | escape }}" dir="ltr">{{ contact_email | escape }}</a></p></div></li>
+              {%- endif -%}
+              {%- if n_hours > 0 -%}
+                <li id="Note-{{ section.id }}-{{ n_hours }}"><span class="aw-post__n" aria-hidden="true">{{ n_hours }}</span><div><p class="aw-post__nt">{{ 'contact.hours' | t }}</p><div class="gs-rte">{{ t_info_hours }}</div></div></li>
+              {%- endif -%}
+              {%- if n_address > 0 -%}
+                <li id="Note-{{ section.id }}-{{ n_address }}"><span class="aw-post__n" aria-hidden="true">{{ n_address }}</span><div><p class="aw-post__nt">{{ 'contact.address' | t }}</p><div class="gs-rte">{{ t_info_address }}</div></div></li>
+              {%- endif -%}
+              {%- if n_links > 0 -%}
+                <li id="Note-{{ section.id }}-{{ n_links }}"><span class="aw-post__n" aria-hidden="true">{{ n_links }}</span><div><p class="aw-post__nt">{{ 'contact.more_pages' | t }}</p>
+                  <ul class="aw-post__links" role="list">
+                    {%- for link in section.settings.info_menu.links -%}
+                      <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                </div></li>
+              {%- endif -%}
+            </ol>
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+  {%- else -%}
+  <section class="gs-section gs-contact aw-letter color-{{ section.settings.color_scheme }}" aria-labelledby="ContactTitle-{{ section.id }}">
+    <div class="gs-wrap gs-contact__grid gs-contact__grid--{{ section.settings.layout }}">
+      <div class="gs-contact__main">
+        {%- if t_eyebrow != blank -%}
+          <p class="gs-eyebrow">{{ t_eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if t_heading != blank -%}
+          <h2 class="gs-h2" id="ContactTitle-{{ section.id }}">{{ t_heading | escape }}</h2>
+        {%- else -%}
+          <h2 class="gs-visually-hidden" id="ContactTitle-{{ section.id }}">{{ 'contact.title' | t }}</h2>
+        {%- endif -%}
+        {%- if t_intro != blank -%}
+          <div class="gs-rte gs-muted">{{ t_intro }}</div>
+        {%- endif -%}
+
+        {%- form 'contact', id: form_id, class: 'gs-form gs-contact__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="gs-notice gs-notice--success" role="status">
+              {% render 'icon', name: 'check' %}
+              {{ success_text | escape }}
+            </p>
+          {%- elsif form.errors -%}
+            <div class="gs-notice gs-notice--error" role="alert" id="{{ form_id }}-errors">
+              <div>
+                <p class="gs-strong">{{ 'contact.error_heading' | t }}</p>
+                {{ form.errors | default_errors }}
+              </div>
+            </div>
+          {%- endif -%}
+
+          <p class="aw-letter__salute">{{ 'aw_ui.letter_salute' | t }}</p>
+          <div class="gs-contact__fields">
+            {%- unless has_email_block -%}
+              {%- assign email_id = form_id | append: '-email' -%}
+              {% render 'contact-field', type: 'email', id: email_id, form: form, form_id: form_id, width: 'full', required: true %}
+            {%- endunless -%}
+            {%- for block in section.blocks -%}{%- liquid
+  assign aw_bk = block.id | replace: '-', '_'
+  assign aw_bt = block.type | replace: '-', '_'
+  assign bt_label = block.settings.label
+  if bt_label == blank
+    assign bt_label = aw_p | append: aw_bk | append: "_label" | t
+    if bt_label contains 'anslation missing'
+      assign bt_label = aw_d | append: aw_bt | append: "_label" | t
+      if bt_label contains 'anslation missing'
+        assign bt_label = ''
+      endif
+    endif
+  endif
+  assign bt_placeholder = block.settings.placeholder
+  if bt_placeholder == blank
+    assign bt_placeholder = aw_p | append: aw_bk | append: "_placeholder" | t
+    if bt_placeholder contains 'anslation missing'
+      assign bt_placeholder = aw_d | append: aw_bt | append: "_placeholder" | t
+      if bt_placeholder contains 'anslation missing'
+        assign bt_placeholder = ''
+      endif
+    endif
+  endif
+  assign bt_options = block.settings.options
+  if bt_options == blank
+    assign bt_options = aw_p | append: aw_bk | append: "_options" | t
+    if bt_options contains 'anslation missing'
+      assign bt_options = aw_d | append: aw_bt | append: "_options" | t
+      if bt_options contains 'anslation missing'
+        assign bt_options = ''
+      endif
+    endif
+  endif
+  assign bt_text = block.settings.text
+  if bt_text == blank
+    assign bt_text = aw_p | append: aw_bk | append: "_text_html" | t
+    if bt_text contains 'anslation missing'
+      assign bt_text = aw_d | append: aw_bt | append: "_text_html" | t
+      if bt_text contains 'anslation missing'
+        assign bt_text = ''
+      endif
+    endif
+  endif
+-%}
+              {%- liquid
+                assign field_id = form_id | append: '-' | append: block.id
+                assign required = block.settings.required
+                if block.type == 'email'
+                  assign required = true
+                endif
+              -%}
+              {% render 'contact-field',
+                type: block.type,
+                id: field_id,
+                form: form,
+                form_id: form_id,
+                label: bt_label,
+                placeholder: bt_placeholder,
+                width: block.settings.width,
+                required: required,
+                options: bt_options,
+                consent_text: bt_text,
+                attributes: block.shopify_attributes
+              %}
+            {%- endfor -%}
+          </div>
+          <p class="gs-small gs-muted">{{ 'contact.required_note' | t }}</p>
+          <button type="submit" class="gs-button gs-button--primary">
+            {{- button_text | escape -}}
+          </button>
+        {%- endform -%}
+      </div>
+
+      {%- if section.settings.layout == 'form_info' -%}
+        <aside class="gs-contact__info" aria-label="{{ 'contact.info_label' | t }}">
+          {%- if t_info_commissions != blank -%}
+            <div class="gs-contact__info-item gs-contact__info-item--lead">
+              <p class="gs-field__label">{{ 'contact.commissions' | t }}</p>
+              <div class="gs-rte">{{ t_info_commissions }}</div>
+            </div>
+          {%- endif -%}
+          {%- assign contact_email = section.settings.info_email | default: settings.store_contact_email | strip -%}
+          {%- if contact_email != blank -%}
+            <div class="gs-contact__info-item">
+              <p class="gs-field__label">{{ 'contact.email' | t }}</p>
+              <p><a class="aw-mailto" href="mailto:{{ contact_email | escape }}" dir="ltr">{{ contact_email | escape }}</a></p>
+            </div>
+          {%- endif -%}
+          {%- if t_info_hours != blank -%}
+            <div class="gs-contact__info-item">
+              <p class="gs-field__label">{{ 'contact.hours' | t }}</p>
+              <div class="gs-rte">{{ t_info_hours }}</div>
+            </div>
+          {%- endif -%}
+          {%- if t_info_address != blank -%}
+            <div class="gs-contact__info-item">
+              <p class="gs-field__label">{{ 'contact.address' | t }}</p>
+              <div class="gs-rte">{{ t_info_address }}</div>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.info_menu.links.size > 0 -%}
+            <div class="gs-contact__info-item">
+              {%- liquid
+                # Shopify's own menu names ("Footer menu", "Main menu") are admin labels, not headings for shoppers.
+                assign menu_heading = section.settings.info_menu.title
+                assign menu_handle = section.settings.info_menu.handle
+                if menu_handle == 'footer' or menu_handle == 'main-menu' or menu_heading == blank
+                  assign menu_heading = 'contact.more_pages' | t
+                endif
+              -%}
+              <p class="gs-field__label">{{ menu_heading | escape }}</p>
+              <ul class="gs-contact__links" role="list">
+                {%- for link in section.settings.info_menu.links -%}
+                  <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </aside>
+      {%- endif -%}
+    </div>
+  </section>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:names.contact_form",
+  "class": "gs-shopify-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "t:labels.show_contact_form",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:labels.intro"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "t:labels.success_message"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:labels.layout",
+      "options": [
+        {
+          "value": "form",
+          "label": "t:options.form_only"
+        },
+        {
+          "value": "form_info",
+          "label": "t:options.form_with_info"
+        },
+        {
+          "value": "letter",
+          "label": "t:options.letter_footnotes"
+        }
+      ],
+      "default": "form_info"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.info_column"
+    },
+    {
+      "type": "richtext",
+      "id": "info_commissions",
+      "label": "t:labels.info_commissions"
+    },
+    {
+      "type": "text",
+      "id": "info_email",
+      "label": "t:labels.info_email"
+    },
+    {
+      "type": "richtext",
+      "id": "info_hours",
+      "label": "t:labels.info_hours"
+    },
+    {
+      "type": "richtext",
+      "id": "info_address",
+      "label": "t:labels.info_address"
+    },
+    {
+      "type": "link_list",
+      "id": "info_menu",
+      "label": "t:labels.info_menu",
+      "info": "t:info.info_menu"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:info.contact_form"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "name",
+      "name": "t:names.field_name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:labels.field_label"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "t:labels.placeholder"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:labels.required",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [
+            {
+              "value": "half",
+              "label": "t:options.half"
+            },
+            {
+              "value": "full",
+              "label": "t:options.full"
+            }
+          ],
+          "default": "half"
+        }
+      ]
+    },
+    {
+      "type": "email",
+      "name": "t:names.field_email",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:info.email_required"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:labels.field_label"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "t:labels.placeholder"
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [
+            {
+              "value": "half",
+              "label": "t:options.half"
+            },
+            {
+              "value": "full",
+              "label": "t:options.full"
+            }
+          ],
+          "default": "half"
+        }
+      ]
+    },
+    {
+      "type": "phone",
+      "name": "t:names.field_phone",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:labels.field_label"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "t:labels.placeholder"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:labels.required",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [
+            {
+              "value": "half",
+              "label": "t:options.half"
+            },
+            {
+              "value": "full",
+              "label": "t:options.full"
+            }
+          ],
+          "default": "half"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "name": "t:names.field_order",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:labels.field_label"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "t:labels.placeholder"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:labels.required",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [
+            {
+              "value": "half",
+              "label": "t:options.half"
+            },
+            {
+              "value": "full",
+              "label": "t:options.full"
+            }
+          ],
+          "default": "half"
+        }
+      ]
+    },
+    {
+      "type": "topic",
+      "name": "t:names.field_topic",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:labels.field_label"
+        },
+        {
+          "type": "text",
+          "id": "options",
+          "label": "t:labels.topic_options",
+          "info": "t:info.topic_options"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "t:labels.placeholder"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:labels.required",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [
+            {
+              "value": "half",
+              "label": "t:options.half"
+            },
+            {
+              "value": "full",
+              "label": "t:options.full"
+            }
+          ],
+          "default": "half"
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "name": "t:names.field_message",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:labels.field_label"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "t:labels.placeholder"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:labels.required",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [
+            {
+              "value": "half",
+              "label": "t:options.half"
+            },
+            {
+              "value": "full",
+              "label": "t:options.full"
+            }
+          ],
+          "default": "full"
+        }
+      ]
+    },
+    {
+      "type": "consent",
+      "name": "t:names.field_consent",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "t:labels.consent_text"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:labels.required",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [
+            {
+              "value": "half",
+              "label": "t:options.half"
+            },
+            {
+              "value": "full",
+              "label": "t:options.full"
+            }
+          ],
+          "default": "full"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.contact_form",
+      "blocks": [
+        {
+          "type": "name"
+        },
+        {
+          "type": "email"
+        },
+        {
+          "type": "message"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

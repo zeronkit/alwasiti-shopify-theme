@@ -1,0 +1,297 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign aw_k = section.id | split: '__' | last | replace: '-', '_'
+  assign aw_p = 'aw.home_shows.' | append: aw_k | append: '.'
+  assign aw_d = 'aw.home_shows.default.'
+  assign t_eyebrow = section.settings.eyebrow
+  if t_eyebrow == blank
+    assign t_eyebrow = aw_p | append: "eyebrow" | t
+    if t_eyebrow contains 'anslation missing'
+      assign t_eyebrow = aw_d | append: "eyebrow" | t
+      if t_eyebrow contains 'anslation missing'
+        assign t_eyebrow = ''
+      endif
+    endif
+  endif
+  assign t_heading = section.settings.heading
+  if t_heading == blank
+    assign t_heading = aw_p | append: "heading" | t
+    if t_heading contains 'anslation missing'
+      assign t_heading = aw_d | append: "heading" | t
+      if t_heading contains 'anslation missing'
+        assign t_heading = ''
+      endif
+    endif
+  endif
+  assign t_text = section.settings.text
+  if t_text == blank
+    assign t_text = aw_p | append: "text_html" | t
+    if t_text contains 'anslation missing'
+      assign t_text = aw_d | append: "text_html" | t
+      if t_text contains 'anslation missing'
+        assign t_text = ''
+      endif
+    endif
+  endif
+  assign t_button_label = section.settings.button_label
+  if t_button_label == blank
+    assign t_button_label = aw_p | append: "button_label" | t
+    if t_button_label contains 'anslation missing'
+      assign t_button_label = aw_d | append: "button_label" | t
+      if t_button_label contains 'anslation missing'
+        assign t_button_label = ''
+      endif
+    endif
+  endif
+-%}
+{%- comment -%}
+  Exhibitions and fairs: a ruled listing of shows, open studios and art fairs
+  with dates, venue, city and a plain status. No countdowns.
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign visible = 0
+  for block in section.blocks
+    unless section.settings.hide_past and block.settings.status == 'past'
+      assign visible = visible | plus: 1
+    endunless
+  endfor
+-%}
+{%- if visible > 0 or request.design_mode -%}
+<section class="gs-section gs-shows color-{{ section.settings.color_scheme }}" aria-labelledby="ShowsTitle-{{ section.id }}">
+  <div class="gs-wrap">
+    <div class="gs-section__head">
+      <div>
+        {%- if t_eyebrow != blank -%}<p class="gs-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="gs-h2" id="ShowsTitle-{{ section.id }}">{{ t_heading | escape }}</h2>
+      </div>
+      {%- if t_text != blank -%}<div class="gs-rte gs-muted gs-shows__intro">{{ t_text }}</div>{%- endif -%}
+    </div>
+
+    {%- if visible > 0 -%}
+      <ul class="gs-shows__list" role="list">
+        {%- for block in section.blocks -%}{%- liquid
+  assign aw_bk = block.id | replace: '-', '_'
+  assign aw_bt = block.type | replace: '-', '_'
+  assign bt_date_text = block.settings.date_text
+  if bt_date_text == blank
+    assign bt_date_text = aw_p | append: aw_bk | append: "_date_text" | t
+    if bt_date_text contains 'anslation missing'
+      assign bt_date_text = aw_d | append: aw_bt | append: "_date_text" | t
+      if bt_date_text contains 'anslation missing'
+        assign bt_date_text = ''
+      endif
+    endif
+  endif
+  assign bt_title = block.settings.title
+  if bt_title == blank
+    assign bt_title = aw_p | append: aw_bk | append: "_title" | t
+    if bt_title contains 'anslation missing'
+      assign bt_title = aw_d | append: aw_bt | append: "_title" | t
+      if bt_title contains 'anslation missing'
+        assign bt_title = ''
+      endif
+    endif
+  endif
+  assign bt_venue = block.settings.venue
+  if bt_venue == blank
+    assign bt_venue = aw_p | append: aw_bk | append: "_venue" | t
+    if bt_venue contains 'anslation missing'
+      assign bt_venue = aw_d | append: aw_bt | append: "_venue" | t
+      if bt_venue contains 'anslation missing'
+        assign bt_venue = ''
+      endif
+    endif
+  endif
+  assign bt_city = block.settings.city
+  if bt_city == blank
+    assign bt_city = aw_p | append: aw_bk | append: "_city" | t
+    if bt_city contains 'anslation missing'
+      assign bt_city = aw_d | append: aw_bt | append: "_city" | t
+      if bt_city contains 'anslation missing'
+        assign bt_city = ''
+      endif
+    endif
+  endif
+-%}
+          {%- if section.settings.hide_past and block.settings.status == 'past' -%}{%- continue -%}{%- endif -%}
+          <li class="gs-shows__row gs-shows__row--{{ block.settings.status }}" {{ block.shopify_attributes }}>
+            <p class="gs-shows__date">{{ bt_date_text | escape }}</p>
+            <div class="gs-shows__main">
+              <h3 class="gs-shows__title">
+                {%- if block.settings.link != blank -%}
+                  <a href="{{ block.settings.link }}">{{ bt_title | escape }}</a>
+                {%- else -%}
+                  {{ bt_title | escape }}
+                {%- endif -%}
+              </h3>
+              {%- if bt_venue != blank -%}<p class="gs-shows__venue">{{ bt_venue | escape }}</p>{%- endif -%}
+            </div>
+            <p class="gs-shows__city">{{ bt_city | escape }}</p>
+            <p class="gs-shows__status"><span class="gs-pill">
+              {%- case block.settings.status -%}
+                {%- when 'upcoming' -%}{{ 'sections.home.show_upcoming' | t }}
+                {%- when 'past' -%}{{ 'sections.home.show_past' | t }}
+                {%- else -%}{{ 'sections.home.show_current' | t }}
+              {%- endcase -%}
+            </span></p>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="gs-muted">{{ 'sections.home.shows_empty' | t }}</p>
+    {%- endif -%}
+
+    {%- if t_button_label != blank and section.settings.link != blank -%}
+      <a class="gs-button gs-button--ghost gs-shows__more" href="{{ section.settings.link }}">{{ t_button_label | escape }} {% render 'icon', name: 'arrow' %}</a>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:names.shows",
+  "class": "gs-shopify-section",
+  "max_blocks": 16,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_past",
+      "label": "t:labels.hide_past",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:labels.link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "show",
+      "name": "t:names.show",
+      "settings": [
+        {
+          "type": "text",
+          "id": "date_text",
+          "label": "t:labels.show_dates"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:labels.show_title"
+        },
+        {
+          "type": "text",
+          "id": "venue",
+          "label": "t:labels.venue"
+        },
+        {
+          "type": "text",
+          "id": "city",
+          "label": "t:labels.city"
+        },
+        {
+          "type": "select",
+          "id": "status",
+          "label": "t:labels.show_status",
+          "options": [
+            {
+              "value": "current",
+              "label": "t:options.show_current"
+            },
+            {
+              "value": "upcoming",
+              "label": "t:options.upcoming"
+            },
+            {
+              "value": "past",
+              "label": "t:options.show_past"
+            }
+          ],
+          "default": "current"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:labels.link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.shows",
+      "blocks": [
+        {
+          "type": "show",
+          "settings": {
+            "date_text": "12 Mar to 30 Apr",
+            "title": "Quiet rooms",
+            "venue": "Project space, ground floor",
+            "city": "Lisbon",
+            "status": "current"
+          }
+        },
+        {
+          "type": "show",
+          "settings": {
+            "date_text": "6 to 9 Jun",
+            "title": "Works on paper fair",
+            "venue": "Booth 14, hall B",
+            "city": "Rotterdam",
+            "status": "upcoming"
+          }
+        },
+        {
+          "type": "show",
+          "settings": {
+            "date_text": "Every first Saturday",
+            "title": "Open studio",
+            "venue": "The studio, by appointment",
+            "city": "Lisbon",
+            "status": "upcoming"
+          }
+        },
+        {
+          "type": "show",
+          "settings": {
+            "date_text": "Oct to Nov 2025",
+            "title": "Small hours",
+            "venue": "Group show",
+            "city": "Porto",
+            "status": "past"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

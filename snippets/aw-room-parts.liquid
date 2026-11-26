@@ -1,0 +1,62 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Product page, under the hung work: the wall label in three parts (label, choices, purchase),
+  "About the work" in one reading column, and the phone bar with Add to cart.
+  Params: product, variant, section_id, moved, buy_block, zone_label, zone_choices, zone_buy, zone_reading (HTML)
+{%- endcomment -%}
+{%- liquid
+  # A short label text: the first sentences of the description (the full text is in the reading column).
+  assign short_text = ''
+  assign has_description = false
+  if zone_reading contains 'gs-product__description'
+    assign has_description = true
+    capture main_description
+      render 'description-part', description: product.description, want: 'main', moved: moved
+    endcapture
+    assign short_text = main_description | strip_html | strip | truncatewords: 26
+  endif
+-%}
+    <div class="aw-room__label-row">
+      {%- if zone_label != blank or short_text != blank -%}
+        <div class="aw-room__part aw-room__part--label">
+          {{ zone_label }}
+          {%- if short_text != blank -%}
+            <p class="aw-room__short">{{ short_text }} <a href="#AboutWork-{{ section_id }}">{{ 'layout.room.read_more' | t }}</a></p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if zone_choices != blank -%}
+        <div class="aw-room__part aw-room__part--choices">{{ zone_choices }}</div>
+      {%- endif -%}
+      <div class="aw-room__part aw-room__part--buy" data-aw-purchase>{{ zone_buy }}</div>
+    </div>
+
+    {%- if zone_reading != blank -%}
+      <div class="aw-room__reading" id="AboutWork-{{ section_id }}" tabindex="-1">
+        {%- if has_description -%}
+          <h2 class="aw-room__reading-title">{{ 'layout.room.about_work' | t }}</h2>
+        {%- endif -%}
+        {{ zone_reading }}
+      </div>
+    {%- endif -%}
+
+    {%- if buy_block -%}
+      {%- comment -%} Phone only: once the purchase part has scrolled away, a slim bar keeps Add to cart in reach. {%- endcomment -%}
+      <div class="aw-room__bar" data-aw-bar hidden>
+        <div class="aw-room__bar-inner" data-gs-swap="bar-{{ section_id }}">
+          <p class="aw-room__bar-title">{{ product.title | escape }}</p>
+          <button
+            type="submit"
+            form="ProductForm-{{ section_id }}"
+            class="gs-button gs-button--primary aw-room__bar-add"
+            {% unless variant.available %}disabled{% endunless %}
+          >
+            {%- if variant.available -%}
+              {{ 'products.add_to_cart' | t }} · {{ variant.price | money }}
+            {%- else -%}
+              {{ 'products.sold_out' | t }}
+            {%- endif -%}
+          </button>
+        </div>
+      </div>
+    {%- endif -%}

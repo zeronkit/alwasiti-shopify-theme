@@ -1,0 +1,23 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Product page price cartouche: a visible Sale badge like the cards, the price with the struck compare at price,
+  the tax line, and the shipping line only when the page has no stock and delivery box.
+  Params: product, variant, has_buy_block
+{%- endcomment -%}
+{%- if variant.compare_at_price > variant.price -%}
+  <span class="gs-badge gs-badge--accent aw-price-badge">{{ 'products.badge_sale' | t }}</span>
+{%- endif -%}
+{% render 'price', product: product, variant: variant, class: 'gs-price--large' %}
+{%- liquid
+  # The shipping line only shows when there is no stock and delivery box to say it better.
+  assign show_ship_line = false
+  if shop.shipping_policy.body != blank and has_buy_block == nil and product.gift_card? == false
+    assign show_ship_line = true
+  endif
+-%}
+{%- if cart.taxes_included or show_ship_line -%}
+  <p class="gs-small gs-muted">
+    {%- if cart.taxes_included -%}{{ 'products.tax_included' | t }}{% endif %}
+    {%- if show_ship_line %} {{ 'products.shipping_policy_html' | t: link: shop.shipping_policy.url }}{% endif -%}
+  </p>
+{%- endif -%}

@@ -1,0 +1,98 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Frame choice shown as small framed previews of the artwork.
+  When the product has a frame option, this block replaces that option in the variant picker
+  (same inputs, so variant changes and availability work exactly as in the picker).
+  Without a frame option it lists the frames named in the block, as information only.
+  Params: product, variant, section_id, block, frame_index (option index, -1 when none)
+{%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+  assign note = product.metafields.alwasiti.frame_note.value | default: note_text
+  assign preview = variant.featured_media.preview_image | default: product.featured_media.preview_image
+-%}
+{%- if frame_index >= 0 -%}
+  {%- assign option = product.options_with_values[frame_index] -%}
+  {%- assign field_id = section_id | append: '-option-' | append: option.position -%}
+  <div class="gs-frames" data-gs-picker data-gs-swap="frames-{{ block.id }}" {{ block.shopify_attributes }}>
+    <fieldset class="gs-options gs-frames__set">
+      <legend class="gs-field__label">
+        {{ heading_text | default: option.name | escape }}<span class="gs-options__current">{{ option.selected_value | escape }}</span>
+      </legend>
+      <div class="gs-frames__list">
+        {%- for value in option.values -%}
+          {%- liquid
+            assign input_id = field_id | append: '-' | append: forloop.index
+            capture tone
+              render 'frame-tone', value: value
+            endcapture
+            assign delta = 0
+            if value.variant
+              assign delta = value.variant.price | minus: variant.price
+            endif
+          -%}
+          <input
+            class="gs-options__input"
+            type="radio"
+            id="{{ input_id }}"
+            name="{{ field_id }}"
+            value="{{ value | escape }}"
+            data-gs-option
+            data-option-value-id="{{ value.id }}"
+            data-product-url="{{ value.product_url }}"
+            {% if value.selected %}checked{% endif %}
+          >
+          <label class="gs-frametile{% unless value.available %} gs-frametile--out{% endunless %}" for="{{ input_id }}">
+            <span class="gs-frametile__art{% if tone == 'none' %} gs-frametile__art--none{% endif %}" style="--gs-tone: {{ tone | replace: 'none', 'transparent' }}" aria-hidden="true">
+              {%- if s.show_preview and preview != blank -%}
+                {% render 'image', image: preview, sizes: '64px', max: 160, alt: '' %}
+              {%- endif -%}
+            </span>
+            <span class="gs-frametile__name">{{ value | escape }}</span>
+            {%- if s.show_price_difference and delta != 0 -%}
+              <span class="gs-frametile__delta">
+                {%- if delta > 0 -%}+{{ delta | money }}{%- else -%}-{{ delta | abs | money }}{%- endif -%}
+              </span>
+            {%- endif -%}
+            {%- unless value.available -%}
+              <span class="gs-frametile__delta">{{ 'products.unavailable_short' | t }}</span>
+            {%- endunless -%}
+          </label>
+        {%- endfor -%}
+      </div>
+    </fieldset>
+    {%- if note != blank -%}<p class="gs-small gs-muted gs-frames__note">{{ note | escape }}</p>{%- endif -%}
+  </div>
+{%- else -%}
+  {%- liquid
+    # The schema default list is shown in the page language; a list the merchant typed is shown as typed.
+    assign frames_text = s.frames_list
+    if frames_text == blank or frames_text == 'Black, White, Natural oak, Unframed'
+      assign frames_text = 'products.art.frames_list_default' | t
+    endif
+    assign names = frames_text | replace: '،', ',' | split: ','
+  -%}
+  {%- if names.size > 0 or note != blank -%}
+    <div class="gs-frames gs-frames--info" {{ block.shopify_attributes }}>
+      {%- if heading_text != blank -%}<h2 class="gs-field__label">{{ heading_text | escape }}</h2>{%- endif -%}
+      {%- if names.size > 0 -%}
+        <ul class="gs-frames__list" role="list">
+          {%- for name in names -%}
+            {%- assign name = name | strip -%}
+            {%- if name == blank -%}{%- continue -%}{%- endif -%}
+            {%- capture tone -%}{% render 'frame-tone', value: name %}{%- endcapture -%}
+            <li class="gs-frametile gs-frametile--static">
+              <span class="gs-frametile__art{% if tone == 'none' %} gs-frametile__art--none{% endif %}" style="--gs-tone: {{ tone | replace: 'none', 'transparent' }}" aria-hidden="true">
+                {%- if s.show_preview and preview != blank -%}
+                  {% render 'image', image: preview, sizes: '64px', max: 160, alt: '' %}
+                {%- endif -%}
+              </span>
+              <span class="gs-frametile__name">{{ name | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if note != blank -%}<p class="gs-small gs-muted gs-frames__note">{{ note | escape }}</p>{%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}

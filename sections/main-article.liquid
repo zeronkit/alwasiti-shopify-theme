@@ -1,0 +1,116 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  The manuscript page: a centred illuminated heading (ornament, italic title, date line), then the text column
+  with a gold drop cap, set off-centre toward the start. The wide margin on the end side carries the marginalia:
+  the article picture and the pictures, quotes and asides of the text float into it, level with their paragraph.
+  Phones: the marginalia fall back into the text as indented notes.
+{%- endcomment -%}
+<article class="gs-section gs-article aw-ms color-{{ section.settings.color_scheme }}">
+  <div class="gs-wrap aw-ms__wrap">
+    <header class="aw-ms__head">
+      <span class="aw-ms__orn" aria-hidden="true">{% render 'aw-ornament' %}</span>
+      <h1 class="aw-ms__title">{{ article.title | escape }}</h1>
+      <p class="aw-ms__date">
+        {{ article.published_at | time_tag: format: 'date' }}
+        {%- if section.settings.show_author and article.author != blank %} · {{ article.author | escape }}{% endif -%}
+        · <a href="{{ blog.url }}">{{ blog.title | escape }}</a>
+      </p>
+    </header>
+    <div class="aw-ms__page">
+      <div class="gs-rte aw-ms__text{% if section.settings.drop_cap %} aw-ms__text--drop{% endif %}">
+        {%- if article.image -%}
+          <figure class="aw-ms__plate">
+            {% render 'image', image: article.image, sizes: '(min-width: 990px) 280px, 90vw', eager: true %}
+            {%- if article.image.alt != blank and section.settings.show_caption -%}
+              <figcaption>{{ article.image.alt | escape }}</figcaption>
+            {%- endif -%}
+          </figure>
+        {%- endif -%}
+        {{ article.content }}
+      </div>
+      <footer class="aw-ms__foot">
+    {%- if article.tags.size > 0 -%}
+      <ul class="aw-ms__tags" role="list" aria-label="{{ 'blogs.tags' | t }}">
+        {%- for tag in article.tags -%}
+          <li><a class="gs-rail__pill" href="{{ blog.url }}/tagged/{{ tag | handleize }}">{%- assign aw_th = tag | handleize | replace: '-', '_' -%}{%- assign aw_tag_key = 'aw_ui.tags.' | append: aw_th -%}{%- assign aw_tag = aw_tag_key | t -%}{%- if aw_tag contains 'anslation missing' -%}{%- assign aw_tag = tag -%}{%- endif -%}{{ aw_tag | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+        <a class="aw-ms__back" href="{{ blog.url }}">{% render 'icon', name: 'back' %} {{ 'layout.ms.back' | t: blog: blog.title }}</a>
+      </footer>
+    {%- if blog.comments_enabled? -%}
+      <section class="gs-comments" aria-labelledby="Comments-{{ section.id }}">
+        <h2 class="gs-h3" id="Comments-{{ section.id }}">{{ 'blogs.comments.title' | t: count: article.comments_count }}</h2>
+        {%- paginate article.comments by 20 -%}
+          <ul class="gs-comments__list" role="list">
+            {%- for comment in article.comments -%}
+              <li class="gs-comment">
+                <div class="gs-rte">{{ comment.content }}</div>
+                <p class="gs-small gs-muted">{{ comment.author | escape }} &middot; {{ comment.created_at | time_tag: format: 'date' }}</p>
+              </li>
+            {%- endfor -%}
+          </ul>
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+
+        {%- form 'new_comment', article, class: 'gs-form' -%}
+          <h3 class="gs-h4">{{ 'blogs.comments.leave' | t }}</h3>
+          {%- if form.posted_successfully? -%}
+            <p class="gs-notice gs-notice--success" role="status">
+              {%- if blog.moderated? -%}{{ 'blogs.comments.moderated' | t }}{%- else -%}{{ 'blogs.comments.posted' | t }}{%- endif -%}
+            </p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="gs-notice gs-notice--error" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <div class="gs-form__row">
+            <div class="gs-field">
+              <label class="gs-field__label" for="CommentAuthor">{{ 'blogs.comments.name' | t }}</label>
+              <input class="gs-input" type="text" id="CommentAuthor" name="comment[author]" value="{{ form.author }}" autocomplete="name" required>
+            </div>
+            <div class="gs-field">
+              <label class="gs-field__label" for="CommentEmail">{{ 'blogs.comments.email' | t }}</label>
+              <input class="gs-input" type="email" id="CommentEmail" name="comment[email]" value="{{ form.email }}" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="gs-field">
+            <label class="gs-field__label" for="CommentBody">{{ 'blogs.comments.message' | t }}</label>
+            <textarea class="gs-input" id="CommentBody" name="comment[body]" rows="5" required>{{ form.body }}</textarea>
+          </div>
+          {%- if blog.moderated? -%}<p class="gs-small gs-muted">{{ 'blogs.comments.moderation_note' | t }}</p>{%- endif -%}
+          <button type="submit" class="gs-button gs-button--primary">{{ 'blogs.comments.post' | t }}</button>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
+    </div>
+  </div>
+  <script type="application/ld+json">
+    {{ article | structured_data }}
+  </script>
+</article>
+
+{% schema %}
+{
+  "name": "t:names.blog_post",
+  "class": "gs-shopify-section",
+  "enabled_on": { "templates": ["article"] },
+  "settings": [
+    { "type": "checkbox", "id": "show_author", "label": "t:labels.show_author", "default": true },
+    {
+      "type": "select",
+      "id": "image_style",
+      "label": "t:labels.image_style",
+      "options": [
+        { "value": "mat", "label": "t:options.card_mat" },
+        { "value": "full", "label": "t:options.full" }
+      ],
+      "default": "mat"
+    },
+    { "type": "checkbox", "id": "show_caption", "label": "t:labels.show_image_caption", "default": true, "info": "t:info.image_caption" },
+    { "type": "checkbox", "id": "drop_cap", "label": "t:labels.drop_cap", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

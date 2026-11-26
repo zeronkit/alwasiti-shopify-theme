@@ -1,0 +1,25 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  CSS variables for one colour scheme. Derived tones use color-mix, so any colour works.
+  Params: id, bg, gradient (optional), text, accent, button, label
+{%- endcomment -%}
+.color-{{ id }} {
+  --gs-bg: {{ bg }};
+  --gs-bg-gradient: {% if gradient != blank %}{{ gradient }}{% else %}{{ bg }}{% endif %};
+  --gs-text: {{ text }};
+  --gs-accent: {{ accent }};
+  --gs-button: {{ button }};
+  --gs-button-label: {{ label }};
+  --gs-line: color-mix(in srgb, {{ text }} 22%, transparent);
+  --gs-muted: color-mix(in srgb, {{ text }} 82%, {{ bg }});
+  --gs-tint: color-mix(in srgb, {{ text }} 6%, transparent);
+  --gs-soft: color-mix(in srgb, {{ text }} 5%, {{ bg }});
+  --gs-mat-color: color-mix(in srgb, {{ bg }} 45%, white);
+  --gs-frame-color: {{ text }};
+  --gs-wall: color-mix(in srgb, {{ text }} 3%, {{ bg }});
+  --aw-gold: color-mix(in srgb, #A98235 74%, {{ text }});
+  --aw-rubric: {{ accent }};
+  --aw-page: color-mix(in srgb, {{ bg }} 55%, white);
+  background: var(--gs-bg-gradient);
+  color: var(--gs-text);
+}

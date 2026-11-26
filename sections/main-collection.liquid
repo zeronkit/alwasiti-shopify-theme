@@ -1,0 +1,198 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign aw_k = section.id | split: '__' | last | replace: '-', '_'
+  assign aw_p = 'aw.main_collection.' | append: aw_k | append: '.'
+  assign aw_d = 'aw.main_collection.default.'
+  assign t_eyebrow = section.settings.eyebrow
+  if t_eyebrow == blank
+    assign t_eyebrow = aw_p | append: "eyebrow" | t
+    if t_eyebrow contains 'anslation missing'
+      assign t_eyebrow = aw_d | append: "eyebrow" | t
+      if t_eyebrow contains 'anslation missing'
+        assign t_eyebrow = ''
+      endif
+    endif
+  endif
+-%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  # A shopper's "Show" choice is kept in a hidden cart attribute, because Liquid cannot read URL parameters.
+  assign per_page = section.settings.per_page
+  assign chosen = cart.attributes['_gs_per_page'] | plus: 0
+  if section.settings.show_per_page and chosen >= 8 and chosen <= 48
+    assign per_page = chosen
+  endif
+  assign eyebrow = t_eyebrow
+  if eyebrow == blank
+    assign eyebrow = 'collections.eyebrow' | t
+  endif
+-%}
+{%- comment -%}
+  The gallery wall: wall text at the top start, a small floor sheet (count, sort, index of works) at the end,
+  colour dots under the wall text, then the works hung in rows at their own proportions, each with a museum label.
+{%- endcomment -%}
+<section class="gs-section aw-wallpage color-{{ section.settings.color_scheme }}">
+  <div class="gs-wrap">
+    {%- paginate collection.products by per_page -%}
+      <gs-facets class="gs-facets aw-wallpage__facets" data-section-id="{{ section.id }}">
+        <div class="aw-wallpage__head">
+          <header class="aw-walltext">
+            <p class="aw-walltext__eyebrow">{{ eyebrow | escape }}</p>
+            <h1 class="aw-walltext__title">{{ collection.title | escape }}</h1>
+            {%- if section.settings.show_description and collection.description != blank -%}
+              <div class="gs-rte aw-walltext__desc">{{ collection.description }}</div>
+            {%- endif -%}
+          </header>
+          {%- assign clear_url = collection.url | append: '?sort_by=' | append: collection.sort_by -%}
+          {% render 'facets',
+            layout: 'wall',
+            filters: collection.filters,
+            sort_options: collection.sort_options,
+            sort_by: collection.sort_by,
+            default_sort: collection.default_sort_by,
+            count: collection.products_count,
+            section_id: section.id,
+            clear_url: clear_url,
+            enable_filtering: section.settings.enable_filtering,
+            enable_sorting: section.settings.enable_sorting,
+            show_colour_bar: section.settings.show_colour_bar,
+            show_count: section.settings.show_count,
+            scheme: section.settings.color_scheme,
+            show_per_page: section.settings.show_per_page,
+            per_page: per_page
+          %}
+        </div>
+
+        <div class="gs-facets__results aw-wallpage__results" data-gs-results>
+          {%- if collection.products.size > 0 -%}
+            <ul class="aw-wall" role="list" data-gs-list>
+              {%- for product in collection.products -%}
+                {%- liquid
+                  assign eager = false
+                  if forloop.index <= 3
+                    assign eager = true
+                  endif
+                  assign plate = paginate.current_offset | plus: forloop.index
+                -%}
+                {% render 'aw-wall-work', product: product, plate: plate, eager: eager %}
+              {%- endfor -%}
+            </ul>
+          {%- else -%}
+            <div class="gs-empty gs-empty--wall">
+              <span class="gs-empty__frame" aria-hidden="true"></span>
+              <p class="gs-h4">{{ 'collections.empty' | t }}</p>
+              <a class="gs-link-button" href="{{ clear_url }}" data-gs-facet-link>{{ 'collections.clear_all' | t }}</a>
+            </div>
+          {%- endif -%}
+          {%- assign shown = paginate.current_offset | plus: collection.products.size -%}
+          {% render 'pagination', paginate: paginate, style: section.settings.pagination_style, shown: shown, wall: true %}
+        </div>
+      </gs-facets>
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.collection_grid",
+  "class": "gs-shopify-section",
+  "enabled_on": {
+    "templates": [
+      "collection"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.exhibition_banner"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "t:labels.show_works_count",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:labels.show_description",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.products"
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "t:labels.products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "pagination_style",
+      "label": "t:labels.pagination_style",
+      "options": [
+        {
+          "value": "numbered",
+          "label": "t:options.pagination_numbered"
+        },
+        {
+          "value": "load_more",
+          "label": "t:options.pagination_load_more"
+        },
+        {
+          "value": "infinite",
+          "label": "t:options.pagination_infinite"
+        }
+      ],
+      "default": "numbered"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_per_page",
+      "label": "t:labels.show_per_page",
+      "default": true,
+      "info": "t:info.show_per_page"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.filters_and_sorting"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "t:labels.enable_filtering",
+      "default": true,
+      "info": "t:info.filters"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_colour_bar",
+      "label": "t:labels.show_colour_bar",
+      "default": true,
+      "info": "t:info.colour_bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "t:labels.enable_sorting",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

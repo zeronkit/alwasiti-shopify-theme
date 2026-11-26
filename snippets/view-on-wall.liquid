@@ -1,0 +1,120 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  "View on a wall": the artwork shown to scale in a room.
+  Width in cm, first match wins: metafield alwasiti.width_cm (variant, then product),
+  then the size text ("50 x 70 cm", "16 x 20 in", "500 x 700 mm", "A3"), then the block default.
+  The height follows the image, so the work keeps its true proportions.
+  Params: product, variant, block, section_id, frame_tone (moulding colour or 'none')
+{%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+  assign art = variant.featured_media.preview_image | default: product.featured_media.preview_image
+  capture dims
+    render 'artwork-dimensions', product: product, variant: variant
+  endcapture
+  assign width_cm = variant.metafields.alwasiti.width_cm.value | default: product.metafields.alwasiti.width_cm.value | default: 0 | plus: 0
+  assign exact = true
+  if width_cm <= 0 and dims != blank
+    assign d = dims | downcase | replace: '×', 'x' | replace: '&quot;', ' in' | replace: ',', '.'
+    case d
+      when 'a0'
+        assign short_side = 84.1
+      when 'a1'
+        assign short_side = 59.4
+      when 'a2'
+        assign short_side = 42
+      when 'a3'
+        assign short_side = 29.7
+      when 'a4'
+        assign short_side = 21
+      when 'a5'
+        assign short_side = 14.8
+    endcase
+    if short_side
+      assign width_cm = short_side
+      if art.aspect_ratio > 1
+        assign width_cm = short_side | times: 1.4142
+      endif
+    elsif d contains 'x'
+      assign width_cm = d | split: 'x' | first | strip | plus: 0
+      if d contains 'mm'
+        assign width_cm = width_cm | divided_by: 10.0
+      elsif d contains ' in' or d contains 'inch' or d contains '″'
+        assign width_cm = width_cm | times: 2.54
+      endif
+    endif
+  endif
+  if width_cm <= 0
+    assign width_cm = s.default_width_cm
+    assign exact = false
+  endif
+  assign wall_cm = s.wall_width_cm
+  if s.room_image != blank
+    assign wall_cm = s.room_image_width_cm
+  endif
+  assign art_percent = width_cm | times: 100.0 | divided_by: wall_cm | at_most: 92 | round: 2
+  assign dialog_id = 'WallView-' | append: section_id
+  assign width_text = width_cm | round | append: ' cm'
+  assign wall_text = wall_cm | divided_by: 100.0 | round: 1
+  assign size_text = dims | default: width_text
+  assign art_alt = art.alt | default: product.title
+  assign label = 'products.art.view_on_wall' | t
+  if button_text != blank
+    assign label = button_text
+  endif
+-%}
+{%- if art != blank -%}
+  <div class="gs-wallview" data-gs-swap="wall-{{ block.id }}" {{ block.shopify_attributes }}>
+    <button type="button" class="gs-button gs-button--ghost gs-button--full gs-wallview__open" data-gs-open="{{ dialog_id }}" aria-haspopup="dialog">
+      <span class="gs-wallview__glyph" aria-hidden="true"></span>{{ label | escape }}
+    </button>
+    <dialog class="gs-wallview__dialog color-{{ s.color_scheme }}" id="{{ dialog_id }}" aria-labelledby="{{ dialog_id }}-title">
+      <div class="gs-wallview__head">
+        <h2 class="gs-h4" id="{{ dialog_id }}-title">{{ label | escape }}</h2>
+        <button type="button" class="gs-icon-button" data-gs-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+      </div>
+      <div
+        class="gs-room{% if s.room_image != blank %} gs-room--photo{% else %} gs-room--{{ s.wall_tone }}{% endif %}"
+        style="--gs-art-w: {{ art_percent }}%; --gs-hang: {{ s.hang_height }}%;{% if frame_tone != blank and frame_tone != 'none' %} --gs-tone: {{ frame_tone }};{% endif %}"
+      >
+        {%- if s.room_image != blank -%}
+          {% render 'image', image: s.room_image, sizes: '(min-width: 990px) 80vw, 100vw', max: 2000, alt: '', class: 'gs-room__photo' %}
+        {%- else -%}
+          {%- comment -%} A 160 cm bench on the floor gives the eye a sense of scale. {%- endcomment -%}
+          <span class="gs-room__floor" aria-hidden="true"></span>
+          <svg class="gs-room__bench" style="--gs-bench-w: {{ 160.0 | times: 100 | divided_by: wall_cm | round: 2 }}%" viewBox="0 0 160 45" aria-hidden="true" focusable="false">
+            <rect x="0" y="0" width="160" height="9" fill="currentColor"/>
+            <rect x="8" y="9" width="4" height="36" fill="currentColor"/>
+            <rect x="148" y="9" width="4" height="36" fill="currentColor"/>
+          </svg>
+        {%- endif -%}
+        <div class="gs-room__art{% if frame_tone == 'none' %} gs-room__art--unframed{% endif %}">
+          {% render 'image', image: art, sizes: '(min-width: 990px) 40vw, 70vw', max: 1600, alt: art_alt %}
+        </div>
+      </div>
+      <div class="gs-wallview__foot">
+        {%- if s.room_image == blank and s.show_tones -%}
+          <fieldset class="gs-wallview__tones">
+            <legend class="gs-field__label">{{ 'products.art.wall_colour' | t }}</legend>
+            {%- assign tones = 'white,stone,green,charcoal' | split: ',' -%}
+            {%- for tone in tones -%}
+              {%- assign tone_key = 'products.art.wall_' | append: tone -%}
+              <label class="gs-wallview__tone">
+                <input type="radio" name="{{ dialog_id }}-tone" value="{{ tone }}"{% if tone == s.wall_tone %} checked{% endif %}>
+                <span class="gs-wallview__chip gs-wallview__chip--{{ tone }}" aria-hidden="true"></span>
+                <span>{{ tone_key | t }}</span>
+              </label>
+            {%- endfor -%}
+          </fieldset>
+        {%- endif -%}
+        <p class="gs-small gs-muted gs-wallview__caption">
+          {%- if exact -%}
+            {{ 'products.art.wall_caption' | t: wall: wall_text, size: size_text }}
+          {%- else -%}
+            {{ 'products.art.wall_caption_approx' | t: wall: wall_text }}
+          {%- endif -%}
+        </p>
+      </div>
+    </dialog>
+  </div>
+{%- endif -%}

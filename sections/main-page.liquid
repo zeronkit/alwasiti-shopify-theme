@@ -1,0 +1,99 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign aw_k = section.id | split: '__' | last | replace: '-', '_'
+  assign aw_p = 'aw.main_page.' | append: aw_k | append: '.'
+  assign aw_d = 'aw.main_page.default.'
+  assign t_eyebrow = section.settings.eyebrow
+  if t_eyebrow == blank
+    assign t_eyebrow = aw_p | append: "eyebrow" | t
+    if t_eyebrow contains 'anslation missing'
+      assign t_eyebrow = aw_d | append: "eyebrow" | t
+      if t_eyebrow contains 'anslation missing'
+        assign t_eyebrow = ''
+      endif
+    endif
+  endif
+-%}
+{%- comment -%}
+  A page laid out like exhibition wall text: either one narrow column, or the title on its own
+  "wall label" column with the text beside it.
+{%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+<section class="gs-section gs-page color-{{ section.settings.color_scheme }}">
+  <div class="gs-wrap{% if section.settings.layout == 'narrow' %} gs-wrap--narrow{% endif %} gs-page__grid gs-page__grid--{{ section.settings.layout }}">
+    <header class="gs-page__head">
+      {%- if t_eyebrow != blank -%}
+        <p class="gs-eyebrow">{{ t_eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="gs-h1">{{ page.title | escape }}</h1>
+    </header>
+    <div class="gs-page__body">
+      {%- if page.content != blank -%}
+        <div class="gs-rte gs-page__content{% if section.settings.lead_paragraph %} gs-page__content--lead{% endif %}">{{ page.content }}</div>
+      {%- endif -%}
+      {%- comment -%} A page with the handle contact gets a working form even on the default page template. {%- endcomment -%}
+      {%- if page.handle == 'contact' and template.suffix != 'contact' -%}
+        {%- form 'contact', class: 'gs-form gs-contact__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="gs-notice gs-notice--success" role="status">{% render 'icon', name: 'check' %} {{ 'contact.success' | t }}</p>
+          {%- elsif form.errors -%}
+            <div class="gs-notice gs-notice--error" role="alert" id="PageContact-errors">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <div class="gs-contact__fields">
+            {% render 'contact-field', type: 'name', id: 'PageContact-name', form: form, form_id: 'PageContact', width: 'half' %}
+            {% render 'contact-field', type: 'email', id: 'PageContact-email', form: form, form_id: 'PageContact', width: 'half', required: true %}
+            {% render 'contact-field', type: 'message', id: 'PageContact-message', form: form, form_id: 'PageContact', width: 'full', required: true %}
+          </div>
+          <button type="submit" class="gs-button gs-button--primary">{{ 'contact.send' | t }}</button>
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.page",
+  "class": "gs-shopify-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:labels.layout",
+      "options": [
+        {
+          "value": "narrow",
+          "label": "t:options.single_column"
+        },
+        {
+          "value": "wall_label",
+          "label": "t:options.page_wall_label"
+        }
+      ],
+      "default": "wall_label"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "checkbox",
+      "id": "lead_paragraph",
+      "label": "t:labels.lead_paragraph",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,324 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign aw_k = section.id | split: '__' | last | replace: '-', '_'
+  assign aw_p = 'aw.home_print_sizes.' | append: aw_k | append: '.'
+  assign aw_d = 'aw.home_print_sizes.default.'
+  assign t_eyebrow = section.settings.eyebrow
+  if t_eyebrow == blank
+    assign t_eyebrow = aw_p | append: "eyebrow" | t
+    if t_eyebrow contains 'anslation missing'
+      assign t_eyebrow = aw_d | append: "eyebrow" | t
+      if t_eyebrow contains 'anslation missing'
+        assign t_eyebrow = ''
+      endif
+    endif
+  endif
+  assign t_heading = section.settings.heading
+  if t_heading == blank
+    assign t_heading = aw_p | append: "heading" | t
+    if t_heading contains 'anslation missing'
+      assign t_heading = aw_d | append: "heading" | t
+      if t_heading contains 'anslation missing'
+        assign t_heading = ''
+      endif
+    endif
+  endif
+  assign t_text = section.settings.text
+  if t_text == blank
+    assign t_text = aw_p | append: "text_html" | t
+    if t_text contains 'anslation missing'
+      assign t_text = aw_d | append: "text_html" | t
+      if t_text contains 'anslation missing'
+        assign t_text = ''
+      endif
+    endif
+  endif
+  assign t_scale_note = section.settings.scale_note
+  if t_scale_note == blank
+    assign t_scale_note = aw_p | append: "scale_note" | t
+    if t_scale_note contains 'anslation missing'
+      assign t_scale_note = aw_d | append: "scale_note" | t
+      if t_scale_note contains 'anslation missing'
+        assign t_scale_note = ''
+      endif
+    endif
+  endif
+  assign t_button_label = section.settings.button_label
+  if t_button_label == blank
+    assign t_button_label = aw_p | append: "button_label" | t
+    if t_button_label contains 'anslation missing'
+      assign t_button_label = aw_d | append: "button_label" | t
+      if t_button_label contains 'anslation missing'
+        assign t_button_label = ''
+      endif
+    endif
+  endif
+-%}
+{%- comment -%}
+  Print sizes to scale: every size block is drawn as an outline nested from one corner,
+  scaled against the largest size, so buyers can compare paper sizes at a glance.
+  Choosing a size in the list highlights its outline (CSS :has, up to 8 sizes, no JS).
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign max_w = 1
+  assign max_h = 1
+  for block in section.blocks
+    assign w = block.settings.width | default: 1 | times: 1.0
+    assign h = block.settings.height | default: 1 | times: 1.0
+    if w > max_w
+      assign max_w = w
+    endif
+    if h > max_h
+      assign max_h = h
+    endif
+  endfor
+  if section.settings.unit == 'in'
+    assign unit = 'in'
+  else
+    assign unit = 'cm'
+  endif
+-%}
+<section class="gs-section gs-sizes color-{{ section.settings.color_scheme }}" aria-labelledby="SizesTitle-{{ section.id }}">
+  <div class="gs-wrap gs-sizes__grid">
+    <div class="gs-sizes__intro">
+      {%- if t_eyebrow != blank -%}<p class="gs-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="gs-h2" id="SizesTitle-{{ section.id }}">{{ t_heading | escape }}</h2>
+      {%- if t_text != blank -%}<div class="gs-rte gs-muted">{{ t_text }}</div>{%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <fieldset class="gs-sizes__list">
+          <legend class="gs-visually-hidden">{{ 'sections.home.preview_size' | t }}</legend>
+          {%- for block in section.blocks -%}{%- liquid
+  assign aw_bk = block.id | replace: '-', '_'
+  assign aw_bt = block.type | replace: '-', '_'
+  assign bt_name = block.settings.name
+  if bt_name == blank
+    assign bt_name = aw_p | append: aw_bk | append: "_name" | t
+    if bt_name contains 'anslation missing'
+      assign bt_name = aw_d | append: aw_bt | append: "_name" | t
+      if bt_name contains 'anslation missing'
+        assign bt_name = ''
+      endif
+    endif
+  endif
+  assign bt_price_text = block.settings.price_text
+  if bt_price_text == blank
+    assign bt_price_text = aw_p | append: aw_bk | append: "_price_text" | t
+    if bt_price_text contains 'anslation missing'
+      assign bt_price_text = aw_d | append: aw_bt | append: "_price_text" | t
+      if bt_price_text contains 'anslation missing'
+        assign bt_price_text = ''
+      endif
+    endif
+  endif
+  assign bt_note = block.settings.note
+  if bt_note == blank
+    assign bt_note = aw_p | append: aw_bk | append: "_note" | t
+    if bt_note contains 'anslation missing'
+      assign bt_note = aw_d | append: aw_bt | append: "_note" | t
+      if bt_note contains 'anslation missing'
+        assign bt_note = ''
+      endif
+    endif
+  endif
+-%}
+            {%- assign input_id = 'Size-' | append: section.id | append: '-' | append: forloop.index -%}
+            <div class="gs-sizes__option" data-n="{{ forloop.index }}" {{ block.shopify_attributes }}>
+              <input type="radio" class="gs-sizes__radio" name="Sizes-{{ section.id }}" id="{{ input_id }}" value="{{ forloop.index }}"{% if forloop.first %} checked{% endif %}>
+              <label for="{{ input_id }}" class="gs-sizes__label">
+                <span class="gs-sizes__name">{{ bt_name | escape }}</span>
+                <span class="gs-sizes__dims">{{ block.settings.width }} x {{ block.settings.height }} {{ unit }}</span>
+                {%- if bt_price_text != blank -%}<span class="gs-sizes__price">{{ bt_price_text | escape }}</span>{%- endif -%}
+                {%- if bt_note != blank -%}<span class="gs-sizes__note">{{ bt_note | escape }}</span>{%- endif -%}
+              </label>
+            </div>
+          {%- endfor -%}
+        </fieldset>
+      {%- elsif request.design_mode -%}
+        <p class="gs-muted">{{ 'sections.home.sizes_empty' | t }}</p>
+      {%- endif -%}
+
+      {%- if t_button_label != blank -%}
+        <a class="gs-button gs-button--primary" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ t_button_label | escape }} {% render 'icon', name: 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="gs-sizes__stage-wrap" aria-hidden="true">
+        <div class="gs-sizes__stage" style="aspect-ratio: {{ max_w }} / {{ max_h }};">
+          {%- for block in section.blocks -%}{%- liquid
+  assign aw_bk = block.id | replace: '-', '_'
+  assign aw_bt = block.type | replace: '-', '_'
+  assign bt_name = block.settings.name
+  if bt_name == blank
+    assign bt_name = aw_p | append: aw_bk | append: "_name" | t
+    if bt_name contains 'anslation missing'
+      assign bt_name = aw_d | append: aw_bt | append: "_name" | t
+      if bt_name contains 'anslation missing'
+        assign bt_name = ''
+      endif
+    endif
+  endif
+-%}
+            {%- liquid
+              assign w = block.settings.width | default: 1 | times: 1.0
+              assign h = block.settings.height | default: 1 | times: 1.0
+              assign rw = w | times: 100 | divided_by: max_w | round: 2
+              assign rh = h | times: 100 | divided_by: max_h | round: 2
+              assign z = 100 | minus: rw | round
+            -%}
+            <div class="gs-sizes__rect" data-n="{{ forloop.index }}" style="inline-size: {{ rw }}%; block-size: {{ rh }}%; z-index: {{ z }};">
+              <span class="gs-sizes__tag">{{ bt_name | escape }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+        {%- if t_scale_note != blank -%}<p class="gs-sizes__scale">{{ t_scale_note | escape }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.print_sizes",
+  "class": "gs-shopify-section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "select",
+      "id": "unit",
+      "label": "t:labels.unit",
+      "options": [
+        {
+          "value": "cm",
+          "label": "t:options.centimetres"
+        },
+        {
+          "value": "in",
+          "label": "t:options.inches"
+        }
+      ],
+      "default": "cm"
+    },
+    {
+      "type": "text",
+      "id": "scale_note",
+      "label": "t:labels.scale_note"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:labels.link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "size",
+      "name": "t:names.print_size",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "t:labels.size_name"
+        },
+        {
+          "type": "number",
+          "id": "width",
+          "label": "t:labels.size_width",
+          "default": 29.7
+        },
+        {
+          "type": "number",
+          "id": "height",
+          "label": "t:labels.size_height",
+          "default": 42
+        },
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "t:labels.price_text"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "t:labels.note"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.print_sizes",
+      "blocks": [
+        {
+          "type": "size",
+          "settings": {
+            "name": "A4",
+            "width": 21,
+            "height": 29.7,
+            "price_text": "From 30",
+            "note": "Fits a desk or a shelf"
+          }
+        },
+        {
+          "type": "size",
+          "settings": {
+            "name": "A3",
+            "width": 29.7,
+            "height": 42,
+            "price_text": "From 45",
+            "note": "Our most popular size"
+          }
+        },
+        {
+          "type": "size",
+          "settings": {
+            "name": "A2",
+            "width": 42,
+            "height": 59.4,
+            "price_text": "From 70",
+            "note": "Above a sofa or a bed"
+          }
+        },
+        {
+          "type": "size",
+          "settings": {
+            "name": "50 x 70",
+            "width": 50,
+            "height": 70,
+            "price_text": "From 95",
+            "note": "Signed, edition of 25"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

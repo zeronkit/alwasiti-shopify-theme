@@ -1,0 +1,375 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign aw_k = section.id | split: '__' | last | replace: '-', '_'
+  assign aw_p = 'aw.home_artist.' | append: aw_k | append: '.'
+  assign aw_d = 'aw.home_artist.default.'
+  assign t_eyebrow = section.settings.eyebrow
+  if t_eyebrow == blank
+    assign t_eyebrow = aw_p | append: "eyebrow" | t
+    if t_eyebrow contains 'anslation missing'
+      assign t_eyebrow = aw_d | append: "eyebrow" | t
+      if t_eyebrow contains 'anslation missing'
+        assign t_eyebrow = ''
+      endif
+    endif
+  endif
+  assign t_name = section.settings.name
+  if t_name == blank
+    assign t_name = aw_p | append: "name" | t
+    if t_name contains 'anslation missing'
+      assign t_name = aw_d | append: "name" | t
+      if t_name contains 'anslation missing'
+        assign t_name = ''
+      endif
+    endif
+  endif
+  assign t_role = section.settings.role
+  if t_role == blank
+    assign t_role = aw_p | append: "role" | t
+    if t_role contains 'anslation missing'
+      assign t_role = aw_d | append: "role" | t
+      if t_role contains 'anslation missing'
+        assign t_role = ''
+      endif
+    endif
+  endif
+  assign t_bio = section.settings.bio
+  if t_bio == blank
+    assign t_bio = aw_p | append: "bio_html" | t
+    if t_bio contains 'anslation missing'
+      assign t_bio = aw_d | append: "bio_html" | t
+      if t_bio contains 'anslation missing'
+        assign t_bio = ''
+      endif
+    endif
+  endif
+  assign t_quote = section.settings.quote
+  if t_quote == blank
+    assign t_quote = aw_p | append: "quote" | t
+    if t_quote contains 'anslation missing'
+      assign t_quote = aw_d | append: "quote" | t
+      if t_quote contains 'anslation missing'
+        assign t_quote = ''
+      endif
+    endif
+  endif
+  assign t_caption = section.settings.caption
+  if t_caption == blank
+    assign t_caption = aw_p | append: "caption" | t
+    if t_caption contains 'anslation missing'
+      assign t_caption = aw_d | append: "caption" | t
+      if t_caption contains 'anslation missing'
+        assign t_caption = ''
+      endif
+    endif
+  endif
+  assign t_button_label = section.settings.button_label
+  if t_button_label == blank
+    assign t_button_label = aw_p | append: "button_label" | t
+    if t_button_label contains 'anslation missing'
+      assign t_button_label = aw_d | append: "button_label" | t
+      if t_button_label contains 'anslation missing'
+        assign t_button_label = ''
+      endif
+    endif
+  endif
+-%}
+{%- comment -%}
+  Artist bio: portrait on a mat, name, practice, bio, a pull quote, studio facts
+  as a ruled list and a short strip of works. Name falls back to the shop name,
+  the portrait and works fall back to store products.
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign works_source = section.settings.collection
+  if works_source != blank
+    assign works = works_source.products
+    assign works_url = works_source.url
+  else
+    assign works = collections.all.products | sort: 'published_at' | reverse
+    assign works_url = routes.all_products_collection_url
+  endif
+  assign portrait = section.settings.portrait
+  if portrait == blank
+    for candidate in works limit: 12
+      if candidate.featured_media
+        assign portrait = candidate.featured_media.preview_image
+        break
+      endif
+    endfor
+  endif
+  assign name = t_name | default: shop.name
+-%}
+<section class="gs-section gs-artist gs-artist--portrait-{{ section.settings.portrait_position }} color-{{ section.settings.color_scheme }}" aria-labelledby="ArtistName-{{ section.id }}">
+  <div class="gs-wrap gs-artist__grid">
+    <figure class="gs-artist__portrait gs-artist__portrait--{{ section.settings.portrait_ratio }}">
+      {%- if portrait != blank -%}
+        {% render 'image', image: portrait, alt: name, sizes: '(min-width: 990px) 40vw, 100vw', class: 'gs-artist__img', max: 1500 %}
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'gs-placeholder gs-artist__img' }}
+      {%- endif -%}
+      {%- if t_caption != blank -%}<figcaption class="gs-artist__caption">{{ t_caption | escape }}</figcaption>{%- endif -%}
+    </figure>
+
+    <div class="gs-artist__body">
+      {%- if t_eyebrow != blank -%}<p class="gs-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="gs-h1 gs-artist__name" id="ArtistName-{{ section.id }}">{{ name | escape }}</h2>
+      {%- if t_role != blank -%}<p class="gs-artist__role">{{ t_role | escape }}</p>{%- endif -%}
+      {%- if t_bio != blank -%}<div class="gs-rte gs-artist__bio">{{ t_bio }}</div>{%- endif -%}
+      {%- if t_quote != blank -%}
+        <blockquote class="gs-artist__quote"><p>{{ t_quote | escape }}</p></blockquote>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <dl class="gs-artist__facts">
+          {%- for block in section.blocks -%}{%- liquid
+  assign aw_bk = block.id | replace: '-', '_'
+  assign aw_bt = block.type | replace: '-', '_'
+  assign bt_label = block.settings.label
+  if bt_label == blank
+    assign bt_label = aw_p | append: aw_bk | append: "_label" | t
+    if bt_label contains 'anslation missing'
+      assign bt_label = aw_d | append: aw_bt | append: "_label" | t
+      if bt_label contains 'anslation missing'
+        assign bt_label = ''
+      endif
+    endif
+  endif
+  assign bt_value = block.settings.value
+  if bt_value == blank
+    assign bt_value = aw_p | append: aw_bk | append: "_value" | t
+    if bt_value contains 'anslation missing'
+      assign bt_value = aw_d | append: aw_bt | append: "_value" | t
+      if bt_value contains 'anslation missing'
+        assign bt_value = ''
+      endif
+    endif
+  endif
+-%}
+            <div class="gs-artist__fact" {{ block.shopify_attributes }}>
+              <dt>{{ bt_label | escape }}</dt>
+              <dd>{{ bt_value | escape }}</dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+
+      {%- if section.settings.signature != blank -%}
+        {% render 'image', image: section.settings.signature, alt: name, sizes: '12rem', class: 'gs-artist__signature', max: 480 %}
+      {%- endif -%}
+
+      {%- if section.settings.show_works and works.size > 0 -%}
+        <div class="gs-artist__works">
+          <p class="gs-artist__works-title">{{ 'sections.home.works_by' | t: name: name }}</p>
+          <ul class="gs-artist__strip" role="list">
+            {%- for product in works limit: section.settings.works_count -%}
+              <li>
+                <a class="gs-artist__work" href="{{ product.url }}">
+                  {%- if product.featured_media -%}
+                    {% render 'image', image: product.featured_media.preview_image, alt: product.title, sizes: '10rem', class: 'gs-artist__work-img', max: 480 %}
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag: 'gs-placeholder gs-artist__work-img' }}
+                    <span class="gs-visually-hidden">{{ product.title | escape }}</span>
+                  {%- endif -%}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- assign works_label = t_button_label | escape -%}
+          {%- if works_label == blank -%}{%- assign works_label = 'sections.home.view_all_works' | t -%}{%- endif -%}
+          <a class="gs-button gs-button--text" href="{{ section.settings.link | default: works_url }}">{{ works_label }} {% render 'icon', name: 'arrow' %}</a>
+        </div>
+      {%- elsif t_button_label != blank -%}
+        <a class="gs-button gs-button--ghost" href="{{ section.settings.link | default: works_url }}">{{ t_button_label | escape }} {% render 'icon', name: 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.artist",
+  "class": "gs-shopify-section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:labels.artist_name",
+      "info": "t:info.artist_name"
+    },
+    {
+      "type": "text",
+      "id": "role",
+      "label": "t:labels.role"
+    },
+    {
+      "type": "richtext",
+      "id": "bio",
+      "label": "t:labels.bio"
+    },
+    {
+      "type": "text",
+      "id": "quote",
+      "label": "t:labels.quote"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.portrait"
+    },
+    {
+      "type": "image_picker",
+      "id": "portrait",
+      "label": "t:labels.portrait",
+      "info": "t:info.portrait_fallback"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "t:labels.caption"
+    },
+    {
+      "type": "select",
+      "id": "portrait_ratio",
+      "label": "t:labels.image_ratio",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "t:options.portrait_4_5"
+        },
+        {
+          "value": "square",
+          "label": "t:options.square"
+        },
+        {
+          "value": "original",
+          "label": "t:options.original"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "select",
+      "id": "portrait_position",
+      "label": "t:labels.portrait_position",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:options.position_start"
+        },
+        {
+          "value": "end",
+          "label": "t:options.position_end"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "image_picker",
+      "id": "signature",
+      "label": "t:labels.signature",
+      "info": "t:info.signature"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.works"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_works",
+      "label": "t:labels.show_works",
+      "default": true
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:labels.collection",
+      "info": "t:info.works_collection"
+    },
+    {
+      "type": "range",
+      "id": "works_count",
+      "label": "t:labels.products_to_show",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:labels.link"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "t:names.studio_fact",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:labels.fact_label"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "t:labels.fact_value"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.artist",
+      "blocks": [
+        {
+          "type": "fact",
+          "settings": {
+            "label": "Medium",
+            "value": "Gouache and oil on paper"
+          }
+        },
+        {
+          "type": "fact",
+          "settings": {
+            "label": "Studio",
+            "value": "Working since 2011"
+          }
+        },
+        {
+          "type": "fact",
+          "settings": {
+            "label": "Editions",
+            "value": "Signed and numbered by hand"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

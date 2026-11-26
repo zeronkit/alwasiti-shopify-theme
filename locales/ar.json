@@ -1,0 +1,829 @@
+{
+  "accessibility": {
+    "skip_to_content": "انتقل إلى المحتوى"
+  },
+  "general": {
+    "announcements": "الإعلانات",
+    "back": "رجوع",
+    "close": "إغلاق",
+    "error": "حدث خطأ. يرجى المحاولة مرة أخرى.",
+    "new_window": "يفتح في نافذة جديدة",
+    "pause_video": "إيقاف فيديو الخلفية مؤقتًا",
+    "per": "لكل",
+    "meta": {
+      "tags": "الوسم \"{{ tags }}\"",
+      "page": "الصفحة {{ page }}"
+    },
+    "pagination": {
+      "label": "التنقل بين الصفحات",
+      "previous": "الصفحة السابقة",
+      "next": "الصفحة التالية",
+      "page": "الصفحة {{ number }}"
+    },
+    "pause_announcements": "إيقاف الإعلانات مؤقتًا",
+    "close_announcements": "إغلاق الإعلانات",
+    "slider": {
+      "previous": "التمرير للخلف: {{ label }}",
+      "next": "التمرير للأمام: {{ label }}"
+    },
+    "home": "الرئيسية"
+  },
+  "header": {
+    "shop": "تسوّق",
+    "primary_nav": "القائمة الرئيسية",
+    "quick_nav": "روابط سريعة",
+    "search": "بحث",
+    "collections": "المجموعات",
+    "view_all_plain": "عرض الكل",
+    "secondary_nav": "روابط إضافية"
+  },
+  "localization": {
+    "country_label": "الدولة/المنطقة",
+    "language_label": "اللغة"
+  },
+  "search": {
+    "title": "بحث",
+    "label": "ابحث في المتجر",
+    "placeholder": "ابحث عن قطعة أو لون أو أسلوب",
+    "submit": "بحث",
+    "suggestions": "اقتراحات البحث",
+    "results_for": "نتائج البحث عن \"{{ terms }}\"",
+    "view_all": "عرض كل النتائج لـ \"{{ terms }}\"",
+    "page": "صفحة",
+    "results_count": {
+      "zero": "لا توجد اقتراحات",
+      "one": "اقتراح واحد",
+      "two": "اقتراحان",
+      "few": "{{ count }} اقتراحات",
+      "many": "{{ count }} اقتراحًا",
+      "other": "{{ count }} اقتراح"
+    },
+    "page_heading": "عمّ تبحث؟",
+    "tabs_label": "أنواع النتائج",
+    "tab_all": "الكل",
+    "tab_products": "المنتجات",
+    "tab_articles": "المقالات",
+    "tab_pages": "الصفحات",
+    "matching_collections": "مجموعات مطابقة",
+    "no_results_title": "لا توجد نتائج لـ \"{{ terms }}\"",
+    "no_results_hint": "تحقّق من الإملاء، أو جرّب كلمة أقصر أو أعم، أو اختر أحد عمليات البحث أدناه.",
+    "you_may_like": "قد يعجبك أيضًا",
+    "popular": "عمليات بحث شائعة",
+    "recent": "عمليات البحث الأخيرة",
+    "recent_clear": "مسح",
+    "new_in": "وصل حديثًا",
+    "archive": "الأرشيف"
+  },
+  "products": {
+    "add_to_cart": "أضف إلى السلة",
+    "sold_out": "نفدت الكمية",
+    "unavailable": "غير متوفر",
+    "unavailable_short": "غير متوفر",
+    "new": "جديد",
+    "view_details": "عرض التفاصيل كاملة",
+    "placeholder_title": "منتجك",
+    "placeholder_help": "اختر منتجًا في محرر القالب لعرضه هنا.",
+    "sizes_label": "المقاسات المتوفرة:",
+    "colours_count": {
+      "zero": "لا توجد ألوان",
+      "one": "لون واحد",
+      "two": "لونان",
+      "few": "{{ count }} ألوان",
+      "many": "{{ count }} لونًا",
+      "other": "{{ count }} لون"
+    },
+    "tax_included": "شامل الضريبة.",
+    "shipping_policy_html": "تُحسب تكلفة <a href=\"{{ link }}\">الشحن</a> عند الدفع.",
+    "purchase_options": "خيارات الشراء",
+    "one_time": "شراء لمرة واحدة",
+    "quantity": "الكمية",
+    "quantity_down": "إنقاص الكمية",
+    "quantity_up": "زيادة الكمية",
+    "price": {
+      "regular": "السعر العادي",
+      "sale": "سعر التخفيض",
+      "unit": "سعر الوحدة",
+      "from": "ابتداءً من {{ price }}"
+    },
+    "media": {
+      "gallery": "صور المنتج",
+      "play_video": "تشغيل الفيديو",
+      "load_model": "تحميل النموذج ثلاثي الأبعاد",
+      "view_in_space": "اعرضه في مساحتك",
+      "zoom": "فتح الصورة بحجم أكبر",
+      "previous": "الصورة السابقة",
+      "next": "الصورة التالية"
+    },
+    "pickup": {
+      "available_at_html": "الاستلام متاح في <strong>{{ location }}</strong>",
+      "unavailable_at_html": "الاستلام غير متاح حاليًا في <strong>{{ location }}</strong>",
+      "view_stores": "تحقّق من المتاجر الأخرى",
+      "ready": "جاهز للاستلام:",
+      "not_ready": "غير متاح للاستلام حاليًا"
+    },
+    "tabs": {
+      "materials": "الخامات",
+      "care": "العناية",
+      "shipping_policy": "سياسة الشحن",
+      "refund_policy": "سياسة الإرجاع والاسترداد"
+    },
+    "show_colour": "عرض اللون {{ colour }}",
+    "colour_map": "أسود:black,أبيض:white,رمادي:grey,أخضر:green,أرجواني:purple,بنفسجي:purple,أحمر:red,أزرق:blue,كحلي:navy,بيج:beige,بني:brown,وردي:pink,ذهبي:gold,فضي:silver,كريمي:cream,زيتوني:olive,خاكي:khaki,أصفر:yellow,برتقالي:orange,سماوي:sky blue,عاجي:ivory,جملي:camel,رملي:sand,noir:black,blanc:white,gris:grey,vert:green,rouge:red,bleu:blue,marine:navy,rose:pink,jaune:yellow,beige:beige,marron:brown,violet:purple,doré:gold,argenté:silver,crème:cream,negro:black,blanco:white,gris:grey,verde:green,rojo:red,azul:blue,marino:navy,rosa:pink,amarillo:yellow,marrón:brown,morado:purple,dorado:gold,plateado:silver,crema:cream,schwarz:black,weiß:white,weiss:white,grau:grey,grün:green,rot:red,blau:blue,marineblau:navy,gelb:yellow,braun:brown,lila:purple,golden:gold,silbern:silver",
+    "option_names": {
+      "colour": "اللون,لون,الألوان,الإطار,إطار,Color,Colour",
+      "size": "المقاس,مقاس,الحجم,Size",
+      "frame": "الإطار,إطار,التأطير,لون الإطار,نوع الإطار"
+    },
+    "art": {
+      "more_by": "المزيد من أعمال {{ artist }}",
+      "medium": "الوسيط",
+      "support": "السطح",
+      "size": "المقاس",
+      "year": "السنة",
+      "edition": "الإصدار",
+      "edition_number": "رقم {{ number }} من {{ size }}",
+      "edition_of": "إصدار محدود من {{ size }} نسخة",
+      "unique": "عمل فريد",
+      "signature": "التوقيع",
+      "signed": "موقّع بيد الفنان",
+      "unsigned": "غير موقّع",
+      "framing": "الإطار",
+      "remaining": {
+        "one": "متبقٍ {{ count }} من {{ size }}",
+        "other": "متبقٍ {{ count }} من {{ size }}"
+      },
+      "view_on_wall": "شاهده على الجدار",
+      "wall_colour": "لون الجدار",
+      "wall_white": "أبيض",
+      "wall_stone": "حجري",
+      "wall_green": "أخضر",
+      "wall_charcoal": "فحمي",
+      "wall_caption": "معروض بمقياسه الحقيقي على جدار عرضه {{ wall }} م. مقاس العمل: {{ size }}.",
+      "wall_caption_approx": "معروض على جدار عرضه {{ wall }} م. مقاس العمل تقريبي.",
+      "collector_notes": "ملاحظات للمقتني",
+      "certificate": "يأتي مع شهادة أصالة",
+      "materials_default_html": "<p>مصنوع من مواد أرشيفية تدوم لأجيال. تجد الورق والأحبار والأصباغ في التفاصيل أعلاه.</p><h4>العناية</h4><p>علّق العمل بعيدًا عن أشعة الشمس المباشرة والجدران الرطبة. أمسكه من الحواف بيدين نظيفتين وجافتين، وامسح الإطار بقطعة قماش ناعمة وجافة.</p>",
+      "shipping_default_html": "<p>نغلّف كل عمل يدويًا، مسطحًا في صندوق متين أو ملفوفًا في أنبوب قوي، ومؤمّنًا أثناء الشحن. تظهر مدة التوصيل وتكلفته لعنوانك عند الدفع.</p><p>إذا وصل العمل متضررًا، أخبرنا خلال 7 أيام وسنستبدله أو نعيد المبلغ.</p>",
+      "frames_list_default": "أسود، أبيض، بلوط طبيعي، بلا إطار"
+    },
+    "badge_sale": "تخفيض"
+  },
+  "collections": {
+    "eyebrow": "مجموعة",
+    "all_title": "المجموعات",
+    "filter": "تصفية",
+    "sort_by": "ترتيب حسب",
+    "from": "من",
+    "to": "إلى",
+    "clear_all": "مسح الكل",
+    "remove_filter": "إزالة عامل التصفية",
+    "show_results": "عرض النتائج",
+    "shop_by_colour": "تسوّق حسب اللون",
+    "colours_in": "الألوان في {{ collection }}",
+    "empty": "لا توجد منتجات تطابق عوامل التصفية هذه.",
+    "view_all": "عرض الكل",
+    "placeholder_title": "مجموعتك",
+    "product_count": {
+      "zero": "لا توجد منتجات",
+      "one": "منتج واحد",
+      "two": "منتجان",
+      "few": "{{ count }} منتجات",
+      "many": "{{ count }} منتجًا",
+      "other": "{{ count }} منتج"
+    },
+    "showing": "عرض {{ shown }} من {{ total }}",
+    "load_more": "تحميل المزيد",
+    "show": "العرض",
+    "per_page": "{{ number }} في الصفحة",
+    "works_on_view": {
+      "zero": "لا أعمال معروضة",
+      "one": "عمل واحد معروض",
+      "two": "عملان معروضان",
+      "few": "{{ count }} أعمال معروضة",
+      "many": "{{ count }} عملًا معروضًا",
+      "other": "{{ count }} عمل معروض"
+    }
+  },
+  "cart": {
+    "title": "السلة",
+    "title_with_count": {
+      "zero": "السلة، فارغة",
+      "one": "السلة، منتج واحد",
+      "two": "السلة، منتجان",
+      "few": "السلة، {{ count }} منتجات",
+      "many": "السلة، {{ count }} منتجًا",
+      "other": "السلة، {{ count }} منتج"
+    },
+    "added": "تمت الإضافة إلى سلتك",
+    "empty": "سلتك فارغة",
+    "continue": "متابعة التسوق",
+    "remove": "إزالة",
+    "quantity_for": "كمية {{ title }}",
+    "note": "ملاحظة الطلب",
+    "subtotal": "المجموع الفرعي",
+    "duties_taxes_included": "شامل الرسوم الجمركية والضرائب. تُحسب تكلفة الشحن عند الدفع.",
+    "taxes_included": "شامل الضرائب. تُحسب تكلفة الشحن عند الدفع.",
+    "taxes_at_checkout": "تُحسب الضرائب وتكلفة الشحن عند الدفع.",
+    "checkout": "الدفع",
+    "update": "تحديث السلة",
+    "view": "عرض السلة",
+    "selection": "مختاراتك",
+    "works_count": {
+      "zero": "لا أعمال",
+      "one": "عمل واحد",
+      "two": "عملان",
+      "few": "{{ count }} أعمال",
+      "many": "{{ count }} عملًا",
+      "other": "{{ count }} عمل"
+    },
+    "care_label": "التغليف والعناية",
+    "empty_hint": "لا شيء على الجدار بعد. تصفّح الأعمال وأضف ما يعجبك.",
+    "start_collection": "ابدأ مجموعتك",
+    "new_on_the_wall": "جديد على الجدار",
+    "each": "{{ price }} للقطعة",
+    "note_hint": "إهداء أو رسالة هدية أو ملاحظة عن التأطير"
+  },
+  "sections": {
+    "drop": {
+      "live": "متوفر الآن",
+      "upcoming": "قريبًا",
+      "notify": "سجّل بريدك وسنراسلك عند إطلاق هذه التشكيلة.",
+      "piece": "القطعة",
+      "see_all": "عرض التشكيلة كاملة"
+    },
+    "home": {
+      "view_work": "عرض العمل",
+      "works_by": "أعمال {{ name }}",
+      "view_all_works": "عرض كل الأعمال",
+      "key": "دليل الجدار",
+      "preview_size": "معاينة مقاس الطبعة",
+      "sizes_empty": "أضف مقاسات الطباعة إلى هذا القسم من محرر القالب.",
+      "show_current": "يُعرض الآن",
+      "show_upcoming": "قادم",
+      "show_past": "سابق",
+      "shows_empty": "أضف المعارض إلى هذا القسم من محرر القالب.",
+      "collection_placeholder": "مجموعتك",
+      "works_count": {
+        "zero": "لا توجد أعمال",
+        "one": "عمل واحد",
+        "two": "عملان",
+        "few": "{{ count }} أعمال",
+        "many": "{{ count }} عملًا",
+        "other": "{{ count }} عمل"
+      }
+    }
+  },
+  "newsletter": {
+    "label": "البريد الإلكتروني",
+    "button": "اشترك",
+    "success": "شكرًا لاشتراكك."
+  },
+  "contact": {
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الهاتف",
+    "message": "الرسالة",
+    "send": "إرسال",
+    "success": "شكرًا لتواصلك معنا. سنرد عليك في أقرب وقت ممكن.",
+    "title": "نموذج التواصل",
+    "order": "رقم الطلب",
+    "topic": "الموضوع",
+    "consent": "الموافقة",
+    "consent_yes": "نعم",
+    "consent_default": "أوافق على استخدام بياناتي للرد على هذه الرسالة.",
+    "error_heading": "يرجى مراجعة النموذج:",
+    "required_note": "الحقول المميزة بعلامة * مطلوبة.",
+    "info_label": "طرق أخرى للتواصل معنا",
+    "hours": "ساعات العمل",
+    "address": "العنوان",
+    "commissions": "الأعمال بالطلب",
+    "more_pages": "مساعدة ومعلومات"
+  },
+  "blogs": {
+    "all": "الكل",
+    "tags": "المواضيع",
+    "empty": "لا توجد مقالات بعد.",
+    "comments": {
+      "title": {
+        "zero": "لا توجد تعليقات",
+        "one": "تعليق واحد",
+        "two": "تعليقان",
+        "few": "{{ count }} تعليقات",
+        "many": "{{ count }} تعليقًا",
+        "other": "{{ count }} تعليق"
+      },
+      "leave": "اترك تعليقًا",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "message": "التعليق",
+      "post": "نشر التعليق",
+      "posted": "تم نشر تعليقك.",
+      "moderated": "شكرًا. سيظهر تعليقك بعد الموافقة عليه.",
+      "moderation_note": "تتم مراجعة التعليقات قبل نشرها."
+    },
+    "published": "تاريخ النشر",
+    "author": "بقلم"
+  },
+  "footer": {
+    "credit": "قالب من ZeronKit",
+    "payment_methods": "طرق الدفع",
+    "policies": "السياسات"
+  },
+  "social": {
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "facebook": "Facebook",
+    "pinterest": "Pinterest",
+    "youtube": "YouTube",
+    "snapchat": "Snapchat",
+    "twitter": "X"
+  },
+  "not_found": {
+    "title": "هذه الورقة مفقودة من الكتاب",
+    "text": "ربما يكون الرابط قديمًا أو نُقلت الصفحة. جرّب البحث بدلًا من ذلك.",
+    "collections": "مجموعات شائعة",
+    "work_title": "الورقة 404، مفقودة",
+    "work_medium": "صفحة لم تُجلَّد قط",
+    "work_size": "هوامش مسطّرة بلا صورة",
+    "new_works": "أعمال جديدة"
+  },
+  "password": {
+    "opening_soon": "نفتح قريبًا",
+    "newsletter": "اترك بريدك الإلكتروني لنخبرك عند الافتتاح.",
+    "enter": "الدخول بكلمة المرور",
+    "label": "كلمة المرور",
+    "submit": "دخول",
+    "owner_html": "هل أنت صاحب المتجر؟ <a href=\"{{ link }}\">سجّل الدخول هنا</a>",
+    "powered_by_html": "سيعمل هذا المتجر بواسطة {{ shopify }}"
+  },
+  "gift_card": {
+    "title": "بطاقة هدايا بقيمة {{ value }} من {{ shop }}",
+    "heading": "بطاقة الهدايا الخاصة بك",
+    "initial_value": "القيمة الأصلية {{ value }}",
+    "expired": "منتهية الصلاحية أو معطّلة",
+    "expires_on": "تنتهي في {{ date }}",
+    "code_label": "رمز بطاقة الهدايا",
+    "copy": "نسخ الرمز",
+    "copied": "تم نسخ الرمز",
+    "qr_label": "رمز QR لبطاقة الهدايا هذه",
+    "apple_wallet": "أضف إلى Apple Wallet",
+    "shop": "ابدأ التسوق",
+    "print": "طباعة"
+  },
+  "aw": {
+    "product_recommendations": {
+      "default": {
+        "eyebrow": "قلّب الصفحة",
+        "heading": "أعمال أخرى تستحق الاكتشاف"
+      },
+      "related": {
+        "eyebrow": "قلّب الصفحة",
+        "heading": "أعمال أخرى تستحق الاكتشاف"
+      }
+    },
+    "newsletter": {
+      "default": {
+        "heading": "أضف اسمك إلى السجل",
+        "text_html": "<p>اعرف أولًا بالأعمال والطبعات الجديدة. لا رسائل مزعجة، ويمكنك إلغاء الاشتراك متى شئت.</p>"
+      },
+      "newsletter": {
+        "eyebrow": "السجل",
+        "heading": "أضف اسمك إلى السجل",
+        "text_html": "<p>رسالة قصيرة واحدة عند صدور سلسلة أو إصدار جديد. لا رسائل مزعجة، ويمكنك إلغاء الاشتراك متى شئت.</p>"
+      }
+    },
+    "footer": {
+      "default": {
+        "brand_text_html": "<p>أعمال أصلية وإصدارات موقّعة ومطبوعات أرشيفية، تُصنع وتُؤطّر باليد.</p>",
+        "menu_heading": "المساعدة",
+        "text_heading": "عن المرسم",
+        "text_text_html": "<p>أخبر زوارك من يصنع الأعمال وكيف تُنجز كل قطعة.</p>",
+        "newsletter_heading": "رسائل المرسم",
+        "newsletter_text_html": "<p>إصدارات جديدة ومواعيد المرسم المفتوح، بضع مرات في السنة.</p>"
+      },
+      "footer": {
+        "brand_text_html": "<p>أعمال أصلية وإصدارات موقّعة ومطبوعات أرشيفية، تُصنع وتُؤطّر باليد في بغداد.</p>",
+        "menu_1_heading": "المجموعة",
+        "menu_2_heading": "المرسم",
+        "newsletter_1_heading": "رسائل المرسم",
+        "newsletter_1_text_html": "<p>إصدارات جديدة ومواعيد المرسم المفتوح، بضع مرات في السنة.</p>"
+      }
+    },
+    "home_shows": {
+      "default": {
+        "eyebrow": "حيث عُرضت الأعمال",
+        "heading": "المعارض والملتقيات",
+        "text_html": "<p>شاهد الأعمال عن قرب. ترافق الأعمال الأصلية كل معرض ويمكن حجزها مسبقًا.</p>",
+        "show_date_text": "أول سبت من كل شهر",
+        "show_title": "المرسم المفتوح",
+        "show_venue": "المرسم، بموعد مسبق",
+        "show_city": "بغداد"
+      },
+      "shows": {
+        "eyebrow": "حيث عُرضت الأعمال",
+        "heading": "المعارض والملتقيات",
+        "text_html": "<p>شاهد الأعمال عن قرب. ترافق الأعمال الأصلية كل معرض ويمكن حجزها مسبقًا.</p>",
+        "show_1_date_text": "من 4 ديسمبر 2026 إلى 31 يناير 2027",
+        "show_1_title": "صور لها هامش",
+        "show_1_venue": "صالة المرسم، الطابق الأرضي",
+        "show_1_city": "بغداد",
+        "show_2_date_text": "من 12 إلى 15 مارس 2027",
+        "show_2_title": "ملتقى الأعمال على الورق",
+        "show_2_venue": "القاعة B، الجناح 14",
+        "show_2_city": "دبي",
+        "show_3_date_text": "أول سبت من كل شهر",
+        "show_3_title": "المرسم المفتوح",
+        "show_3_venue": "المرسم، بموعد مسبق",
+        "show_3_city": "بغداد",
+        "show_4_date_text": "سبتمبر إلى أكتوبر 2026",
+        "show_4_title": "الصفحة المرسومة",
+        "show_4_venue": "معرض جماعي",
+        "show_4_city": "عمّان"
+      }
+    },
+    "home_artist": {
+      "default": {
+        "eyebrow": "الرسامون",
+        "role": "رسام وفنان طباعة",
+        "bio_html": "<p>أخبر زوارك من يصنع الأعمال وأين يقع المرسم وكيف تُنجز كل قطعة.</p>",
+        "quote": "تحتاج الصورة إلى هامش وعنوان وإطار جيد.",
+        "caption": "في المرسم",
+        "fact_label": "التقنية",
+        "fact_value": "زيت وغواش وحبر"
+      },
+      "artist": {
+        "eyebrow": "الرسامون",
+        "role": "مجموعة فنية في مرسم ببغداد",
+        "bio_html": "<p>نحن مجموعة صغيرة من الرسامين وفناني الطباعة نتشارك مرسمًا واحدًا في بغداد. نرسم الأعمال الأصلية، ونطبع كل إصدار بأنفسنا على ورق قطني، ويُصنع كل إطار باليد على بعد شارعين منا.</p>",
+        "quote": "تحتاج الصورة إلى هامش وعنوان وإطار جيد، وعندها تعيش على الجدار عمرًا كاملًا.",
+        "caption": "في المرسم",
+        "fact_1_label": "التقنية",
+        "fact_1_value": "زيت وغواش وحبر",
+        "fact_2_label": "المرسم",
+        "fact_2_value": "بغداد، منذ 2014",
+        "fact_3_label": "الإصدارات",
+        "fact_3_value": "موقّعة ومرقّمة باليد"
+      }
+    },
+    "colour_story": {
+      "default": {
+        "eyebrow": "حسب اللون",
+        "heading": "اعثر على عمل يناسب غرفتك",
+        "palette_name": "أصباغ الأرض",
+        "palette_note": "المغرة والسيينا والطين"
+      },
+      "palettes": {
+        "eyebrow": "حسب اللون",
+        "heading": "اعثر على عمل يناسب غرفتك",
+        "palette_1_name": "اللازورد والنيلي",
+        "palette_1_note": "الأزرق البروسي والنيلي وبياض الورق",
+        "palette_2_name": "أصباغ الأرض",
+        "palette_2_note": "المغرة والسيينا والطين",
+        "palette_3_name": "الحبر والجرافيت",
+        "palette_3_note": "الأسود والرمادي والورق العاري"
+      }
+    },
+    "contact_form": {
+      "default": {
+        "eyebrow": "المراسلة",
+        "heading": "اكتب إلى المرسم",
+        "intro_html": "<p>لديك سؤال عن طلب أو مقاس مطبوعة أو إطار أو عمل بالتكليف؟ أرسل إلينا رسالة وسنرد عليك بالبريد الإلكتروني.</p>",
+        "button_label": "أرسل الرسالة",
+        "success_message": "شكرًا على رسالتك. سنرد عليك خلال يوم عمل واحد.",
+        "info_commissions_html": "<p>نقبل الأعمال بالتكليف. أخبرنا بالمقاس والتقنية والموعد الذي تحتاجه، وسنرسل إليك عرض سعر.</p>",
+        "info_hours_html": "<p>من السبت إلى الخميس، من 10:00 إلى 18:00</p>",
+        "name_label": "الاسم",
+        "email_label": "البريد الإلكتروني",
+        "phone_label": "رقم الهاتف",
+        "order_label": "رقم الطلب",
+        "order_placeholder": "#1001",
+        "topic_label": "الموضوع",
+        "topic_options": "طلب، مقاس المطبوعة، الإطار، عمل بالتكليف، موضوع آخر",
+        "topic_placeholder": "اختر موضوعًا",
+        "message_label": "الرسالة",
+        "consent_text_html": "أوافق على استخدام بياناتي للرد على هذه الرسالة."
+      },
+      "form": {
+        "eyebrow": "المراسلة",
+        "heading": "اكتب إلى المرسم",
+        "button_label": "أرسل الرسالة",
+        "info_hours_html": "<p>من السبت إلى الخميس، من 10:00 إلى 18:00 بتوقيت بغداد</p>",
+        "name_label": "الاسم",
+        "email_label": "البريد الإلكتروني",
+        "topic_label": "الموضوع",
+        "topic_placeholder": "اختر موضوعًا",
+        "topic_options": "طلب، مقاس المطبوعة، الإطار، عمل بالتكليف، موضوع آخر",
+        "order_label": "رقم الطلب",
+        "order_placeholder": "#1001",
+        "message_label": "الرسالة"
+      }
+    },
+    "main_product": {
+      "default": {
+        "text_text_html": "لديك سؤال عن عمل ما؟ راسلنا قبل أن تطلب.",
+        "frame_options_heading": "الإطار",
+        "frame_options_note": "تُصنع الإطارات باليد حسب الطلب، مع حافة بيضاء ولوح أكريليك شفاف.",
+        "artwork_details_heading": "عن العمل",
+        "artist_heading": "الفنان",
+        "collector_notes_heading": "ملاحظات للمقتني",
+        "collector_notes_content_html": "<p>مطبوع على ورق قطني أرشيفي بأحبار صبغية. أبقه بعيدًا عن ضوء الشمس المباشر.</p>",
+        "collector_notes_shipping_format": "يُشحن مسطّحًا في صندوق أرشيفي متين",
+        "collapsible_heading": "الورق والأحبار والعناية",
+        "complementary_heading": "ينسجم مع"
+      },
+      "main": {
+        "frames_heading": "الإطار",
+        "frames_note": "تُصنع الإطارات باليد حسب الطلب، مع حافة بيضاء ولوح أكريليك شفاف.",
+        "details_heading": "عن العمل",
+        "notes_heading": "ملاحظات للمقتني",
+        "notes_shipping_format": "يُشحن مسطّحًا في مغلف من الورق المقوّى",
+        "care_heading": "الورق والأحبار والعناية",
+        "shipping_heading": "الشحن والإرجاع",
+        "complementary_heading": "ينسجم مع"
+      }
+    },
+    "collection_list": {
+      "default": {
+        "heading": "فصول المجموعة"
+      },
+      "mediums": {
+        "eyebrow": "المحتويات",
+        "heading": "فصول المجموعة"
+      }
+    },
+    "home_salon_wall": {
+      "default": {
+        "eyebrow": "جدار المعرض",
+        "heading": "كل الأعمال على جدار واحد",
+        "text_html": "<p>لكل عمل رقم ورقة. ابحث عنه في الدليل لتعرف عنوانه وسعره.</p>"
+      },
+      "salon": {
+        "eyebrow": "جدار المعرض",
+        "heading": "كل الأعمال على جدار واحد",
+        "text_html": "<p>لكل عمل رقم ورقة. ابحث عنه في الدليل لتعرف عنوانه وسعره.</p>"
+      }
+    },
+    "featured_product": {
+      "default": {
+        "eyebrow": "عمل الأسبوع"
+      },
+      "spotlight": {
+        "eyebrow": "عمل الأسبوع"
+      }
+    },
+    "main_cart": {
+      "default": {
+        "heading": "الأعمال التي اخترتها",
+        "care_heading": "التغليف والعناية",
+        "care_note_html": "<p>تُشحن المطبوعات غير المؤطّرة مسطّحة بين ورق خالٍ من الأحماض، والأعمال المؤطّرة في صندوق مبطّن مع واقيات للزوايا. كل شحنة متتبَّعة ومؤمَّن عليها.</p>",
+        "suggest_heading": "ابدأ مجموعتك"
+      }
+    },
+    "hero": {
+      "default": {
+        "frame_label": "الورقة 1"
+      }
+    },
+    "artist_bio": {
+      "default": {
+        "heading": "عن الفنان",
+        "bio_html": "<p>كل عمل في المتجر يُصنع بأعداد قليلة ويُوقَّع باليد.</p>"
+      },
+      "artist": {
+        "heading": "عن الفنان"
+      }
+    },
+    "main_list_collections": {
+      "default": {
+        "eyebrow": "المحتويات",
+        "heading": "المجموعات"
+      }
+    },
+    "home_exhibition": {
+      "default": {
+        "eyebrow": "الورقة الأولى",
+        "heading": "صور لها هامش",
+        "dates": "أعمال أصلية وإصدارات جديدة، شتاء 2026",
+        "text_html": "<p>لوحات أصلية وإصدارات موقّعة ومطبوعات أرشيفية، كل منها مؤطّر كأنه صفحة من مخطوطة.</p>",
+        "button_label": "افتح المجموعة",
+        "second_button_label": "اقرأ المحتويات",
+        "plate": "الورقة 1",
+        "year": "2026",
+        "medium": "زيت على قماش",
+        "dimensions": "90 × 120 سم"
+      },
+      "exhibition": {
+        "eyebrow": "الورقة الأولى",
+        "heading": "صور لها هامش",
+        "dates": "أعمال أصلية وإصدارات جديدة، شتاء 2026",
+        "text_html": "<p>لوحات أصلية وإصدارات موقّعة ومطبوعات أرشيفية من مرسم صغير في بغداد، كل منها مؤطّر كأنه صفحة من المقامات.</p>",
+        "button_label": "افتح المجموعة",
+        "second_button_label": "اقرأ المحتويات",
+        "plate": "الورقة 1",
+        "year": "2025",
+        "medium": "زيت على قماش",
+        "dimensions": "90 × 120 سم"
+      }
+    },
+    "main_collection": {
+      "default": {
+        "eyebrow": "فصل"
+      }
+    },
+    "header": {
+      "default": {
+        "navigator_label": "الفهرس"
+      },
+      "header": {
+        "navigator_label": "الفهرس"
+      }
+    },
+    "main_blog": {
+      "default": {
+        "eyebrow": "ملاحظات من المرسم"
+      }
+    },
+    "featured_collection": {
+      "default": {
+        "heading": "أعمال جديدة"
+      },
+      "new_works": {
+        "eyebrow": "أُضيف حديثًا",
+        "heading": "أعمال جديدة"
+      }
+    },
+    "home_print_sizes": {
+      "default": {
+        "eyebrow": "مطبعة المرسم",
+        "heading": "كل المقاسات مرسومة بنسبها الحقيقية",
+        "text_html": "<p>تُطبع كل نسخة على ورق قطني بوزن 310 غرامات مع حافة بيضاء للتأطير. اختر مقاسًا لتراه مقارنةً بالمقاسات الأخرى.</p>",
+        "scale_note": "الخطوط مرسومة بنسبها الحقيقية مقارنةً بأكبر مقاس.",
+        "button_label": "تسوّق كل المطبوعات",
+        "size_name": "A3",
+        "size_price_text": "ابتداءً من 70 دولارًا"
+      },
+      "sizes": {
+        "eyebrow": "مطبعة المرسم",
+        "heading": "كل المقاسات مرسومة بنسبها الحقيقية",
+        "text_html": "<p>تُطبع كل نسخة حسب الطلب على ورق قطني بوزن 310 غرامات مع حافة بيضاء للتأطير. اختر مقاسًا لتراه مقارنةً بالمقاسات الأخرى.</p>",
+        "scale_note": "الخطوط مرسومة بنسبها الحقيقية مقارنةً بأكبر مقاس.",
+        "button_label": "تسوّق كل المطبوعات",
+        "s1_name": "A4",
+        "s1_price_text": "ابتداءً من 45 دولارًا",
+        "s1_note": "مكتب أو رف أو جدار ضيق",
+        "s2_name": "A3",
+        "s2_price_text": "ابتداءً من 70 دولارًا",
+        "s2_note": "المقاس الأكثر طلبًا",
+        "s3_name": "A2",
+        "s3_price_text": "ابتداءً من 110 دولارات",
+        "s3_note": "فوق أريكة أو سرير",
+        "s4_name": "50 × 70",
+        "s4_price_text": "ابتداءً من 290 دولارًا",
+        "s4_note": "إصدار محدود، موقّع ومرقّم"
+      }
+    },
+    "drop": {
+      "default": {
+        "heading": "أُضيف حديثًا",
+        "text_html": "<p>أحدث الأعمال، مرتبة بحسب خروجها من المرسم.</p>"
+      }
+    },
+    "announcement": {
+      "default": {
+        "message_text_html": "إرجاع مجاني خلال 30 يومًا للأعمال غير المؤطّرة"
+      },
+      "announcement": {
+        "message_1_text_html": "مطبوعات أرشيفية تُطبع حسب الطلب في مرسمنا ببغداد",
+        "message_2_text_html": "توصيل مجاني داخل {{ country }} للطلبات بقيمة {{ amount }} أو أكثر",
+        "message_3_text_html": "جديد: خمسة إصدارات محدودة موقّعة باليد"
+      }
+    },
+    "main_search": {
+      "default": {
+        "heading": "ابحث في الفهرس",
+        "intro": "ابحث عن عنوان أو لون أو تقنية أو مقاس."
+      }
+    }
+  },
+  "aw_ui": {
+    "running_head": "أعمال أصلية وإصدارات موقّعة ومطبوعات أرشيفية",
+    "colophon_place": "رُسم وطُبع وأُطّر في بغداد، {{ year }}",
+    "search_popular": "لازوردي، مغرة، حبر، مطبوعات مؤطّرة، إصدارات محدودة",
+    "stock_title": "التوفر والتوصيل",
+    "stock_in": "متوفر وجاهز للخروج من المرسم",
+    "stock_low": "بقي {{ count }} فقط في المخزون",
+    "stock_out": "نفدت الكمية",
+    "ship_original": "يُشحن خلال 3 أيام عمل مع تأمين كامل",
+    "ship_framed": "يُؤطّر باليد ويغادر المرسم خلال 5 أيام عمل تقريبًا",
+    "ship_print": "يُطبع حسب الطلب ويغادر المرسم خلال 2 إلى 4 أيام عمل",
+    "letter_salute": "إلى المرسم في بغداد،",
+    "tags": {
+      "guides": "أدلة",
+      "sizing": "المقاسات",
+      "framing": "التأطير",
+      "gallery_wall": "جدار المعرض",
+      "care": "العناية",
+      "works_on_paper": "أعمال على الورق",
+      "studio": "المرسم",
+      "history": "تاريخ"
+    },
+    "meta": {
+      "shop": "{{ shop }}: لوحات أصلية وإصدارات محدودة موقّعة ومطبوعات أرشيفية، نصنعها ونؤطّرها ونشحنها من مرسمنا.",
+      "collections": "تصفّح كل مجموعات {{ shop }}: أعمال أصلية وإصدارات محدودة ومطبوعات أرشيفية وأعمال مرتبة حسب اللون.",
+      "blog": "{{ blog }} من {{ shop }}: ملاحظات من المرسم عن مقاسات المطبوعات والتأطير والتعليق والعناية بالأعمال الفنية.",
+      "search": "ابحث في أعمال {{ shop }} ومجموعاته ومدوّنته.",
+      "search_results": "أعمال ومقالات في {{ shop }} تطابق «{{ terms }}».",
+      "cart": "اختياراتك في {{ shop }}. راجع الأعمال في سلتك ثم انتقل إلى الدفع.",
+      "not_found": "لم نجد هذه الصفحة في {{ shop }}. ابحث في الأعمال أو عُد إلى البداية.",
+      "policy": "{{ title }} للطلبات من {{ shop }}."
+    },
+    "free_note_home_html": "توصيل مجاني داخل {{ country }} للطلبات بقيمة {{ amount }} أو أكثر، مع التتبع والتأمين. <a href=\"{{ url }}\">الشحن والإرجاع</a>",
+    "free_note_all_html": "توصيل مجاني للطلبات بقيمة {{ amount }} أو أكثر، مع التتبع والتأمين. <a href=\"{{ url }}\">الشحن والإرجاع</a>",
+    "delivery_note_plain_html": "مع التتبع والتأمين. تظهر تكلفة التوصيل إلى عنوانك عند الدفع. <a href=\"{{ url }}\">الشحن والإرجاع</a>",
+    "free_left_home_html": "أضف <strong>{{ amount }}</strong> إلى سلتك لتحصل على توصيل مجاني داخل {{ country }}",
+    "free_left_all_html": "أضف <strong>{{ amount }}</strong> إلى سلتك لتحصل على توصيل مجاني",
+    "free_done_home": "طلبك يشمل التوصيل المجاني داخل {{ country }}",
+    "free_done_all": "طلبك يشمل التوصيل المجاني"
+  },
+  "layout": {
+    "wall": {
+      "plate": "اللوحة {{ number }}",
+      "acquire": "اقتنِ",
+      "choose_size": "اختر المقاس",
+      "choose_amount": "اختر القيمة",
+      "index_of_works": "فهرس الأعمال",
+      "previous_wall": "الجدار السابق",
+      "next_wall": "الجدار التالي",
+      "wall_of": "الجدار {{ number }} من {{ total }}"
+    },
+    "room": {
+      "read_more": "المزيد عن العمل",
+      "about_work": "عن العمل"
+    },
+    "contents": {
+      "plate": "اللوحة",
+      "open_chapter": "افتح الفصل"
+    },
+    "spread": {
+      "all": "كل {{ collection }}"
+    },
+    "invoice": {
+      "caption": "الأعمال في هذه الفاتورة",
+      "work": "العمل",
+      "edition": "الإصدار",
+      "size_frame": "المقاس والإطار",
+      "qty": "الكمية",
+      "price": "السعر",
+      "open_edition": "إصدار مفتوح",
+      "draft": "فاتورة (مسودة)",
+      "view_full": "عرض الفاتورة كاملة",
+      "empty": "لا شيء في الفاتورة بعد"
+    },
+    "register": {
+      "before": "أضف اسمك إلى السجل",
+      "after": "لتصلك الإصدارات الجديدة.",
+      "placeholder": "بريدك الإلكتروني",
+      "sign": "وقّع"
+    },
+    "index": {
+      "title": "الفهرس",
+      "placeholder": "ابحث عن عمل أو فنان أو لون",
+      "frequent": "مداخل متكررة",
+      "look_up": "ابحث",
+      "see_also": "انظر أيضًا",
+      "works": "الأعمال",
+      "collections": "المجموعات",
+      "journal": "اليوميات",
+      "pages": "الصفحات",
+      "collection": "مجموعة",
+      "page": "صفحة",
+      "heading": "الفهرس: «{{ terms }}»",
+      "entries": {
+        "zero": "لا مداخل في الفهرس",
+        "one": "مدخل واحد في الفهرس",
+        "two": "مدخلان في الفهرس",
+        "few": "{{ count }} مداخل في الفهرس",
+        "many": "{{ count }} مدخلًا في الفهرس",
+        "other": "{{ count }} مدخل في الفهرس"
+      },
+      "no_entry": "لا مدخل لـ«{{ terms }}»"
+    },
+    "letter": {
+      "closing": "مع الشكر،"
+    },
+    "folio": {
+      "folio": "ورقة",
+      "read": "اقرأ"
+    },
+    "ms": {
+      "back": "العودة إلى {{ blog }}"
+    },
+    "missing": {
+      "continue": "تابع إلى المجموعة"
+    },
+    "colophon": {
+      "nav": "صفحات الاستوديو",
+      "join": "انضمّ إلى السجل"
+    }
+  }
+}

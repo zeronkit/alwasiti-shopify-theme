@@ -1,0 +1,59 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  One work of a catalogue spread: the picture in its own proportion (never cropped), top aligned,
+  and a long catalogue caption under it: plate number, title, year, medium, edition, size, price, Add to cart.
+  Params: product, plate (number), heading ('h2' | 'h3', default h3), id_prefix (unique per section), sizes
+{%- endcomment -%}
+{%- liquid
+  assign heading = heading | default: 'h3'
+  assign image = product.featured_media.preview_image
+  assign variant = product.selected_or_first_available_variant
+  assign medium = product.metafields.alwasiti.medium.value | default: product.type
+  assign year = product.metafields.alwasiti.year.value
+  assign edition_size = product.metafields.alwasiti.edition_size.value | default: 0 | plus: 0
+  capture size_text
+    render 'artwork-dimensions', product: product, variant: variant
+  endcapture
+  assign size_text = size_text | strip
+  assign title_id = id_prefix | append: '-' | append: product.id
+  assign form_id = title_id | append: '-form'
+  assign spread_sizes = sizes | default: '(min-width: 750px) 44vw, 92vw'
+-%}
+<article class="aw-folio" aria-labelledby="{{ title_id }}">
+  <a class="aw-folio__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true" style="--r: {% if image %}{{ image.aspect_ratio }}{% else %}0.8{% endif %};">
+    {%- if image -%}
+      {% render 'image', image: image, sizes: spread_sizes, max: 1600, alt: '' %}
+    {%- else -%}
+      {{ 'product-2' | placeholder_svg_tag: 'gs-placeholder' }}
+    {%- endif -%}
+  </a>
+  <div class="aw-folio__caption">
+    <p class="aw-folio__plate"><span aria-hidden="true">{{ 'layout.contents.plate' | t }} <span class="aw-roman" style="--n: {{ plate | default: 1 }};"></span></span><span class="gs-visually-hidden">{{ 'layout.wall.plate' | t: number: plate }}</span></p>
+    <{{ heading }} class="aw-folio__title" id="{{ title_id }}"><a href="{{ product.url }}">{{ product.title | escape }}</a>{% if year != blank %}<span class="aw-folio__year">, {{ year | escape }}</span>{% endif %}</{{ heading }}>
+    <dl class="aw-folio__facts">
+      {%- if medium != blank and product.gift_card? == false -%}<div><dt>{{ 'products.art.medium' | t }}</dt><dd>{{ medium | escape }}</dd></div>{%- endif -%}
+      {%- if edition_size > 0 -%}
+        <div><dt>{{ 'products.art.edition' | t }}</dt><dd>{{ 'products.art.edition_of' | t: size: edition_size }}</dd></div>
+      {%- elsif product.metafields.alwasiti.unique.value -%}
+        <div><dt>{{ 'products.art.edition' | t }}</dt><dd>{{ 'products.art.unique' | t }}</dd></div>
+      {%- endif -%}
+      {%- if size_text != blank -%}<div><dt>{{ 'products.art.size' | t }}</dt><dd>{{ size_text }}</dd></div>{%- endif -%}
+    </dl>
+    <div class="aw-folio__buy">
+      {% render 'price', product: product %}
+      {%- if product.available and product.has_only_default_variant and product.gift_card? == false -%}
+        <gs-product-form>
+          {%- form 'product', product, id: form_id, novalidate: 'novalidate' -%}
+            <input type="hidden" name="id" value="{{ variant.id }}">
+            <button type="submit" class="gs-button gs-button--primary aw-folio__add" aria-describedby="{{ title_id }}">{{ 'products.add_to_cart' | t }}</button>
+            <p class="aw-work__error" role="alert" data-gs-error hidden></p>
+          {%- endform -%}
+        </gs-product-form>
+      {%- elsif product.available -%}
+        <a class="gs-button gs-button--ghost aw-folio__add" href="{{ product.url }}" aria-describedby="{{ title_id }}">{{ 'layout.wall.choose_size' | t }}</a>
+      {%- else -%}
+        <p class="aw-folio__out">{{ 'products.sold_out' | t }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

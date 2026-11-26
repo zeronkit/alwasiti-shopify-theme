@@ -1,0 +1,22 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Outputs the artwork size as text, for example "50 x 70 cm".
+  Order: variant metafield alwasiti.dimensions, product metafield alwasiti.dimensions,
+  then the value of the size option ("30 x 40 cm", "A3"). Outputs nothing when unknown.
+  Params: product, variant
+{%- endcomment -%}
+{%- liquid
+  assign dims = variant.metafields.alwasiti.dimensions.value | default: product.metafields.alwasiti.dimensions.value
+  if dims == blank
+    assign locale_size_names = 'products.option_names.size' | t
+    assign size_names = settings.size_option_names | append: ',' | append: locale_size_names | downcase | replace: ', ', ',' | split: ','
+    for option in product.options
+      assign option_name = option | downcase | strip
+      if size_names contains option_name
+        assign dims = variant.options[forloop.index0]
+        break
+      endif
+    endfor
+  endif
+  echo dims | strip | escape
+-%}
