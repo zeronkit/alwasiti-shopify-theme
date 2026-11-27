@@ -248,12 +248,14 @@ label.gs-frametile:hover { border-color: var(--gs-text); }
    under it, a three-part wall label across the page, then one reading column.
    ========================================================================== */
 .aw-room__grid { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); }
-.aw-room__wall { margin-inline: calc(var(--gs-gutter) * -1); padding: clamp(2rem, 6vw, 5.5rem) var(--gs-gutter) clamp(1.5rem, 3vw, 2.5rem); background: var(--gs-wall); border-block-end: 1px solid var(--gs-line); }
+/* Round 4: the wall starts right under the header and the work hangs near its top, so the picture and the title show sooner. */
+.gs-pdp.gs-section.aw-room { padding-block-start: 0; }
+.aw-room__wall { margin-inline: calc(var(--gs-gutter) * -1); padding: clamp(1rem, 2.5vw, 2rem) var(--gs-gutter) clamp(1.5rem, 3vw, 2.5rem); background: var(--gs-wall); border-block-end: 1px solid var(--gs-line); }
 .aw-room .gs-gallery { padding: 0; margin: 0; }
 .aw-room .gs-gallery__sheet { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem; margin: 0; padding: 0; overflow: visible; }
 .aw-room .gs-gallery__frame { flex: none; }
 .aw-room .gs-gallery__frame:nth-child(1 of :not([hidden], .aw-room__tool)) { flex-basis: 100%; margin-block-end: clamp(1.25rem, 3vw, 2.5rem); }
-.aw-room .gs-gallery__frame:nth-child(1 of :not([hidden], .aw-room__tool)) .gs-gallery__media--image img { max-block-size: min(72vh, 48rem); }
+.aw-room .gs-gallery__frame:nth-child(1 of :not([hidden], .aw-room__tool)) .gs-gallery__media--image img { max-block-size: min(62vh, 44rem); }
 .aw-room .gs-gallery__frame:not(:nth-child(1 of :not([hidden], .aw-room__tool))) .gs-gallery__media--image img { max-block-size: 5.75rem; padding: 0.35rem; outline: 0; }
 .aw-room .gs-gallery__frame:not(:nth-child(1 of :not([hidden], .aw-room__tool))) .gs-gallery__caption { display: none; }
 .aw-room .gs-gallery__frame:not(:nth-child(1 of :not([hidden], .aw-room__tool))) .gs-gallery__zoom { min-block-size: 2.75rem; min-inline-size: 2.75rem; }

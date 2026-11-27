@@ -66,6 +66,8 @@
 .aw-work__title { font-family: var(--gs-font-heading); font-weight: var(--gs-font-heading-weight); font-style: italic; font-size: 1.2rem; line-height: 1.2; }
 :lang(ar) .aw-work__title, :lang(ar) .aw-work__plate { font-style: normal; }
 .aw-work__title a { text-decoration: none; }
+/* 44 px tap area on the title without moving the label: padding taken back by a negative margin. */
+.aw-work__title a { display: inline-block; padding-block: 0.7rem; margin-block: -0.7rem; min-inline-size: 2.75rem; }
 .aw-work__title a:hover { text-decoration: underline; text-decoration-color: var(--aw-gold); }
 .aw-work__medium, .aw-work__size { color: var(--gs-muted); }
 .aw-work__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; margin-block-start: 0.35rem; padding-block-start: 0.35rem; border-block-start: 1px solid var(--gs-line); }

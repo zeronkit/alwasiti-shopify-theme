@@ -7,7 +7,7 @@
 <p align="center">
 <a href="docs/guide.md"><img alt="Read the guide in English" src="https://img.shields.io/badge/Guide-English-1F3A6B?style=for-the-badge"></a>
 <a href="docs/guide-ar.md"><img alt="Read the guide in Arabic" src="https://img.shields.io/badge/Guide-Arabic-1F3A6B?style=for-the-badge"></a>
-<a href="https://zeronkit.com/downloads/alwasiti-1.0.0.zip"><img alt="Download Alwasiti" src="https://img.shields.io/badge/Download-alwasiti--1.0.0.zip-A3321C?style=for-the-badge"></a>
+<a href="https://zeronkit.com/downloads/alwasiti-1.0.1.zip"><img alt="Download Alwasiti" src="https://img.shields.io/badge/Download-alwasiti--1.0.1.zip-A3321C?style=for-the-badge"></a>
 </p>
 
 <table><tr><td valign="top" width="50%">
@@ -70,7 +70,11 @@ Yahya ibn Mahmud al-Wasiti copied and painted the Maqamat of al-Hariri in Baghda
 
 ## Download
 
-- Latest version: [alwasiti-1.0.0.zip](https://zeronkit.com/downloads/alwasiti-1.0.0.zip).
+Version 1.0.1. See the [changelog](CHANGELOG.md) for what changed and what to do after updating.
+
+- Latest version: [alwasiti-1.0.1.zip](https://zeronkit.com/downloads/alwasiti-1.0.1.zip) from zeronkit.com, or the same file attached to the [v1.0.1 release](https://github.com/zeronkit/alwasiti-shopify-theme/releases/tag/v1.0.1) on GitHub ([direct link](https://github.com/zeronkit/alwasiti-shopify-theme/releases/latest/download/alwasiti-1.0.1.zip)).
+- Guide: [zeronkit.com/alwasiti-guide](https://zeronkit.com/alwasiti-guide/) (English) and [zeronkit.com/alwasiti-guide-ar](https://zeronkit.com/alwasiti-guide-ar/) (Arabic).
+- What changed: [CHANGELOG.md](CHANGELOG.md) (English and Arabic).
 - In Shopify admin: `Online Store` > `Themes` > `Add theme` > `Upload zip file`.
 
 ## What it does for an art or print shop

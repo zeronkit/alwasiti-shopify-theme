@@ -1,0 +1,108 @@
+{%- comment -%} Alwasiti theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Structured data for lists and journal posts.
+  kind 'collection': CollectionPage with an ItemList of the works shown on this page. Params: collection, offset
+  kind 'blog': Blog with the posts shown on this page. Params: blog
+  kind 'article': BlogPosting with author, dates and picture. Params: article, blog
+{%- endcomment -%}
+{%- assign aw_origin = request.origin -%}
+{%- capture aw_publisher -%}
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    "url": {{ aw_origin | append: routes.root_url | json }}
+    {%- if settings.logo_social != blank -%},
+      "logo": { "@type": "ImageObject", "url": {{ settings.logo_social | image_url: width: 600 | prepend: 'https:' | json }} }
+    {%- endif %}
+  }
+{%- endcapture -%}
+{%- case kind -%}
+  {%- when 'collection' -%}
+    {%- assign aw_offset = offset | default: 0 -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": {{ collection.title | json }},
+        "url": {{ aw_origin | append: collection.url | json }}
+        {%- if collection.description != blank -%},
+          "description": {{ collection.description | strip_html | strip_newlines | truncate: 300 | json }}
+        {%- endif -%}
+        {%- if collection.featured_image -%},
+          "image": {{ collection.featured_image | image_url: width: 1200 | prepend: 'https:' | json }}
+        {%- endif -%},
+        "mainEntity": {
+          "@type": "ItemList",
+          "numberOfItems": {{ collection.products.size }},
+          "itemListElement": [
+            {%- for item in collection.products -%}
+              {
+                "@type": "ListItem",
+                "position": {{ aw_offset | plus: forloop.index }},
+                "url": {{ aw_origin | append: item.url | json }},
+                "name": {{ item.title | json }}
+                {%- if item.featured_media -%},
+                  "image": {{ item.featured_media | image_url: width: 800 | prepend: 'https:' | json }}
+                {%- endif %}
+              }{%- unless forloop.last -%},{%- endunless -%}
+            {%- endfor -%}
+          ]
+        }
+      }
+    </script>
+  {%- when 'blog' -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": {{ blog.title | json }},
+        "url": {{ aw_origin | append: blog.url | json }},
+        {{ aw_publisher }},
+        "blogPost": [
+          {%- for post in blog.articles -%}
+            {
+              "@type": "BlogPosting",
+              "headline": {{ post.title | json }},
+              "url": {{ aw_origin | append: post.url | json }},
+              "datePublished": {{ post.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+              "author": { "@type": "Person", "name": {{ post.author | default: shop.name | json }} }
+              {%- if post.image -%},
+                "image": {{ post.image | image_url: width: 1200 | prepend: 'https:' | json }}
+              {%- endif %}
+            }{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- when 'article' -%}
+    {%- liquid
+      assign aw_desc = article.excerpt | default: article.content | strip_html | strip_newlines | truncate: 300
+      assign aw_modified = article.updated_at | default: article.published_at
+    -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": {{ article.title | truncate: 110 | json }},
+        "url": {{ aw_origin | append: article.url | json }},
+        "mainEntityOfPage": { "@type": "WebPage", "@id": {{ aw_origin | append: article.url | json }} },
+        "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+        "dateModified": {{ aw_modified | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+        "author": { "@type": "Person", "name": {{ article.author | default: shop.name | json }} },
+        "description": {{ aw_desc | json }},
+        {%- if article.image -%}
+          "image": {
+            "@type": "ImageObject",
+            "url": {{ article.image | image_url: width: 1200 | prepend: 'https:' | json }},
+            "width": 1200,
+            "height": {{ 1200 | divided_by: article.image.aspect_ratio | round }}
+          },
+        {%- endif -%}
+        {%- if article.tags.size > 0 -%}
+          "keywords": {{ article.tags | join: ', ' | json }},
+        {%- endif -%}
+        "isPartOf": { "@type": "Blog", "name": {{ blog.title | json }}, "url": {{ aw_origin | append: blog.url | json }} },
+        {{ aw_publisher }}
+      }
+    </script>
+{%- endcase -%}

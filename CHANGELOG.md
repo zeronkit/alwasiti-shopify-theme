@@ -1,5 +1,61 @@
 # Changelog
 
+## 1.0.1 (26 November 2026)
+
+A small update after the owner's review of the Alwasiti demo store on 26 November 2026. Nothing in the design changes.
+
+### Added
+
+- **Favicon and home screen icon.** The **Brand > Favicon** setting is now written as a 32 px browser icon and a 180 px apple-touch-icon (also on the password page). Reason: phones showed a blank or generic icon when the store was saved to the home screen.
+- **Brand > Default share image** (new setting, 1200 x 630 px). Every page now has a share picture (og:image and twitter:image): the page's own image for products, collections and journal posts, else the default share image, else the brand logo. Reason: links to the home page, About, Contact, FAQ, policies and the journal had no picture when shared.
+- **Structured data:** collection pages describe themselves as a CollectionPage with a list of the works shown, the journal as a Blog with its posts, and each post as a BlogPosting with author, dates and picture. Product, BreadcrumbList, Organization and WebSite data stay as before. Reason: search engines had no description of lists and posts.
+
+### Changed
+
+- **Product page:** the wall now starts right under the header and the work hangs near its top, and the main picture is at most 62% of the screen height. Reason: there was a large empty area above the frame, so the work and its title showed late on desktop and phones. The gallery look stays.
+- **Option names and values** (Size, Frame) are kept apart by a small gold diamond and a real separator, and the value is isolated for right to left. Reason: in Arabic the name and value read as one word ("المقاسA4").
+
+### Fixed
+
+- Phones: work titles under the pictures on collection and search pages have a 44 px tap area (they were 27 px tall); the label does not move.
+
+### Updating from 1.0.0
+
+1. In Online Store > Themes, duplicate your current Alwasiti theme as a backup.
+2. Upload the new zip (Add theme > Upload zip file). It arrives unpublished.
+3. Copy your settings into the new copy (or use Customize > Theme actions to compare). In **Theme settings > Brand**, choose a **Favicon** (a square image, at least 180 x 180 px) and a **Default share image** (1200 x 630 px).
+4. Check a product page in every language, then publish.
+
+---
+
+## التحديث 1.0.1 (26 نوفمبر 2026)
+
+تحديث صغير بعد مراجعة صاحب المتجر لمتجر الواسطي التجريبي في 26 نوفمبر 2026. التصميم لم يتغير.
+
+### أُضيف
+
+- **أيقونة الموقع وأيقونة الشاشة الرئيسية.** إعداد **العلامة > أيقونة الموقع** يظهر الآن أيقونةً للمتصفح بمقاس 32 بكسل وأيقونةً للشاشة الرئيسية في الهواتف بمقاس 180 بكسل (وفي صفحة كلمة المرور أيضًا).
+- **العلامة > صورة المشاركة الافتراضية** (إعداد جديد، 1200 × 630 بكسل). لكل صفحة الآن صورة عند المشاركة: صورة الصفحة نفسها للمنتجات والمجموعات والمقالات، وإلا صورة المشاركة الافتراضية، وإلا شعار العلامة. السبب: روابط الرئيسية وصفحة من نحن والتواصل والأسئلة الشائعة والسياسات والمجلة كانت تُشارك بلا صورة.
+- **البيانات المنظمة:** صفحات المجموعات تصف نفسها بقائمة الأعمال المعروضة، والمجلة بمقالاتها، وكل مقال بكاتبه وتاريخه وصورته. بيانات المنتج ومسار التنقل والمؤسسة والموقع باقية كما هي.
+
+### تغيّر
+
+- **صفحة المنتج:** الجدار يبدأ تحت الترويسة مباشرة والعمل معلّق قرب أعلاه، والصورة الرئيسية لا تتجاوز 62% من ارتفاع الشاشة. السبب: كانت فوق الإطار مساحة فارغة كبيرة فيتأخر ظهور العمل وعنوانه.
+- **اسم الخيار وقيمته** (المقاس، الإطار) يفصل بينهما معيّن ذهبي صغير وفاصل حقيقي، والقيمة معزولة لاتجاه النص من اليمين إلى اليسار. السبب: كانا يُقرآن كلمة واحدة («المقاسA4»).
+
+### أُصلح
+
+- الهواتف: عناوين الأعمال تحت الصور في صفحات المجموعات والبحث صارت مساحة لمسها 44 بكسل (كانت 27 بكسل) دون أن تتحرك البطاقة.
+
+### طريقة التحديث من 1.0.0
+
+1. انسخ قالبك الحالي من المتجر الإلكتروني > القوالب كنسخة احتياطية.
+2. ارفع الملف المضغوط الجديد، فيصل غير منشور.
+3. انقل إعداداتك إلى النسخة الجديدة، واختر في **إعدادات القالب > العلامة** **أيقونة الموقع** (صورة مربعة لا تقل عن 180 × 180 بكسل) و**صورة المشاركة الافتراضية** (1200 × 630 بكسل).
+4. راجع صفحة منتج بكل اللغات، ثم انشر القالب.
+
+---
+
 ## 1.0.0 (updated 26 November 2026)
 
 1.0.0 was not public yet, so these fixes are folded into the same version number. They come from four store reviews of themes built the same way, and from a full review of the Alwasiti demo store.

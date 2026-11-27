@@ -86,9 +86,7 @@
     {%- endif -%}
     </div>
   </div>
-  <script type="application/ld+json">
-    {{ article | structured_data }}
-  </script>
+  {% render 'aw-list-ld', kind: 'article', article: article, blog: blog %}
 </article>
 
 {% schema %}

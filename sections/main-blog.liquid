@@ -65,6 +65,7 @@
         {%- endfor -%}
       </ol>
       {% render 'pagination', paginate: paginate %}
+      {% render 'aw-list-ld', kind: 'blog', blog: blog %}
     {%- endpaginate -%}
   </div>
 </section>

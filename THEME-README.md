@@ -16,7 +16,7 @@ It is built on Online Store 2.0: JSON templates, sections everywhere, header and
 
 ## Installing
 
-1. Download the theme zip (`alwasiti-1.0.0.zip`).
+1. Download the theme zip (`alwasiti-1.0.1.zip`).
 2. In Shopify admin go to **Online Store > Themes > Add theme > Upload zip file**.
 3. Choose a style preset in **Theme settings > Style** (Folio, Lapis Night, Saffron Page or Rubric), customize the pages, then publish when you are ready.
 
@@ -67,7 +67,8 @@ Cart drawer and cart page, predictive search, filters with a per-page selector, 
 | Faceted filtering on collection and search | `snippets/facets.liquid`, `assets/facets.js` |
 | Gift card page (Apple Wallet, code, QR 140 px, logo or shop name) | `templates/gift_card.liquid` |
 | Image focal points | `snippets/image.liquid` |
-| `page_image` for social sharing | `snippets/meta-tags.liquid` |
+| `page_image` for social sharing (else Brand > Default share image, else the brand logo) | `snippets/meta-tags.liquid` |
+| Structured data: Product, BreadcrumbList, Organization, WebSite, CollectionPage, Blog, BlogPosting | `sections/main-product.liquid`, `snippets/aw-breadcrumb-ld.liquid`, `snippets/meta-tags.liquid`, `snippets/aw-list-ld.liquid` |
 | Country/currency and language selectors | `snippets/localization.liquid` (header navigator and footer) |
 | Nested menus (3 levels) | `sections/header.liquid` |
 | Newsletter | footer block, `sections/newsletter.liquid`, password page |
@@ -103,6 +104,11 @@ All product metafields use the `alwasiti` namespace. Every one is optional: with
 | `alwasiti.media_captions` | Multi-line text | One caption per image line |
 
 The theme setting **Frame option names** (next to Size option names) lists the option names treated as a frame choice. Arabic names (الإطار, إطار) and Arabic frame colours (أسود, بلوط طبيعي, بلا إطار) are recognised too, so translated options keep working.
+
+## Settings added in 1.0.1
+
+- **Brand > Default share image:** the picture shown when a link to a page without its own image is shared (home, pages, policies, journal). Use 1200 x 630 px. Products, collections and journal posts use their own picture.
+- **Brand > Favicon** is also used as the 180 px home screen icon on phones: use a square image of at least 180 x 180 px.
 
 ## Settings added in 1.0.0 (update)
 

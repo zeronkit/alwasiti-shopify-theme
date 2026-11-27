@@ -17,7 +17,7 @@
   <div class="gs-frames" data-gs-picker data-gs-swap="frames-{{ block.id }}" {{ block.shopify_attributes }}>
     <fieldset class="gs-options gs-frames__set">
       <legend class="gs-field__label">
-        {{ heading_text | default: option.name | escape }}<span class="gs-options__current">{{ option.selected_value | escape }}</span>
+        {{ heading_text | default: option.name | escape }}<span class="gs-options__sep" aria-hidden="true"></span><span class="gs-visually-hidden">: </span><span class="gs-options__current">{{ option.selected_value | escape }}</span>
       </legend>
       <div class="gs-frames__list">
         {%- for value in option.values -%}

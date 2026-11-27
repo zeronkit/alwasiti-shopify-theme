@@ -352,7 +352,8 @@
     "free_delivery_threshold": "Free delivery from (order total)",
     "free_delivery_scope": "Free delivery applies to",
     "spread_first_work": "First work (catalogue spread)",
-    "spread_second_work": "Second work (catalogue spread)"
+    "spread_second_work": "Second work (catalogue spread)",
+    "share_image": "Default share image"
   },
   "info": {
     "announcement": "Keep it short: two or three messages work best.",
@@ -368,7 +369,7 @@
     "drop_code": "A short code shown as large outlined type, for example D/04 or SS25.",
     "drop_collection": "Sort this collection by date, newest first, so pieces appear in the order they arrived.",
     "dynamic_checkout": "Shows payment buttons such as Shop Pay. Set them up in your payment settings.",
-    "favicon": "Shown in browser tabs. Use a square image of 32 x 32 px.",
+    "favicon": "Shown in browser tabs and as the home screen icon on phones. Use a square image of at least 180 x 180 px.",
     "featured_media": "Images, videos and 3D models of the chosen product.",
     "filters": "Set up filters in the Search and Discovery app.",
     "follow_on_shop": "Needs Shop Pay to be turned on.",
@@ -376,7 +377,7 @@
     "gradient": "Optional. Replaces the solid background where supported.",
     "hero_video": "Plays silently on loop with a pause button. Replaces the image when set.",
     "load_first": "Turn on when this is the first section on the page, so the image loads quickly.",
-    "logo_social": "Used in search results, social sharing and on the gift card page.",
+    "logo_social": "Used in search results and on the gift card page, and as the share picture when no default share image is set.",
     "nested_menu": "Supports three levels. Second level items become column headings, third level items are listed below them.",
     "new_badge": "A product shows New when it has the tag \"new\" or was published within this many days. Set to 0 to use the tag only.",
     "newsletter": "Sign-ups are added to your customer list with the newsletter tag.",
@@ -450,7 +451,8 @@
     "heading_fallback": "Leave blank to use the default text.",
     "store_contact_email": "Shown on the contact page and in the footer. Leave empty to show only the contact form.",
     "free_delivery_threshold": "Use the same amount as the free shipping rate in Settings > Shipping and delivery, in your store currency. Leave empty to hide the free delivery bar and line.",
-    "catalogue_spread": "Catalogue spread shows two works side by side with long captions. Choose them below, or the first two of the collection are used."
+    "catalogue_spread": "Catalogue spread shows two works side by side with long captions. Choose them below, or the first two of the collection are used.",
+    "share_image": "Shown when a link to a page without its own picture is shared (home, pages, policies, journal). Use 1200 x 630 px."
   },
   "options": {
     "body": "Body",

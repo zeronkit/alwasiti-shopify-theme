@@ -540,8 +540,10 @@ html:has(dialog[open]:modal) { overflow: hidden; }
 .gs-product__price { display: grid; gap: 0.35rem; }
 .gs-picker { display: grid; gap: 1.25rem; }
 .gs-options { border: 0; padding: 0; display: grid; gap: 0.6rem; }
-.gs-options .gs-field__label { display: flex; gap: 0.6rem; }
-.gs-options__current { font-weight: var(--gs-font-body-weight); text-transform: none; letter-spacing: 0; color: var(--gs-muted); }
+.gs-options .gs-field__label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem; }
+.gs-options__current { font-weight: var(--gs-font-body-weight); text-transform: none; letter-spacing: 0; color: var(--gs-muted); unicode-bidi: isolate; }
+/* A small gold diamond between the option name and its value, so the two never read as one word (also in right to left). */
+.gs-options__sep { align-self: center; flex: none; inline-size: 0.3rem; block-size: 0.3rem; background: var(--aw-gold, currentColor); rotate: 45deg; }
 .gs-options__list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .gs-options__input { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; }
 .gs-chip {

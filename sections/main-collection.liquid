@@ -88,6 +88,7 @@
           {% render 'pagination', paginate: paginate, style: section.settings.pagination_style, shown: shown, wall: true %}
         </div>
       </gs-facets>
+      {% render 'aw-list-ld', kind: 'collection', collection: collection, offset: paginate.current_offset %}
     {%- endpaginate -%}
   </div>
 </section>

@@ -43,7 +43,7 @@
       {%- else -%}
         <fieldset class="gs-options{% if has_swatch %} gs-options--swatch{% endif %}"{% if has_swatch %} data-gs-colour-option{% endif %}>
           <legend class="gs-field__label">
-            {{ option.name | escape }}<span class="gs-options__current">{{ option.selected_value | escape }}</span>
+            {{ option.name | escape }}<span class="gs-options__sep" aria-hidden="true"></span><span class="gs-visually-hidden">: </span><span class="gs-options__current">{{ option.selected_value | escape }}</span>
           </legend>
           <div class="gs-options__list">
             {%- for value in option.values -%}
